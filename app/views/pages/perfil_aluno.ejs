@@ -96,9 +96,9 @@
                     <li class="historico-item professor-item" data-id="<%= professor.id %>">
                         <div class="professor-info">
                             <img src="<%= professor.foto_perfil || '/imagens/imagem_perfil.jpg' %>" alt="Foto do professor <%= professor.nome %>" class="historico-foto">
-                            <p class="historico-link">
+                            <a href="/exibir_prof/<%= professor.id %>" class="historico-link">
                                 <%= professor.nome %>
-                            </p>
+                            </a>
                         </div>
                         <a href="/denuncia?denunciado_id=<%= professor.id %>" class="btn-denuncia" title="Denunciar Professor">
                             <i class="fas fa-exclamation-triangle"></i> Denunciar
