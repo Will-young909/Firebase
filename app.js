@@ -3,7 +3,7 @@ require('dotenv').config();
 
 const express = require("express");
 const session = require("express-session");
-const https = require("https");
+const http = require("http");
 const fs = require('fs');
 const { Server } = require("socket.io");
 const path = require("path");
@@ -130,17 +130,7 @@ app.use("/ia", iaRouter);
 app.use("/api/ml", mlRouter);
 app.use("/api/trilha-adaptativa", trilhaAdaptativaRouter); // Rota da Trilha Adaptativa registrada
 
-// --- Servidor HTTPS ---
-const httpsOptions = {
-    key: fs.readFileSync(
-        path.join(__dirname, 'certs', 'regimath-key.pem')
-    ),
-    cert: fs.readFileSync(
-        path.join(__dirname, 'certs', 'regimath-cert.pem')
-    )
-};
-
-const server = https.createServer(httpsOptions, app);
+const server = http.createServer(app);
 const io = new Server(server);
 app.locals.io = io;
 
@@ -476,7 +466,7 @@ io.on("connection", (socket) => {
 
 
 server.listen(PORT, '0.0.0.0', () => {
-    console.log(`Servidor rodando em https://localhost:${PORT}`);
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
 
 let processandoAulas = false;
