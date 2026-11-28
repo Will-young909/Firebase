@@ -1,0 +1,525 @@
+/* ============ VARIÁVEIS CSS (PALETA REGIMATH PADRÃO) ============ */
+:root {
+    /* Cores da Paleta Regimath (Vinho/Bordô) */
+    --color-primary: #800020;      /* Vinho/Bordô Principal */
+    --color-secondary: #b22222;    /* Vermelho Escuro (Hover) */
+    --color-accent: #E8AE1E;       /* Amarelo/Dourado (Avaliação, Botão Secundário) */
+    --color-star: #f4b400;         /* Amarelo Estrela */
+    --color-success: #27ae60;      /* Cor para disponível */
+    --color-error: #e74c3c;        /* Cor para indisponível/erro */
+    
+    /* Cores de Fundo e Texto */
+    --color-background: #f7f8fa;   /* Fundo Leve (body) */
+    --color-card-bg: #fff;         /* Fundo principal (cards) */
+    --color-text-dark: #222;       /* Texto principal */
+    --color-text-secondary: #666;  /* Texto de parágrafo/link */
+    --color-border: #ddd;          /* Cor da borda leve */
+
+    /* Padrões de Design */
+    --shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* Sombra mais destacada */
+    --border-radius: 12px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --font-family: "Poppins", Arial, sans-serif;
+}
+
+/* =========================
+    ESTILO BASE — MOBILE FIRST
+    ========================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+}
+
+body {
+    background: var(--color-background);
+    color: var(--color-text-dark);
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* Esconde elementos visualmente, mas os mantém para leitores de tela */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* -------- Cabeçalho (Padronizado) -------- */
+.header {
+    font-size: 0.875rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-bottom: 2px solid var(--color-primary);
+    padding: 10px var(--spacing-md);
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.logo {
+  margin-top: 10px;
+  margin-left: -15px;
+  width: 120px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.subheader__back {
+    border: none;
+    background: none;
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  
+  .subheader__back:hover {
+    background: rgba(128, 0, 32, 0.06);
+  }
+
+/* -------- Conteúdo principal -------- */
+.perfil-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem;
+    gap: 30px;
+}
+
+.card {
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: var(--spacing-lg);
+    animation: fadeIn 0.5s ease;
+}
+
+/* Título de Seção dentro do Card (Novo) */
+.section-title {
+    font-size: 1.3rem;
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 5px;
+    margin: var(--spacing-lg) 0 var(--spacing-md) 0;
+    font-weight: 600;
+}
+
+.section-title i {
+    margin-right: 8px;
+    color: var(--color-secondary);
+}
+
+/* -------- PERFIL INFO -------- */
+.perfil-info {
+    order: 0; /* Garante que fica no topo em mobile */
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.foto-perfil {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-primary);
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.info-text {
+    flex-grow: 1;
+}
+
+.perfil-info h1 {
+    font-size: 1.6rem;
+    color: var(--color-text-dark);
+    margin-top: 0;
+    line-height: 1.2;
+}
+
+.descricao {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    margin: 10px 0 20px;
+    line-height: 1.5;
+}
+
+/* Status */
+.status-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: block;
+    margin-top: 5px;
+}
+
+.status-label i {
+    margin-right: 5px;
+    font-size: 0.8em;
+}
+
+.status-disponivel {
+    color: var(--color-success);
+}
+
+.status-indisponivel {
+    color: var(--color-error);
+}
+
+/* NOVO: Destaques (Avaliação e Preço) */
+.perfil-destaques {
+    display: flex;
+    justify-content: space-around;
+    padding: var(--spacing-md) 0;
+    margin-bottom: var(--spacing-md);
+    border-top: 1px dashed var(--color-border);
+    border-bottom: 1px dashed var(--color-border);
+}
+
+.destaque {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.destaque i {
+    margin-right: 5px;
+}
+
+.avaliacao {
+    color: var(--color-star);
+}
+.preco {
+    color: var(--color-primary);
+}
+
+/* NOVO: Tags de Disciplinas */
+.tags-disciplinas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.tag {
+    background: #e9e9e9;
+    color: #000;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* -------- BOTÕES CTA -------- */
+.btn-primary, .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.3s, transform 0.2s;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    border: 2px solid var(--color-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary);
+}
+
+.btn-primary.disabled {
+    background-color: #ccc;
+    border-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background-color: var(--color-accent);
+    color: var(--color-text-dark);
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-star);
+    transform: translateY(-1px);
+}
+
+.btn-chat {
+    margin-top: var(--spacing-md);
+}
+
+/* -------- CALENDÁRIO -------- */
+.calendario {
+    order: 2;
+}
+
+.lista-aulas {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-aulas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-background);
+    border-radius: 6px;
+    padding: 10px var(--spacing-md);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.lista-aulas li i {
+    color: var(--color-primary);
+}
+
+.data {
+    font-weight: 600;
+}
+
+.empty-state {
+    font-style: italic;
+    color: var(--color-text-secondary);
+    padding: var(--spacing-sm);
+    text-align: center;
+}
+
+/* -------- COMENTÁRIOS -------- */
+.comentarios {
+    order: 3;
+    margin-top: 30px;
+}
+
+.lista-comentarios {
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--spacing-md);
+}
+
+.lista-comentarios li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--color-border);
+    line-height: 1.4;
+}
+
+.lista-comentarios li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.comentario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.rating {
+    color: var(--color-star);
+    font-size: 0.9rem;
+}
+
+.texto-comentario {
+    display: block;
+    font-size: 0.9rem;
+    margin: 4px 0 2px;
+    color: var(--color-text-secondary);
+    
+    /* ADICIONE ESTAS LINHAS PARA FORÇAR A QUEBRA DE TEXTOS LONGOS */
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+small.data {
+    color: #888;
+    font-size: 0.625rem;
+    display: block;
+}
+
+/* Formulário de Comentário */
+.form-comentario textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-family);
+    resize: vertical;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--color-card-bg);
+    color: var(--color-text-dark);
+}
+
+.form-comentario textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 5px rgba(128, 0, 32, 0.2);
+    outline: none;
+}
+
+.btn-comment {
+    width: auto;
+    display: inline-flex;
+    margin-top: 0;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+}
+
+.login-prompt {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+}
+
+.link-primary {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.btn-primary.disabled,
+    .btn-secondary.disabled {
+        pointer-events: none; /* Garante que não há interação */
+        cursor: not-allowed;
+        opacity: 0.6;
+        background: #ccc !important;
+        color: #222 !important;
+        border-color: #bbb !important;
+    }
+
+    .btn-secondary.disabled i {
+        color: #222 !important;
+    }
+
+/* -------- ANIMAÇÃO -------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+    TELAS MÉDIAS (TABLET)
+    ========================= */
+@media (min-width: 768px) {
+  .perfil-container {
+        display: grid;
+        gap: 30px;
+        padding: 40px;
+        max-width: 500px;
+        transition: margin-left 0.3s ease;
+        position: sticky;
+    }
+
+    .perfil-info {
+        padding-bottom: var(--spacing-lg); 
+    }
+    
+    /* NOVO: Coluna Secundária para Calendário e Comentários */
+    .secondary-column {
+        max-width: 400px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        
+    }
+    
+    .calendario {
+        margin-bottom: 0; /* Removido para usar gap do secondary-column */
+    }
+
+    .comentarios {
+        margin-bottom: 0; /* Removido para usar gap do secondary-column */
+        margin-top: 0;
+    }
+
+    /* Altera o layout do perfil-info para desktop/tablet */
+    .profile-header {
+        text-align: left;
+    }
+
+    /* Reduz o impacto do CTA no tablet/desktop para não ocupar toda a largura da coluna */
+    .btn-primary, .btn-secondary {
+        max-width: 300px; 
+    }
+}
+
+/* =========================
+    TELAS GRANDES (DESKTOP)
+    ========================= */
+@media (min-width: 1024px) {
+    .perfil-container {
+        /* Configura o grid com 2 colunas em cima e a seção de comentários ocupando as 2 colunas embaixo */
+        grid-template-columns: 2fr 1fr; 
+        grid-template-areas: 
+            "info calendario"
+            "comentarios comentarios";
+        max-width: 1200px;
+        transition: max-width 1.5s ease;
+    }
+    
+    .perfil-info {
+        grid-area: info;
+        padding: 50px;
+    }
+
+    .secondary-column {
+        grid-area: calendario;
+        width: 100%;
+    }
+
+    .full-width-comentarios {
+        grid-area: comentarios;
+        width: 100%;
+    }
+}
+.previa-modal { display: none; position: fixed; inset: 0; z-index: 1200; }
+.previa-modal.is-open { display: block; }
+.previa-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.65); }
+.previa-modal-dialog { position: relative; width: min(920px, calc(100vw - 32px)); margin: 6vh auto; background: #fff; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.35); overflow: hidden; }
+.previa-modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--color-border); }
+.previa-modal-header h2 { margin: 0; font-size: 1.1rem; color: var(--color-primary); display: flex; align-items: center; gap: 8px; }
+.previa-modal-close { border: none; background: transparent; font-size: 2rem; line-height: 1; color: #555; cursor: pointer; padding: 0 4px; }
+.previa-modal-close:hover { color: var(--color-primary); }
+.previa-modal-body { padding: 16px; background: #111; }
+.previa-modal-body video { width: 100%; max-height: 70vh; display: block; border-radius: 8px; background: #000; }
+@media (max-width: 640px) { .previa-modal-dialog { margin: 3vh auto; width: calc(100vw - 16px); } .previa-modal-body { padding: 10px; } }
+
+.previa-modal-body iframe { width: 100%; height: min(70vh, 56.25vw); min-height: 320px; border: 0; border-radius: 8px; background: #000; }
+.previa-link-fallback { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; text-align: center; }
+.previa-link-fallback p { margin: 0; }

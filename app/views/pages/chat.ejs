@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat com <%= interlocutorName %> | Regimath</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=OpenDyslexic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/chat.css">
+    <link rel="stylesheet" href="../css/accessibility.css">
+    <link rel="icon" href="/imagens/Regimath_sem fundo cor preto2.png"/>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+<body>
+    <li class="a11y-fab pa" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+    <header class="chat-header">
+        <section class="chat-header-content">
+            <a onclick="history.back()" class="btn-back" aria-label="Voltar">
+                <i class="fas fa-arrow-left"></i>
+            </a><br>
+            <h3>Conversa com <%= interlocutorName %></h3>
+        </section>
+        <a href="/video/<%= room %>" class="btn-video" aria-label="Acessar Sala de Vídeo">
+            <i class="fas fa-video"></i>
+        </a>
+    </header>
+
+    <% if (user && user.tipo === 'professor' && partner.tipo === 'aluno') { %>
+        <section class="payment-request-ui is-collapsed" id="paymentRequestUi">
+            <button type="button" class="payment-toggle" id="paymentToggle" aria-expanded="false" aria-controls="paymentRequestBody">
+                <span><i class="fas fa-calendar-check"></i> Agendar aula pelo chat</span>
+                <i class="fas fa-chevron-down payment-toggle-icon" aria-hidden="true"></i>
+            </button>
+            <div class="payment-request-body" id="paymentRequestBody">
+                <select id="payHorario" class="ui-input desc-input" aria-label="Horário disponível">
+                    <option value="">Selecione um horário disponível</option>
+                    <% (horariosDisponiveis || []).forEach(h => { %>
+                        <option value="<%= h.id %>" data-preco="<%= h.preco %>" data-data="<%= h.data %>" data-inicio="<%= h.hora_inicio %>" data-fim="<%= h.hora_fim %>">
+                            <%= h.data.split('-').reverse().join('/') %> <%= h.hora_inicio %>-<%= h.hora_fim %> - R$ <%= Number(h.preco).toFixed(2).replace('.', ',') %>
+                        </option>
+                    <% }) %>
+                </select>
+                <input id="payDescricao" type="hidden" maxlength="80" />
+                <input id="payValor" class="ui-input value-input" type="text" inputmode="decimal" placeholder="Valor" readonly />
+                <button id="sendPaymentReq" class="btn-billing btn-primary" disabled>Cobrar</button>
+                <% if (!horariosDisponiveis || horariosDisponiveis.length === 0) { %>
+                    <p class="payment-empty-note">Sem horários disponíveis. Cadastre horários no seu perfil.</p>
+                <% } %>
+            </div>
+        </section>
+    <% } %>
+
+    <main class="chat-main" id="chatBody"></main>
+
+    <form id="chatForm" class="chat-form">
+        <input id="chatMessage" type="text" placeholder="Digite sua mensagem..." autocomplete="off" required>
+        <button type="submit" aria-label="Enviar mensagem">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </form>
+
+    <script src="../js/accessibility.js"></script>
+    <script>
+        const CHAT_USER_DATA = JSON.parse('<%- JSON.stringify(user || {}) %>');
+        const CHAT_USER = {
+            id: CHAT_USER_DATA.id,
+            nome: CHAT_USER_DATA.nome || 'Visitante',
+        };
+        const CHAT_ROOM = "<%= room %>";
+        const CHAT_PARTNER = JSON.parse('<%- JSON.stringify(partner || {}) %>');
+        const CHAT_HORARIOS = JSON.parse('<%- JSON.stringify(horariosDisponiveis || []) %>');
+    </script>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        (function () {
+            const socket = io();
+            const chatBody = document.getElementById('chatBody');
+            const chatForm = document.getElementById('chatForm');
+            const chatInput = document.getElementById('chatMessage');
+            
+            const sendPaymentBtn = document.getElementById('sendPaymentReq');
+            const payDescInput = document.getElementById('payDescricao');
+            const payValorInput = document.getElementById('payValor');
+            const payHorarioSelect = document.getElementById('payHorario');
+            const paymentToggle = document.getElementById('paymentToggle');
+            const paymentRequestUi = document.getElementById('paymentRequestUi');
+
+            const scrollToBottom = () => {
+                chatBody.scrollTop = chatBody.scrollHeight;
+            };
+
+            const formatCurrencyInput = (input) => {
+                let value = input.value.replace(/\D/g, '');
+                if (value.length > 2) {
+                    value = value.replace(/(\d{2})$/, ',$1');
+                    if (value.length > 6) {
+                        value = value.replace(/(\d+)(\d{3},\d{2})$/, '$1.$2');
+                    }
+                } else if (value.length === 1) {
+                    value = '0,0' + value;
+                } else if (value.length === 2) {
+                    value = '0,' + value;
+                }
+                input.value = value;
+            };
+
+            const syncPaymentMode = () => {
+                if (!payHorarioSelect) return;
+                const opt = payHorarioSelect.options[payHorarioSelect.selectedIndex];
+                if (opt && opt.value) {
+                    const preco = Number(opt.dataset.preco || 0);
+                    const data = opt.dataset.data || '';
+                    const ini = opt.dataset.inicio || '';
+                    const fim = opt.dataset.fim || '';
+                    payValorInput.value = preco.toFixed(2).replace('.', ',');
+                    payDescInput.value = `Aula agendada - ${data.split('-').reverse().join('/')} ${ini}-${fim}`;
+                } else {
+                    payValorInput.value = '';
+                    payDescInput.value = '';
+                }
+                checkPaymentInputs();
+            };
+
+            const checkPaymentInputs = () => {
+                if (!sendPaymentBtn) return;
+                const horarioId = payHorarioSelect ? payHorarioSelect.value : '';
+                const valor = payValorInput.value.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '');
+                const ok = !!horarioId && parseFloat(valor) > 0;
+                if (ok) sendPaymentBtn.removeAttribute('disabled');
+                else sendPaymentBtn.setAttribute('disabled', 'disabled');
+            };
+
+            if (paymentToggle && paymentRequestUi) {
+                paymentToggle.addEventListener('click', () => {
+                    const collapsed = paymentRequestUi.classList.toggle('is-collapsed');
+                    paymentToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                });
+            }
+
+            if (payHorarioSelect) payHorarioSelect.addEventListener('change', syncPaymentMode);
+            syncPaymentMode();
+
+            function createMsg(msg) {
+                const isSent = msg.user.id === CHAT_USER.id;
+                const section = document.createElement('section');
+                section.classList.add('message', isSent ? 'sent' : 'received');
+
+                if (!isSent) {
+                    const user = document.createElement('p');
+                    user.classList.add('msg-user');
+                    user.textContent = msg.user.nome;
+                    section.appendChild(user);
+                }
+
+                const text = document.createElement('p');
+                text.classList.add('msg-text');
+                text.textContent = msg.text;
+
+                const time = document.createElement('p');
+                time.classList.add('msg-time');
+                time.textContent = new Date(msg.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                section.appendChild(text);
+                section.appendChild(time);
+                return section;
+            }
+
+            function getSaoPauloDateTimeParts(date = new Date()) {
+                const parts = new Intl.DateTimeFormat('en-CA', {
+                    timeZone: 'America/Sao_Paulo',
+                    year: 'numeric', month: '2-digit', day: '2-digit',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+                }).formatToParts(date);
+                const map = {};
+                parts.forEach(p => { if (p.type !== 'literal') map[p.type] = p.value; });
+                return { date: `${map.year}-${map.month}-${map.day}`, time: `${map.hour}:${map.minute}:${map.second}` };
+            }
+
+            function lessonStartPassed(dataAula, horaAula) {
+                if (!dataAula || !horaAula) return false;
+                const now = getSaoPauloDateTimeParts();
+                const start = `${String(horaAula).slice(0, 8).padEnd(8, '0')}`;
+                const date = String(dataAula).slice(0, 10);
+                return now.date > date || (now.date === date && now.time >= start);
+            }
+
+            function applyLessonExpiration(card, data) {
+                const isLesson = !!data.horarioId;
+                const isPaid = !!data.pago || ['approved','pago','confirmed','paid'].includes(String(data.status || '').toLowerCase());
+                if (!isLesson || isPaid) return;
+                if (!lessonStartPassed(data.dataAula, data.horaAula)) return;
+                card.classList.add('is-expired');
+                card.querySelectorAll('.btn-pagar').forEach(btn => btn.remove());
+                let note = card.querySelector('.payment-note');
+                if (!note) { note = document.createElement('small'); note.className = 'payment-note'; card.appendChild(note); }
+                note.className = 'payment-note expired-note';
+                note.innerHTML = '<i class="fas fa-clock"></i> Horário expirado. Este agendamento não está mais disponível.';
+            }
+
+            function refreshLessonCards() {
+                document.querySelectorAll('.payment-card[data-horario-id]').forEach(card => {
+                    if (card.classList.contains('is-paid') || card.classList.contains('is-expired')) return;
+                    const dataAula = card.dataset.dataAula;
+                    const horaAula = card.dataset.horaAula;
+                    if (!dataAula || !horaAula) return;
+                    if (!lessonStartPassed(dataAula, horaAula)) return;
+                    card.classList.add('is-expired');
+                    card.querySelectorAll('.btn-pagar').forEach(btn => btn.remove());
+                    let note = card.querySelector('.payment-note');
+                    if (!note) { note = document.createElement('small'); note.className = 'payment-note'; card.appendChild(note); }
+                    note.className = 'payment-note expired-note';
+                    note.innerHTML = '<i class="fas fa-clock"></i> Horário expirado. Este agendamento não está mais disponível.';
+                });
+            }
+
+            function createPaymentCard(data) {
+                const wrap = document.createElement('section');
+                const isSent = String(data.remetenteId) === String(CHAT_USER.id);
+                const valorFormatado = Number(data.valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const isLesson = !!data.horarioId;
+                const isPaid = !!data.pago || ['approved','pago','confirmed','paid'].includes(String(data.status || '').toLowerCase());
+                const isExpired = isLesson && !isPaid && lessonStartPassed(data.dataAula, data.horaAula);
+                const title = isLesson ? 'Solicitação de Agendamento' : 'Solicitação de Pagamento';
+                const icon = isLesson ? 'fa-calendar-check' : 'fa-handshake';
+                const note = isLesson ? 'Ao pagar, a aula será agendada automaticamente.' : 'Checkout seguro do Mercado Pago.';
+
+                if (data.checkoutId) wrap.dataset.checkoutId = String(data.checkoutId);
+                if (data.horarioId) wrap.dataset.horarioId = String(data.horarioId);
+                if (data.prefId || data.preference_id) wrap.dataset.prefId = String(data.prefId || data.preference_id);
+                if (data.dataAula) wrap.dataset.dataAula = String(data.dataAula).slice(0, 10);
+                if (data.horaAula) wrap.dataset.horaAula = String(data.horaAula).slice(0, 8);
+
+                wrap.className = `message payment-card ${isSent ? 'sent' : 'received'}${isPaid ? ' is-paid' : ''}${isExpired ? ' is-expired' : ''}`;
+                wrap.innerHTML = `
+                    <section class="payment-header">
+                        <i class="fas ${icon} payment-icon"></i>
+                        <strong class="payment-title">${title}</strong>
+                        <p class="payment-user">${isSent ? 'Você enviou:' : (data.remetente || 'Professor') + ' enviou:'}</p>
+                    </section>
+                    <section class="payment-details">
+                        <section class="payment-desc">${data.descricao || 'Pagamento de Serviço'}</section>
+                        <section class="payment-value">${valorFormatado}</section>
+                    </section>
+                    ${isPaid ? `
+                        <small class="payment-note paid-note"><i class="fas fa-check-circle"></i> ${isLesson ? 'Pagamento confirmado. Aula agendada.' : 'Pagamento confirmado.'}</small>
+                    ` : (isExpired ? `
+                        <small class="payment-note expired-note"><i class="fas fa-clock"></i> Horário expirado. Este agendamento não está mais disponível.</small>
+                    ` : (!isSent ? `
+                        <a href="${data.link || '#'}" rel="noopener noreferrer" class="btn-pagar btn-success">
+                            <i class="fas fa-wallet"></i> ${isLesson ? 'Pagar e Agendar' : 'Pagar Agora'}
+                        </a>
+                        <small class="payment-note">${note}</small>
+                    ` : '<small class="payment-note sent-note">Link de pagamento criado.</small>'))}
+                `;
+                return wrap;
+            }
+
+            socket.on("roomHistory", (history) => {
+                chatBody.innerHTML = "";
+                history.forEach(m => {
+                    if (m.type === 'payment') {
+                        chatBody.appendChild(createPaymentCard(m.data));
+                    } else {
+                        chatBody.appendChild(createMsg(m));
+                    }
+                });
+                scrollToBottom();
+            });
+
+            socket.on("newMessage", (msg) => {
+                chatBody.appendChild(createMsg(msg));
+                scrollToBottom();
+            });
+
+            socket.on("systemMessage", (msg) => {
+                const sys = document.createElement("section");
+                sys.classList.add("system-msg");
+                sys.textContent = msg.text;
+                chatBody.appendChild(sys);
+                scrollToBottom();
+            });
+
+            socket.emit("joinRoom", { room: CHAT_ROOM });
+            setInterval(refreshLessonCards, 30000);
+
+            chatForm.addEventListener("submit", e => {
+                e.preventDefault();
+                const text = chatInput.value.trim();
+                if (!text) return;
+                socket.emit("chatMessage", { room: CHAT_ROOM, text: text });
+                chatInput.value = "";
+            });
+
+            socket.on('paymentRequest', (data) => {
+                data.remetente = data.remetente || 'Professor'; 
+                chatBody.appendChild(createPaymentCard(data));
+                scrollToBottom();
+                refreshLessonCards();
+            });
+
+            socket.on('paymentConfirmed', (info) => {
+                const section = document.createElement('section');
+                section.className = 'system-msg success-msg';
+                const amt = Number(info.amount || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                section.textContent = `Pagamento de ${amt} confirmado! (${info.payer || 'Pagador desconhecido'})`;
+                chatBody.appendChild(section);
+
+                document.querySelectorAll('.payment-card').forEach((card) => {
+                    const sameCheckout = info.checkoutId && card.dataset.checkoutId === String(info.checkoutId);
+                    const sameHorario = info.horarioId && card.dataset.horarioId === String(info.horarioId);
+                    const samePref = info.prefId && card.dataset.prefId === String(info.prefId);
+                    if (!sameCheckout && !sameHorario && !samePref) return;
+                    card.classList.add('is-paid');
+                    card.querySelectorAll('.btn-pagar').forEach((btn) => btn.remove());
+                    let note = card.querySelector('.payment-note');
+                    if (!note) {
+                        note = document.createElement('small');
+                        note.className = 'payment-note paid-note';
+                        card.appendChild(note);
+                    }
+                    note.className = 'payment-note paid-note';
+                    note.innerHTML = '<i class="fas fa-check-circle"></i> Pagamento confirmado. Aula agendada.';
+                });
+                scrollToBottom();
+            });
+
+            if (sendPaymentBtn) {
+                sendPaymentBtn.addEventListener('click', () => {
+                    const horarioId = payHorarioSelect ? payHorarioSelect.value : '';
+                    const desc = payDescInput.value.trim() || 'Aula agendada';
+                    const valor = parseFloat(payValorInput.value.replace(/\./g, '').replace(',', '.')) || 0;
+                    if (!horarioId) {
+                        Swal.fire("Selecione um horário disponível.");
+                        return;
+                    }
+                    if (!valor || valor <= 0) {
+                        Swal.fire("Horário com valor inválido.");
+                        return;
+                    }
+                    socket.emit('requestPayment', {
+                        room: CHAT_ROOM,
+                        valor: valor.toFixed(2),
+                        descricao: desc,
+                        horarioId,
+                        createdBy: CHAT_USER.nome,
+                        remetenteId: CHAT_USER.id
+                    });
+                    if (payHorarioSelect) payHorarioSelect.value = '';
+                    payDescInput.value = '';
+                    payValorInput.value = '';
+                    syncPaymentMode();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

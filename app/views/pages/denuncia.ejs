@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Denúncia - Regimath</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=OpenDyslexic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/cadastro.css">
+    <link rel="icon" href="../imagens/Regimath_sem fundo cor preto2.png"/>
+    <link rel="stylesheet" href="../css/accessibility.css" />
+    <style>
+        .invalid { border-color: #c0392b !important; box-shadow: 0 0 4px rgba(192, 57, 43, 0.5) !important; }
+        .valid { border-color: #27ae60 !important; box-shadow: 0 0 4px rgba(39, 174, 96, 0.5) !important; }
+        .error-feedback { color: #c0392b; font-size: 0.9rem; margin-top: 4px; }
+        .error-summary {
+            border: 1px solid #c0392b;
+            background: #fdecea;
+            color: #b71c1c;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .info-denunciado {
+            background-color: #f0f4f8;
+            border-left: 4px solid #3498db;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .info-denunciado p {
+            margin: 0;
+            color: #333;
+        }
+        .info-denunciado small {
+            color: #555;
+        }
+        textarea#descricao {
+            width: 100%;
+            padding: 12px;
+            margin-top: 4px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            resize: vertical;
+        }
+        textarea#descricao:focus {
+            border-color: #800020;
+            outline: none;
+            box-shadow: 0 0 5px rgba(128,0,32,0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+    <header>
+        <a href="/">
+            <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo">
+        </a>
+    </header>
+
+    <main class="denuncia-main">
+        <h2>Denúncia <i class="fas fa-exclamation-triangle" style="color:#c0392b;"></i></h2>
+        <p class="subtitle" style="text-align:center; margin-bottom: 24px;">
+            Use este formulário para reportar comportamentos ou conteúdos inadequados.
+        </p>
+
+        <form id="denunciaForm" action="/denuncia" method="POST" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="denunciado_id" value="<%= dados.denunciado_id || '' %>">
+            <input type="hidden" name="conteudo_tipo" value="<%= dados.conteudo_tipo || '' %>">
+            <input type="hidden" name="conteudo_id" value="<%= dados.conteudo_id || '' %>">
+
+            <section id="client-errors" class="error-summary" role="alert" tabindex="-1" style="display:none;"></section>
+
+            <% if (denunciado && denunciado.nome) { %>
+                <div class="info-denunciado">
+                    <p><strong>Denunciando:</strong> <%= denunciado.nome %></p>
+                    <% if (dados.conteudo_tipo === 'perfil') { %>
+                        <small>Você está denunciando o perfil deste usuário.</small>
+                    <% } else if (dados.conteudo_tipo === 'comentario') { %>
+                        <small>Você está denunciando um comentário feito por este usuário.</small>
+                    <% } %>
+                </div>
+            <% } %>
+           
+            <section class="form-group">
+                <label for="tipo"><i class="fas fa-flag"></i> Tipo de denúncia *</label>
+                <select id="tipo" name="tipo" required 
+                    class="<%= erros?.tipo ? 'invalid' : '' %>"
+                    aria-invalid="<%= erros?.tipo ? 'true' : 'false' %>"
+                    aria-describedby="err-tipo">
+                    <option value="" disabled <%= !dados?.tipo ? 'selected' : '' %>>Selecione</option>
+                    <option value="assédio" <%= dados.tipo === 'assédio' ? 'selected' : '' %>>Assédio ou Bullying</option>
+                    <option value="conteudo_improprio" <%= dados.tipo === 'conteudo_improprio' ? 'selected' : '' %>>Conteúdo Impróprio/Ofensivo</option>
+                    <option value="spam" <%= dados?.tipo === 'spam' ? 'selected' : '' %>>Spam ou Phishing</option>
+                    <option value="seguranca" <%= dados?.tipo === 'seguranca' ? 'selected' : '' %>>Ameaça à Segurança</option>
+                    <option value="outro" <%= dados?.tipo === 'outro' ? 'selected' : '' %>>Outro</option>
+                </select>
+                <p id="err-tipo" class="error-feedback" aria-live="polite"><%= erros?.tipo?.msg || '' %></p>
+            </section>
+
+            <section class="form-group">
+                <label for="titulo"><i class="fas fa-pen"></i> Título * </label>
+                <input id="titulo" name="titulo" type="text" maxlength="100" required 
+                    value="<%= dados?.titulo || '' %>"
+                    class="<%= erros?.titulo ? 'invalid' : '' %>"
+                    aria-invalid="<%= erros?.titulo ? 'true' : 'false' %>"
+                    aria-describedby="err-titulo">
+                <p id="err-titulo" class="error-feedback" aria-live="polite"><%= erros?.titulo?.msg || '' %></p>
+            </section>
+
+            <section class="form-group">
+                <label for="descricao"><i class="fas fa-file-alt"></i> Descrição * (Conte o que ocorreu)</label>
+                <textarea id="descricao" name="descricao" rows="6" required 
+                    class="<%= erros?.descricao ? 'invalid' : '' %>"
+                    aria-invalid="<%= erros?.descricao ? 'true' : 'false' %>"
+                    aria-describedby="err-descricao"><%= dados?.descricao || '' %></textarea>
+                <p id="err-descricao" class="error-feedback" aria-live="polite"><%= erros?.descricao?.msg || '' %></p>
+            </section>
+
+            <section class="form-group">
+                <label for="evidencia"><i class="fas fa-link"></i> Link de evidência (opcional)</label>
+                <input id="evidencia" name="evidencia" type="url" placeholder="https://..." 
+                    value="<%= dados?.evidencia || '' %>"
+                    class="<%= erros?.evidencia ? 'invalid' : '' %>"
+                    aria-invalid="<%= erros?.evidencia ? 'true' : 'false' %>"
+                    aria-describedby="err-evidencia">
+                <p id="err-evidencia" class="error-feedback" aria-live="polite"><%= erros?.evidencia?.msg || '' %></p>
+            </section>
+
+            <section class="form-group">
+                <label for="evidencia_arquivo"><i class="fas fa-paperclip"></i> Arquivo de evidência (opcional, imagem ou vídeo)</label>
+                <input id="evidencia_arquivo" name="evidencia_arquivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov"
+                    class="<%= erros?.evidencia_arquivo ? 'invalid' : '' %>"
+                    aria-invalid="<%= erros?.evidencia_arquivo ? 'true' : 'false' %>"
+                    aria-describedby="err-evidencia_arquivo">
+                <small style="display:block; margin-top:4px; color:#555;">Formatos: JPG, PNG, WEBP, GIF, MP4, WEBM, MOV. Máx. 50MB.</small>
+                <p id="err-evidencia_arquivo" class="error-feedback" aria-live="polite"><%= erros?.evidencia_arquivo?.msg || '' %></p>
+            </section>
+            
+            <% if (!user) { %>
+                <section class="form-group">
+                    <label for="email-contato"><i class="fas fa-envelope"></i> Seu e-mail (opcional, para retorno)</label>
+                    <input id="email-contato" name="email" type="email" placeholder="seu@email.com" 
+                        value="<%= dados?.email || '' %>"
+                        class="<%= erros?.email ? 'invalid' : '' %>"
+                        aria-invalid="<%= erros?.email ? 'true' : 'false' %>"
+                        aria-describedby="err-email">
+                    <p id="err-email" class="error-feedback" aria-live="polite"><%= erros?.email?.msg || '' %></p>
+                </section>
+            <% } %>
+            <label style="margin-top:12px; display:flex; align-items:center; font-weight:400;">
+                    <input type="checkbox" id="anonimo" name="anonimo" value="1" 
+                        <%= dados?.anonimo ? 'checked' : '' %>
+                        style="width:auto; margin-right:8px;">
+                    Enviar como anônimo
+                </label>
+
+            <button type="submit" class="btn-primary" id="btn-submit">
+                <i class="fas fa-paper-plane"></i> Enviar denúncia
+            </button>
+
+            <section class="links-footer">
+                <p><a href="/" class="link-secundario">Voltar para a página inicial</a></p>
+            </section>
+        </form>
+    </main>
+<script src="../js/accessibility.js"></script>
+<script>
+/* ====== Validação Front-End ====== */
+(function() {
+    const form = document.getElementById('denunciaForm');
+    const clientErrorSummary = document.getElementById('client-errors');
+    const submitButton = document.getElementById('btn-submit');
+    const campos = {
+        tipo: document.getElementById('tipo'),
+        titulo: document.getElementById('titulo'),
+        descricao: document.getElementById('descricao'),
+        email: document.getElementById('email-contato'),
+        evidencia: document.getElementById('evidencia'),
+        evidencia_arquivo: document.getElementById('evidencia_arquivo')
+    };
+    function validateField(input) {
+        if (!input) return { isValid: true, errorMsg: '' };
+        let errorMsg = '';
+        let isValid = true;
+        if (input.hasAttribute('required') && !input.value.trim()) {
+            errorMsg = 'Este campo é obrigatório.';
+            isValid = false;
+        } else if (input.id === 'tipo' && !input.value.trim()) {
+            errorMsg = 'Selecione o tipo de denúncia.';
+            isValid = false;
+        } else if (input.id === 'titulo' && input.value.trim().length > 0 && input.value.trim().length < 5) {
+            errorMsg = 'O título deve ter ao menos 5 caracteres.';
+            isValid = false;
+        } else if (input.id === 'descricao' && input.value.trim().length > 0 && input.value.trim().length < 10) {
+            errorMsg = 'A descrição deve ter ao menos 10 caracteres.';
+            isValid = false;
+        } else if (input.id === 'email-contato' && input.value.trim()) {
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value.trim())) {
+                errorMsg = 'E-mail de contato inválido.';
+                isValid = false;
+            }
+        } else if (input.id === 'evidencia' && input.value.trim()) {
+            try { new URL(input.value.trim()); }
+            catch(_) {
+                errorMsg = 'O link de evidência não é uma URL válida.';
+                isValid = false;
+            }
+        } else if (input.id === 'evidencia_arquivo' && input.files && input.files[0]) {
+            const file = input.files[0];
+            const okType = /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|quicktime))$/i.test(file.type);
+            if (!okType) {
+                errorMsg = 'Arquivo inválido. Use imagem ou vídeo (JPG/PNG/WEBP/GIF/MP4/WEBM/MOV).';
+                isValid = false;
+            } else if (file.size > 50 * 1024 * 1024) {
+                errorMsg = 'O arquivo de evidência deve ter no máximo 50MB.';
+                isValid = false;
+            }
+        }
+        return { isValid, errorMsg };
+    }
+    form.addEventListener('submit', function(e) {
+        clientErrorSummary.style.display = 'none';
+        clientErrorSummary.innerHTML = '';
+        Object.values(campos).forEach(el => el && el.classList.remove('invalid', 'valid'));
+        Object.keys(campos).forEach(key => {
+            const el = document.getElementById('err-' + key);
+            if (el) el.textContent = '';
+        });
+        let errors = [];
+        let errorMessages = [];
+        let hasErrors = false;
+        Object.keys(campos).forEach(key => {
+            const input = campos[key];
+            if (!input) return;
+            const { isValid, errorMsg } = validateField(input);
+            if (!isValid) {
+                hasErrors = true;
+                input.classList.add('invalid');
+                errors.push({ param: key, msg: errorMsg });
+                errorMessages.push('<li>' + errorMsg + '</li>');
+            } else if (input.value.trim() !== '') {
+                 input.classList.add('valid');
+            }
+        });
+        if (hasErrors) {
+            e.preventDefault();
+            errors.forEach(err=>{
+                const el = document.getElementById('err-' + err.param);
+                if (el) el.textContent = err.msg;
+            });
+            clientErrorSummary.focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+    });
+    Object.values(campos).forEach(input => {
+        if (!input) return;
+        input.addEventListener('input', () => {
+            const { isValid, errorMsg } = validateField(input);
+            const feedbackId = input.id === 'email-contato' ? 'err-email' : ('err-' + input.id);
+            const feedback = document.getElementById(feedbackId);
+            input.classList.remove('invalid', 'valid');
+            const hasValue = input.type === 'file' ? !!(input.files && input.files[0]) : input.value.trim() !== '';
+            if (!isValid && hasValue) {
+                input.classList.add('invalid');
+                if (feedback) feedback.textContent = errorMsg;
+            } else if (isValid && hasValue) {
+                input.classList.add('valid');
+                if (feedback) feedback.textContent = '';
+            } else {
+                if (feedback) feedback.textContent = '';
+            }
+        });
+        if (input.type === 'file') {
+            input.addEventListener('change', () => input.dispatchEvent(new Event('input')));
+        }
+    });
+})();
+</script>
+</body>
+</html>

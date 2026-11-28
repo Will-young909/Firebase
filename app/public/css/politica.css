@@ -1,0 +1,295 @@
+/* ================== VARIÁVEIS E BASE ================== */
+:root {
+  --color-primary: #800020;
+  --color-secondary: #b22222;
+  --color-background: #f7f8fa;
+  --color-card-bg: #fff;
+  --color-text-dark: #222;
+  --color-text-secondary: #4a4a4a;
+  --color-text-light: #fff;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ================== HEADER ================== */
+header {
+  background: #fff;
+  border-bottom: 2px solid var(--color-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  margin-top: 10px;
+  margin-left: -15px;
+  width: 120px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #800020;
+  cursor: pointer;
+}
+
+/* ================== SIDEBAR ================== */
+nav {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100vh;
+  background: var(--color-primary);
+  padding-top: 60px;
+  transition: 0.3s ease;
+  z-index: 1001;
+}
+
+nav.active {
+  left: 0;
+}
+
+.nav-links {
+  list-style: none;
+}
+
+.nav-links li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a {
+  display: block;
+  padding: var(--spacing-md);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.nav-links a:hover {
+  background: var(--color-secondary);
+}
+
+#close-menu {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+#overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Botão de recolher (desktop) */
+#toggle-menu {
+  position: absolute;
+  top: 15px;
+  right: -17px; /* Posicionado fora do painel */
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  border: 2px solid rgba(255,255,255,0.2);
+  display: none; 
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1003;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#toggle-menu:hover { transform: scale(1.05); }
+
+#toggle-menu svg { transform-origin: center; transition: transform 0.3s ease; }
+
+svg {
+  object-fit: contain;
+  width: 24px;
+  height: 24px;
+  stroke: #fff;
+}
+
+/* ================== CONTEÚDO ================== */
+main {
+  flex-grow: 1;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.content {
+  max-width: 850px;
+  margin: 0 auto;
+  background: var(--color-card-bg);
+  padding: var(--spacing-lg);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.content h1 {
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+}
+
+.content h2 {
+  color: var(--color-secondary);
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+}
+
+.content p, li {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+  text-align: justify;
+  line-height: 1.7;
+}
+
+.content ul {
+  list-style: disc inside;
+  margin-bottom: var(--spacing-md);
+
+}
+
+.content li {
+  line-height: 0.8;
+}
+
+/* ================== FOOTER ================== */
+footer {
+  background: var(--color-primary);
+  color: var(--color-text-light);
+  text-align: center;
+  padding: var(--spacing-md);
+  font-size: 0.9rem;
+}
+
+footer svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+footer a {
+  color: var(--color-text-light);
+}
+
+/* ================== MEDIA QUERIES ================== */
+@media (min-width: 768px) {
+  .menu-btn,
+  #overlay,
+  #close-menu {
+    display: none;
+  }
+
+  #toggle-menu { display: flex; }
+
+  nav {
+    left: 0;
+    width: 260px;
+    border-right: 2px solid var(--color-primary);
+    padding-top: 0;
+  }
+
+  main {
+    margin-left: 260px;
+    transition: margin-left 0.3s ease;
+    position: sticky;
+    left: 25%;
+  }
+
+  nav.collapsed {
+    width: 70px;
+  }
+
+  nav.collapsed ~ main {
+    margin-left: 70px;
+  }
+
+  nav.collapsed a,
+  nav.collapsed .dropdown-toggle .label {
+    text-indent: -9999px;
+    white-space: nowrap;
+    overflow: hidden;
+    display: none;
+  }
+
+  nav.collapsed .nav-links li {
+    line-height: 42px;
+    overflow: hidden;
+    display: none;
+  }
+
+  nav.collapsed a {
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+  }
+
+  nav.collapsed .dropdown-toggle {
+      justify-content: center;
+  }
+
+  nav.collapsed .dropdown-toggle .arrow {
+      display: none;
+  }
+
+  .logo {
+    position: absolute;
+    top: -10px;
+    left: 265px;
+    width: 175px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content {
+    padding: 40px 60px;
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= activity.title %> | RegiMath</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=OpenDyslexic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/atividades.css">
+    <link rel="stylesheet" href="../css/accessibility.css">
+    <link rel="icon" href="../imagens/Regimath_sem fundo cor preto2.png" />
+    <style>
+        /* ============ MOBILE FIRST (BASE) ============ */
+        :root {
+            --bordo: #800020;
+            --bordo-claro: #a83244;
+            --dourado: #ffd700;
+            --branco: #ffffff;
+            --cinza-fundo: #f7f8fa;
+            --cinza-texto: #555555;
+            --verde: #27ae60;
+            --radius: 12px;
+        }
+
+        body.no-scroll { overflow: hidden; }
+
+        .atividade-responder-card {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .question {
+            margin-bottom: 16px;
+            padding: 12px;
+            border: 1px solid var(--color-border, #ddd);
+            border-radius: var(--radius);
+            background: var(--branco);
+        }
+
+        .question-title {
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--cinza-fundo);
+            cursor: pointer;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        .options input[type="radio"] {
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .activity-submit-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .activity-submit-actions .btn-primary,
+        .activity-submit-actions .btn-secondary-link {
+            margin-top: 0;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .correct { color: #1b7f43; }
+        .incorrect { color: #c0392b; }
+
+        /* Botão de Dica */
+        .btn-dica {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--bordo);
+            color: var(--branco);
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: var(--font-family);
+            transition: background-color 0.2s;
+            margin-top: 12px;
+        }
+
+        .btn-dica:hover { background-color: var(--bordo-claro); }
+        .btn-dica:disabled { background-color: #ccc; cursor: not-allowed; }
+        .btn-dica .fa-spinner { animation: spin 1s linear infinite; }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Container da Dica */
+        .dica-container {
+            margin-top: 12px;
+            padding: 12px 14px;
+            background-color: #eaf5fd;
+            border-radius: 8px;
+            border-left: 4px solid var(--bordo);
+            color: #2c3e50;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .dica-container p { margin: 0; }
+        .dica-container::before {
+            content: "\f0eb";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            margin-right: 8px;
+            color: var(--bordo);
+        }
+
+        /* Modais (Mobile-first: bottom sheet em telas pequenas) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 200;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal-backdrop.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--branco);
+            border-radius: 16px 16px 0 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: none;
+            max-height: calc(100dvh - 20px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(24px);
+            transition: transform 0.3s ease-out;
+        }
+
+        .modal-backdrop.visible .modal { transform: translateY(0); }
+
+        .modal-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--bordo);
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #888;
+            padding: 0 2px;
+            flex-shrink: 0;
+        }
+
+        .modal-body {
+            padding: 16px;
+            text-align: left;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-body p {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: var(--cinza-texto);
+            line-height: 1.5;
+        }
+
+        .modal-footer {
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 10px;
+        }
+
+        .btn-modal {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-confirm { background-color: var(--verde); color: var(--branco); }
+        .btn-confirm:hover { background-color: #219150; }
+        .btn-cancel { background-color: #eee; color: #333; }
+        .btn-cancel:hover { background-color: #ddd; }
+
+        .pass-options-modal {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+            text-align: left;
+        }
+
+        .pass-card-modal {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .pass-card-modal:hover { border-color: var(--bordo); }
+        .pass-card-modal h4 { font-size: 1rem; color: var(--bordo-claro); margin: 0 0 4px; line-height: 1.3; }
+        .pass-card-modal p { font-size: 0.88rem; margin: 0; line-height: 1.45; }
+
+        /* ============ TELA RESPONSIVA 1: TABLET (min-width: 768px) ============ */
+        @media (min-width: 768px) {
+            .atividade-responder-card {
+                max-width: 720px;
+            }
+
+            .question {
+                padding: 16px;
+                margin-bottom: 18px;
+            }
+
+            .question-title {
+                font-size: 1.02rem;
+            }
+
+            .btn-dica {
+                width: auto;
+                padding: 8px 14px;
+            }
+
+            .activity-submit-actions {
+                flex-direction: row;
+                align-items: center;
+                gap: 12px;
+                margin-top: 20px;
+            }
+
+            .activity-submit-actions .btn-primary,
+            .activity-submit-actions .btn-secondary-link {
+                width: auto;
+                min-width: 160px;
+            }
+
+            .modal-backdrop {
+                align-items: center;
+                padding: 16px;
+            }
+
+            .modal {
+                width: min(100%, 520px);
+                max-height: calc(100dvh - 32px);
+                border-radius: var(--radius);
+                transform: translateY(-20px);
+            }
+
+            .modal-header { padding: 15px 22px; }
+            .modal-header h3 { font-size: 1.2rem; }
+            .modal-body { padding: 20px 22px; text-align: center; }
+            .modal-body p { font-size: 1rem; margin-bottom: 14px; }
+            .pass-options-modal { gap: 12px; margin-top: 16px; }
+            .pass-card-modal { padding: 14px; }
+            .pass-card-modal h4 { font-size: 1.05rem; }
+            .pass-card-modal p { font-size: 0.9rem; }
+
+            .modal-footer {
+                padding: 14px 22px;
+                flex-direction: row;
+                justify-content: flex-end;
+                gap: 10px;
+            }
+
+            .btn-modal {
+                width: auto;
+                min-height: auto;
+            }
+        }
+
+        /* ============ TELA RESPONSIVA 2: DESKTOP (min-width: 1024px) ============ */
+        @media (min-width: 1024px) {
+            .atividade-responder-card {
+                max-width: 820px;
+            }
+
+            .question {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            .question-title {
+                font-size: 1.05rem;
+            }
+
+            .options label {
+                padding: 10px 12px;
+                font-size: 1rem;
+            }
+
+            .dica-container {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><i class="fas fa-universal-access"></i>Acessibilidade</button>
+
+    <header class="header">
+        <a href="/">
+            <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo">
+        </a>
+    </header>
+
+    <main class="atividades-container">
+        <div class="form-builder-card atividade-responder-card">
+            <section class="form-header">
+                <h1><%= activity.title %></h1>
+                <p><%= activity.description %></p>
+                <% if (activity.professorNome) { %>
+                    <p><strong>Professor:</strong> <%= activity.professorNome %></p>
+                <% } %>
+            </section>
+
+            <% if (activity && activity.questions && activity.questions.length > 0) { %>
+                <% const isTest = activity.isTest || false; %>
+                <form id="activity-form" action="<%= isTest ? '/submit-test/' : '/submit-activity/' %><%= activity.id %>" method="POST">
+                    <% activity.questions.forEach((question, index) => { %>
+                        <div class="question">
+                            <p class="question-title"><strong>Questão <%= index + 1 %>:</strong> <%= question.text || question.title %></p>
+                            <div class="options">
+                                <% if (question.type === 'multiple_choice' && question.options) { %>
+                                    <% Object.entries(question.options).forEach(([key, value]) => { %>
+                                        <label>
+                                            <input type="radio" name="answers[<%= index %>]" value="<%= key %>" required>
+                                            <span><%= value %></span>
+                                        </label>
+                                    <% }); %>
+                                <% } else if (question.type === 'short_text') { %>
+                                    <input type="text" name="answers[<%= index %>]" class="form-control" placeholder="Digite sua resposta curta aqui" required>
+                                <% } else if (question.type === 'long_text') { %>
+                                    <textarea name="answers[<%= index %>]" class="form-control" rows="4" placeholder="Digite sua resposta completa aqui" required></textarea>
+                                <% } else if (question.options) { %>
+                                    <% Object.entries(question.options).forEach(([key, value]) => { %>
+                                        <label>
+                                            <input type="radio" name="answers[<%= index %>]" value="<%= key %>" required>
+                                            <span><%= value %></span>
+                                        </label>
+                                    <% }); %>
+                                <% } else { %>
+                                    <p>Esta é uma questão dissertativa. Responda abaixo:</p>
+                                    <textarea name="answers[<%= index %>]" class="form-control" rows="4" required></textarea>
+                                <% } %>
+                            </div>
+
+                            <% if (locals.user && locals.user.tipo === 'aluno') { %>
+                                <button type="button" class="btn-dica" data-question-index="<%= index %>">
+                                    <i class="fas fa-lightbulb"></i> Solicitar Dica
+                                </button>
+                                <div class="dica-container" id="dica-container-<%= index %>"></div>
+                            <% } %>
+                        </div>
+                    <% }); %>
+
+                    <div class="activity-submit-actions">
+                        <button type="submit" class="btn-primary">Finalizar Atividade</button>
+                        <a href="javascript:history.back()" class="btn-primary">Voltar</a>
+                    </div>
+                </form>
+            <% } else { %>
+                <p>Esta atividade ainda não possui questões.</p>
+            <% } %>
+
+            <div id="result-container" class="result" style="display: none;">
+                <h3>Resultados:</h3>
+                <p id="score"></p>
+                <div id="feedback"></div>
+            </div>
+        </div>
+    </main>
+
+    <% if (locals.user && locals.user.tipo === 'aluno') { %>
+        <div id="activatePassModal" class="modal-backdrop">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3><i class="fas fa-star"></i> Benefício Exclusivo</h3>
+                    <button type="button" class="close-button" aria-label="Fechar">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>As dicas são um benefício para usuários com <strong>Passe de Estudos</strong>.</p>
+                    <p>Você tem um passe disponível! Deseja ativá-lo para esta atividade e ter acesso a todas as dicas?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal btn-cancel">Agora não</button>
+                    <button type="button" id="confirmActivatePass" class="btn-modal btn-confirm">Sim, ativar!</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="purchasePassModal" class="modal-backdrop">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3><i class="fas fa-unlock-alt"></i> Desbloqueie as Dicas</h3>
+                    <button type="button" class="close-button" aria-label="Fechar">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>As dicas são um benefício exclusivo dos <strong>Passes de Estudos</strong>. Adquira um para continuar!</p>
+                    <div class="pass-options-modal">
+                        <a href="/comprar-passe/quantidade_10" class="pass-card-modal">
+                            <h4>Passe +10 (R$ 10,00)</h4>
+                            <p>+10 atividades para usar quando quiser.</p>
+                        </a>
+                        <a href="/comprar-passe/diario" class="pass-card-modal">
+                            <h4>Passe Diário (R$ 15,00)</h4>
+                            <p>Atividades ilimitadas por 24 horas.</p>
+                        </a>
+                        <a href="/comprar-passe/semanal" class="pass-card-modal">
+                            <h4>Passe Semanal (R$ 25,00)</h4>
+                            <p>Atividades ilimitadas por 7 dias.</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal btn-cancel">Continuar sem dica</button>
+                </div>
+            </div>
+        </div>
+    <% } %>
+
+    <script src="../js/accessibility.js"></script>
+    <script>
+        const isTest = <%- JSON.stringify(activity.isTest || false) %>;
+
+        if (false && !isTest) {
+            document.getElementById('activity-form')?.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const activity = <%- JSON.stringify(activity) %>;
+                if (!activity || !activity.questions) return;
+
+                let score = 0;
+                const feedbackContainer = document.getElementById('feedback');
+                feedbackContainer.innerHTML = '';
+
+                activity.questions.forEach((question, index) => {
+                    const feedbackElement = document.createElement('p');
+                    let isCorrect = false;
+                    const questionName = `answers[${index}]`;
+                    const questionType = question.type || (question.options ? 'multiple_choice' : 'long_text');
+
+                    if (questionType === 'multiple_choice' && question.options) {
+                        const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                        if (selectedOption) {
+                            isCorrect = selectedOption.value.toLowerCase() === (question.correct || '').toLowerCase();
+                            if (isCorrect) score++;
+                            
+                            const correctOptionText = question.options[question.correct];
+                            feedbackElement.innerHTML = `Questão ${index + 1}: <span class="${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? 'Correto!' : `Incorreto. Resposta correta: ${correctOptionText}`}</span>`;
+                        } else {
+                            feedbackElement.innerHTML = `Questão ${index + 1}: <span class="incorrect">Não respondida.</span>`;
+                        }
+                    } else if (questionType === 'short_text' || questionType === 'long_text') {
+                        const userInput = document.querySelector(`[name="${questionName}"]`).value.trim();
+                        if (userInput) {
+                            isCorrect = userInput.toLowerCase() === (question.correctAnswer || '').toLowerCase();
+                            if (isCorrect) score++;
+                            feedbackElement.innerHTML = `Questão ${index + 1}: <span class="${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? 'Correto!' : `Incorreto. Resposta esperada: ${question.correctAnswer}`}</span>`;
+                        } else {
+                            feedbackElement.innerHTML = `Questão ${index + 1}: <span class="incorrect">Não respondida.</span>`;
+                        }
+                    }
+                    feedbackContainer.appendChild(feedbackElement);
+                });
+
+                const totalQuestions = activity.questions.length;
+                document.getElementById('score').innerText = `Você acertou ${score} de ${totalQuestions} questões.`;
+                document.getElementById('result-container').style.display = 'block';
+
+                const formElements = document.getElementById('activity-form').elements;
+                for (let i = 0; i < formElements.length; i++) {
+                    formElements[i].disabled = true;
+                }
+            });
+        }
+
+        const user = <%- JSON.stringify(locals.user || null) %>;
+        if (user && user.tipo === 'aluno') {
+            const pageData = {
+                activityId: '<%= activity.id %>',
+                isUsingPass: <%= locals.usouPasseNaAtividade || false %>,
+                hasAvailablePass: <%- JSON.stringify(locals.passeDisponivel || { passeAtivo: false }) %>,
+                hintsUnlocked: <%= locals.hintsUnlocked || false %>
+            };
+
+            let activeQuestionIndex = null;
+
+            function openModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add('visible');
+                    document.body.classList.add('no-scroll');
+                }
+            }
+
+            function closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('visible');
+                    document.body.classList.remove('no-scroll');
+                }
+            }
+
+            async function fetchHint(questionIndex) {
+                const button = document.querySelector(`.btn-dica[data-question-index="${questionIndex}"]`);
+                const hintContainer = document.getElementById(`dica-container-${questionIndex}`);
+                
+                if (!button || !hintContainer) return;
+
+                button.disabled = true;
+                button.innerHTML = '<i class="fas fa-spinner"></i> Gerando...';
+
+                try {
+                    const response = await fetch(`/api/atividade/${pageData.activityId}/dica/${questionIndex}`);
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({ message: 'Não foi possível obter a dica.' }));
+                        throw new Error(errorData.message);
+                    }
+                    const data = await response.json();
+
+                    hintContainer.innerHTML = `<p>${data.dica}</p>`;
+                    hintContainer.style.display = 'block';
+                    button.style.display = 'none';
+
+                } catch (error) {
+                    console.error("Erro ao buscar dica:", error);
+                    hintContainer.innerHTML = `<p><strong>Erro:</strong> ${error.message}</p>`;
+                    hintContainer.style.display = 'block';
+                    button.innerHTML = '<i class="fas fa-lightbulb"></i> Tentar Novamente';
+                    button.disabled = false;
+                }
+            }
+
+            document.querySelectorAll('.btn-dica').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const questionIndex = event.currentTarget.dataset.questionIndex;
+                    activeQuestionIndex = questionIndex;
+
+                    if (pageData.hintsUnlocked) {
+                        fetchHint(questionIndex);
+                    } else if (pageData.hasAvailablePass.passeAtivo) {
+                        openModal('activatePassModal');
+                    } else {
+                        openModal('purchasePassModal');
+                    }
+                });
+            });
+
+            document.getElementById('confirmActivatePass')?.addEventListener('click', async () => {
+                const button = document.getElementById('confirmActivatePass');
+                button.disabled = true;
+                button.textContent = 'Ativando...';
+
+                try {
+                    const response = await fetch('/api/passe/ativar-para-dicas', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ activityId: pageData.activityId })
+                    });
+
+                    if (!response.ok) throw new Error('Falha ao ativar o passe.');
+
+                    pageData.hintsUnlocked = true;
+                    closeModal('activatePassModal');
+                    
+                    if (activeQuestionIndex !== null) {
+                        fetchHint(activeQuestionIndex);
+                    }
+                } catch (error) {
+                    console.error("Erro ao ativar passe:", error);
+                    Swal.fire("Ocorreu um erro ao ativar seu passe. Por favor, recarregue a página e tente novamente.");
+                    button.disabled = false;
+                    button.textContent = 'Sim, ativar!';
+                }
+            });
+
+            document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+                backdrop.addEventListener('click', function(event) {
+                    if (event.target === this) closeModal(this.id);
+                });
+                backdrop.querySelectorAll('.close-button, .btn-cancel').forEach((closeButton) => {
+                    closeButton.addEventListener('click', () => closeModal(backdrop.id));
+                });
+            });
+        }
+    </script>
+</body>
+</html>

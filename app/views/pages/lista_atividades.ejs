@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Atividades | RegiMath</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=OpenDyslexic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/accessibility.css">
+    <link rel="icon" href="../imagens/Regimath_sem fundo cor preto2.png" />
+    <style>
+    :root {
+  --bordo: #800020;
+  --bordo-claro: #a83244;
+  --dourado: #ffd700;
+  --branco: #fff;
+  --cinza-fundo: #f7f8fa;
+  --cinza-texto: #555;
+  --verde: #27ae60;
+  --laranja: #f39c12;
+  --radius: 12px;
+  --font: "Poppins", sans-serif;
+}
+
+        *,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+header {
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px; /* Padding ajustado */
+  position: block;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid #800020;
+  height: 60px;
+}
+
+.logo {
+  margin-top: 10px;
+  margin-left: -15px;
+  width: 120px;
+  height: 70px;
+  object-fit: contain;
+}
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cinza-fundo);
+            color: var(--cinza-texto);
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            
+            margin: 20px auto;
+            background-color: var(--branco);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #4a4a4a;
+            border-bottom: 2px solid var(--bordo);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .li {
+            background-color: var(--cinza-fundo);
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        h3 {
+            margin: 0 0 5px 0;
+            color: var(--bordo);
+        }
+        p {
+            margin: 0;
+        }
+        .no-activities {
+            text-align: center;
+            color: #777;
+        }
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--bordo);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+        .btn-edit {
+            background-color: var(--bordo);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+        }        
+        .subheader__back { border: none; background: none; color: var(--bordo); font-weight: 600; font-size: 0.9rem; padding: 0.35rem 0.6rem; border-radius: 999px; cursor: pointer; transition: 0.25s ease; }
+        .subheader__back:hover { background: rgba(128, 0, 32, 0.06); }
+    </style>
+</head>
+<body>
+    <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+    <header>
+        <a href="/">
+           <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo">
+         </a>
+         <a class="subheader__back" href="/" aria-label="Voltar à página inicial" style="text-decoration: none;">
+            <i class="fas fa-arrow-left"></i> Home
+          </a>
+       </header>
+    <main class="container">
+        <h2><i class="fas fa-tasks"></i> Atividades Criadas</h2>
+        <% if (locals.activities && locals.activities.length > 0) { %>
+            <ul>
+                <% locals.activities.forEach(activity => { %>
+                    <li class="li">
+                        <div>
+                            <h3><%= activity.title %></h3>
+                            <p><%= activity.description %></p>
+                        </div>
+                        <a href="/atividades/editar/<%= activity.id %>" class="btn-edit">Editar</a>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p class="no-activities">Nenhuma atividade criada ainda.</p>
+        <% } %>
+        <a href="/atividades" class="btn-primary">Criar Nova Atividade</a>
+        </main>
+        <script src="../js/accessibility.js"></script>
+</body>
+</html>

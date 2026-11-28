@@ -1,0 +1,86 @@
+{
+  "preferences": [
+    {
+      "checkoutId": "cd64339b-56d4-4836-b7a9-3448243c70b4",
+      "status": "approved",
+      "paymentId": "1355599967"
+    },
+    {
+      "checkoutId": "c430e573-c4e3-4eba-a4ab-6b6efb048906",
+      "status": "approved",
+      "paymentId": "1355599973"
+    },
+    {
+      "checkoutId": "24f3ee2a-2b39-464c-8d87-c2d035fd6a12",
+      "status": "approved",
+      "paymentId": "1355599979"
+    },
+    {
+      "checkoutId": "36323427-c649-4b33-8da8-7b4dc711dcfc",
+      "preferenceId": "2688692905-063118a5-3551-4ce2-b2e1-37e24b4a639e",
+      "room": "chat_2dd53c8e0b747182-d5014ee1e44aae8d",
+      "descricao": "Aula agendada - 24/11/2026 07:00-07:30",
+      "valor": 4,
+      "createdBy": "2dd53c8e0b747182",
+      "alunoId": "d5014ee1e44aae8d",
+      "professorId": null,
+      "horarioId": null,
+      "status": "approved",
+      "createdAt": "2026-11-24T02:42:32.240Z",
+      "paymentId": "1356081977"
+    },
+    {
+      "checkoutId": "3eb4d3fd-8e3f-4fbd-af2a-95b33f59808f",
+      "preferenceId": "2688692905-bda72053-eabb-4d83-9714-e9b5f819f799",
+      "room": "chat_2dd53c8e0b747182-d5014ee1e44aae8d",
+      "descricao": "Aula com Julia - 2026-11-24 05:00",
+      "valor": 4,
+      "createdBy": "2dd53c8e0b747182",
+      "alunoId": "d5014ee1e44aae8d",
+      "professorId": "2dd53c8e0b747182",
+      "horarioId": 56,
+      "status": "pending",
+      "createdAt": "2026-11-24T02:46:02.367Z"
+    },
+    {
+      "checkoutId": "64c9ecd1-02b2-49c2-b270-672de773ce2d",
+      "preferenceId": "2688692905-493bded2-f279-49ce-9e8c-9b519e70b155",
+      "room": "chat_f14f816434baf77d-f1acf67836df194c",
+      "descricao": "Aula com Gabriel - 2026-11-26 15:00",
+      "valor": 4,
+      "createdBy": "f14f816434baf77d",
+      "alunoId": "f1acf67836df194c",
+      "professorId": "f14f816434baf77d",
+      "horarioId": 4,
+      "status": "pending",
+      "createdAt": "2026-11-26T15:54:38.444Z"
+    },
+    {
+      "checkoutId": "e13fb501-6787-4289-a7f1-dd54cca6bb6b",
+      "preferenceId": "2688692905-81086742-61cf-42b0-9e61-454ef825b440",
+      "room": "chat_f14f816434baf77d-f1acf67836df194c",
+      "descricao": "Aula com Gabriel - 2026-11-26 17:30",
+      "valor": 4,
+      "createdBy": "f14f816434baf77d",
+      "alunoId": "f1acf67836df194c",
+      "professorId": "f14f816434baf77d",
+      "horarioId": 5,
+      "status": "pending",
+      "createdAt": "2026-11-26T16:11:33.598Z"
+    },
+    {
+      "checkoutId": "56a4105b-3191-4eef-bf0f-42ee8e92353f",
+      "preferenceId": "2688692905-21e228c7-e7bd-4b6b-b53e-30d013fb5dec",
+      "room": "chat_f14f816434baf77d-f1acf67836df194c",
+      "descricao": "Aula com Gabriel - 2026-11-26 19:00",
+      "valor": 4,
+      "createdBy": "f14f816434baf77d",
+      "alunoId": "f1acf67836df194c",
+      "professorId": "f14f816434baf77d",
+      "horarioId": 6,
+      "status": "pending",
+      "createdAt": "2026-11-26T16:39:46.901Z"
+    }
+  ],
+  "payments": []
+}

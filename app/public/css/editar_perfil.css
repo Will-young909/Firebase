@@ -1,0 +1,490 @@
+/* ============ VARIÁVEIS CSS ============ */
+:root {
+  --vinho: #800020;
+  --bordo: #800020;
+  --vinho-escuro: #b22222;
+  --dourado: #e7b416;
+  --cinza: #555555;
+  --fundo: #f7f8fa;
+  --branco: #ffffff;
+  --sombra: 0 5px 20px rgba(0, 0, 0, 0.08);
+  --raio: 16px;
+  --transicao: 0.3s ease;
+  --fonte: "Poppins", sans-serif;
+}
+
+/* ============ RESET & BASE (MOBILE FIRST) ============ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte);
+  background: var(--fundo);
+  color: var(--cinza);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* ============ HEADER ============ */
+.topbar {
+  background: var(--branco);
+  box-shadow: var(--sombra);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--vinho);
+  height: 60px;
+  width: 100%;
+}
+
+.logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.subheader__back {
+  border: none;
+  background: none;
+  color: var(--bordo);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.subheader__back:hover {
+  background: rgba(128, 0, 32, 0.06);
+}
+
+/* Overlay */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 1001;
+}
+
+#overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============ CONTAINER & CARDS ============ */
+.perfil-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 16px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.conteudo-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.card {
+  color: var(--vinho);
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 18px 16px;
+  animation: fadeIn 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.card h2 {
+  color: var(--vinho);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============ FORMULÁRIO ============ */
+.form-edicao {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--vinho-escuro);
+  margin-bottom: 6px;
+}
+
+.required {
+  color: #c0392b;
+  font-weight: 700;
+}
+
+input,
+textarea,
+select,
+#changePasswordForm input {
+  width: 100%;
+  color: var(--cinza);
+  background: var(--branco);
+  padding: 12px 14px;
+  border: 1.5px solid #ccc;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: var(--fonte);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+#changePasswordForm input:focus {
+  border-color: var(--dourado);
+  box-shadow: 0 0 8px rgba(231, 180, 22, 0.4);
+  outline: none;
+}
+
+.input-dica {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* Upload */
+.foto-upload {
+  background: var(--branco);
+  border-radius: var(--raio);
+  padding: 16px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.foto-preview {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 4px solid var(--vinho);
+  object-fit: cover;
+}
+
+.btn-trocar-foto {
+  background: var(--dourado);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #222;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-trocar-foto:hover {
+  background: #d8ac11;
+}
+
+/* ============ BOTÕES ============ */
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.btn-salvar,
+#btn-change-password,
+.btn-alterar-senha {
+  width: 100%;
+  background: var(--vinho);
+  color: var(--branco);
+  padding: 13px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.btn-salvar:hover,
+#btn-change-password:hover,
+.btn-alterar-senha:hover {
+  background: var(--vinho-escuro);
+}
+
+.remove-discipline,
+.btn-add,
+#btn-cancel-change {
+  font-size: 0.95rem;
+  background: none;
+  color: var(--vinho);
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(128, 0, 32, 0.25);
+  transition: background-color 0.3s ease;
+}
+
+.btn-add {
+  align-self: flex-start;
+}
+
+.btn-add:hover,
+.remove-discipline:hover,
+#btn-cancel-change:hover {
+  background: #f2dede;
+}
+
+.btn-cancelar {
+  width: 100%;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-weight: 600;
+  color: var(--vinho);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-cancelar:hover {
+  color: var(--vinho-escuro);
+  background: rgba(128, 0, 32, 0.06);
+}
+
+/* Security Card */
+.seguranca-card {
+  text-align: center;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  width: 100%;
+}
+
+.seguranca-card h2 {
+  justify-content: center;
+}
+
+/* Alertas */
+.alert {
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.alert-error {
+  background: #fce4e4;
+  color: #c62828;
+}
+
+.alert-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* ============ CALENDÁRIO ============ */
+.btn-pagamento {
+  background: #555;
+}
+
+.btn-pagamento:hover {
+  background: #333;
+}
+
+.btn-salvar-agenda {
+  background: #27ae60;
+  color: var(--branco);
+  border: none;
+  padding: 13px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transicao);
+  margin-top: 12px;
+  width: 100%;
+}
+
+.btn-salvar-agenda:hover {
+  background: #1e8449;
+}
+
+.calendar-grid h3 {
+  text-align: center;
+  color: var(--vinho);
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.dia-header {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cinza);
+  text-align: center;
+  padding-bottom: 4px;
+}
+
+.dia,
+.dia-vazio {
+  background: #f5f5f5;
+  padding: 9px 0;
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  font-size: 0.88rem;
+  user-select: none;
+}
+
+.dia:hover {
+  background: #e0e0e0;
+}
+
+.dia-vazio {
+  background: transparent;
+  cursor: default;
+}
+
+.aula {
+  background: var(--vinho);
+  color: var(--branco);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.aula:hover {
+  background: var(--vinho-escuro);
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ TELA RESPONSIVA 1: TABLET (min-width: 768px) ============ */
+@media (min-width: 768px) {
+  .perfil-container {
+    max-width: 720px;
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .conteudo-principal {
+    gap: 24px;
+  }
+
+  .card {
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .card h2 {
+    font-size: 1.5rem;
+  }
+
+  .foto-preview {
+    width: 124px;
+    height: 124px;
+  }
+
+  .form-actions {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .btn-salvar,
+  #btn-change-password,
+  .btn-alterar-senha,
+  .btn-cancelar,
+  #btn-cancel-change {
+    width: auto;
+    min-width: 150px;
+  }
+
+  .btn-salvar-agenda {
+    width: auto;
+    min-width: 200px;
+    align-self: flex-start;
+  }
+}
+
+/* ============ TELA RESPONSIVA 2: DESKTOP (min-width: 1024px) ============ */
+@media (min-width: 1024px) {
+  .perfil-container {
+    max-width: 960px;
+    padding: 32px 24px;
+  }
+
+  .card {
+    padding: 32px;
+  }
+
+  .card h2 {
+    font-size: 1.65rem;
+  }
+
+  .form-edicao {
+    gap: 22px;
+  }
+}

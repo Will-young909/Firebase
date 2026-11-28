@@ -1,0 +1,503 @@
+/* ============================
+VARIÁVEIS E ESTILOS GERAIS
+(Mobile First - Base)
+============================ */
+:root {
+  --color-primary: #800020;
+  --color-secondary: #b22222;
+  --color-background: #f7f8fa;
+  --color-card-bg: #ffffff;
+  --color-text-dark: #222222;
+  --color-text-secondary: #666666;
+  --color-border: #dddddd;
+  --color-light-gray: #f0f0f0;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --border-radius: 12px;
+  --transition: 0.25s ease;
+  --font-family: 'Poppins', sans-serif;
+
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  --container-width: 100%;
+  --container-max-width: 960px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-background);
+  font-family: var(--font-family);
+  color: var(--color-text-dark);
+  margin: 0;
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-bottom: 5.5rem;
+}
+
+.header {
+  background: var(--color-card-bg);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px var(--spacing-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--color-primary);
+  height: 60px;
+  width: 100%;
+}
+
+.logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.subheader__back {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.subheader__back:hover {
+  background: rgba(128, 0, 32, 0.08);
+}
+
+/* Container principal */
+.atividades-container {
+  width: var(--container-width);
+  max-width: 100%;
+  margin: var(--spacing-md) auto;
+  padding: 0 var(--spacing-md);
+  animation: fadeIn 0.45s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================
+GERADOR IA & AÇÕES SUPERIORES
+============================ */
+.ia-generator-container {
+  margin-bottom: var(--spacing-md);
+}
+
+.ia-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+}
+
+#ia-prompt {
+  width: 100%;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  color: var(--color-text-dark);
+  background: var(--color-card-bg);
+  resize: vertical;
+  min-height: 76px;
+}
+
+#ia-prompt:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* ============================
+ESTRUTURA DO FORMULÁRIO
+============================ */
+.form-builder-card {
+  background-color: var(--color-card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: var(--spacing-md);
+  border-top: 6px solid var(--color-primary);
+}
+
+.form-header {
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.form-header input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid var(--color-border);
+  padding: var(--spacing-sm) 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-family: var(--font-family);
+  color: var(--color-text-dark);
+  background: transparent;
+  transition: border-color var(--transition);
+}
+
+.form-control {
+  color: var(--color-text-dark);
+  background: transparent;
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid var(--color-border);
+  padding: var(--spacing-sm) 0;
+  transition: border-color var(--transition);
+}
+
+.form-header input:focus,
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.form-header textarea {
+  width: 100%;
+  border: none;
+  margin-top: var(--spacing-sm);
+  font-size: 0.95rem;
+  font-family: var(--font-family);
+  color: var(--color-text-secondary);
+  resize: vertical;
+  min-height: 54px;
+  background: var(--color-card-bg);
+}
+
+.form-header textarea:focus {
+  outline: none;
+  border: 1.5px solid var(--color-light-gray);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+/* ============================
+BLOCO DE QUESTÃO
+============================ */
+.question-block {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.question-block:focus-within {
+  box-shadow: 0 0 0 2px rgba(128, 0, 32, 0.14);
+  border-color: var(--color-primary);
+}
+
+.question-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.question-header input,
+.correct-answer-input {
+  width: 100%;
+  color: var(--color-text-dark);
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-xs) 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  font-family: var(--font-family);
+  background-color: var(--color-card-bg);
+}
+
+.question-header input:focus,
+.correct-answer-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-primary);
+}
+
+.question-type-selector {
+  width: 100%;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: var(--font-family);
+  background-color: var(--color-card-bg);
+  color: var(--color-text-dark);
+}
+
+.question-content {
+  padding-top: var(--spacing-xs);
+}
+
+/* Opções de Múltipla Escolha */
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.option-item input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-dark);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 6px;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+}
+
+.option-item input[type="text"]:focus {
+  outline: none;
+  border-bottom-color: var(--color-primary);
+}
+
+/* ============================
+BOTÕES ÍCONE
+============================ */
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-size: 1.15rem;
+  padding: 6px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.btn-icon:hover {
+  background-color: var(--color-light-gray);
+  color: var(--color-primary);
+}
+
+.btn-icon:active {
+  transform: scale(0.96);
+}
+
+.btn-add-option {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-family: var(--font-family);
+  cursor: pointer;
+  padding: var(--spacing-xs) 0;
+  margin-top: var(--spacing-xs);
+  display: inline-block;
+}
+
+.question-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ============================
+BARRA DE AÇÕES FLUTUANTE
+============================ */
+.actions-toolbar {
+  position: fixed;
+  bottom: var(--spacing-md);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-xs);
+  background-color: var(--color-card-bg);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--color-border);
+}
+
+.actions-toolbar .btn-icon {
+  font-size: 1.3rem;
+}
+
+/* ============================
+BOTÕES PRINCIPAIS & SECUNDÁRIOS
+============================ */
+.btn-primary,
+.btn-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: var(--color-primary);
+  color: var(--color-card-bg);
+  padding: 11px var(--spacing-md);
+  border: none;
+  border-radius: 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  font-family: var(--font-family);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s, box-shadow 0.3s, transform 0.1s;
+}
+
+.btn-secondary-link {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+}
+
+.btn-secondary-link:hover {
+  background-color: rgba(128, 0, 32, 0.06);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-secondary);
+  box-shadow: 0 4px 10px rgba(128, 0, 32, 0.25);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+#save-activity {
+  margin-top: var(--spacing-md);
+}
+
+/* ============================
+TELA RESPONSIVA 1: TABLET (min-width: 768px)
+============================ */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: var(--spacing-xl);
+  }
+
+  .atividades-container {
+    max-width: 720px;
+    padding: var(--spacing-lg);
+    margin: var(--spacing-lg) auto;
+  }
+
+  .ia-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  .ia-actions .btn-primary,
+  .ia-actions .btn-secondary-link {
+    width: auto;
+  }
+
+  .form-builder-card {
+    padding: var(--spacing-lg);
+    border-top-width: 8px;
+  }
+
+  .form-header input {
+    font-size: 1.55rem;
+  }
+
+  .question-block {
+    padding: var(--spacing-md);
+  }
+
+  .question-header {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  .question-header input {
+    flex: 1;
+    width: auto;
+  }
+
+  .question-type-selector {
+    width: auto;
+    min-width: 165px;
+  }
+
+  #save-activity {
+    width: auto;
+    min-width: 200px;
+  }
+
+  .actions-toolbar {
+    left: auto;
+    right: var(--spacing-lg);
+    bottom: var(--spacing-lg);
+    transform: none;
+  }
+}
+
+/* ============================
+TELA RESPONSIVA 2: DESKTOP (min-width: 1024px)
+============================ */
+@media (min-width: 1024px) {
+  .atividades-container {
+    max-width: var(--container-max-width);
+    margin: var(--spacing-xl) auto;
+  }
+
+  .form-builder-card {
+    padding: var(--spacing-xl);
+  }
+
+  .form-header input {
+    font-size: 1.75rem;
+  }
+
+  .actions-toolbar {
+    position: fixed;
+    top: 90px;
+    right: var(--spacing-lg);
+    bottom: auto;
+    flex-direction: column;
+    border-radius: var(--border-radius);
+    padding: var(--spacing-xs);
+    gap: var(--spacing-xs);
+  }
+
+  .actions-toolbar .btn-icon {
+    font-size: 1.4rem;
+    padding: 8px;
+  }
+}

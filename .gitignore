@@ -1,0 +1,11 @@
+/node_modules
+package-lock.json
+.env
+.DS_Store
+npm-debug.log
+certs/
+migrations/
+tmp/
+consolidate_migrations.js
+historico_pagamento.js
+jest.config.js

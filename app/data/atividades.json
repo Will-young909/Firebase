@@ -1,0 +1,3400 @@
+{
+  "activities": [
+    {
+      "title": "Atividade para teste",
+      "description": "Uma atividade feita para testes",
+      "questions": [
+        {
+          "title": "A resposta é a 1º",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "1º",
+            "2º",
+            "3º"
+          ]
+        },
+        {
+          "title": "A resposta é \"Pikachu\"",
+          "type": "short_text",
+          "correctAnswer": "Pikachu"
+        }
+      ],
+      "id": "1vzxy6",
+      "professorId": "b3f6cf2b6d5143e5"
+    },
+    {
+      "id": "4v6jp",
+      "alunoId": "ef3ec1cc2a9ab183",
+      "isTest": true,
+      "title": "Exercício de Matemática - 5º Ano",
+      "description": "Este exercício contém 3 questões de múltipla escolha para avaliar conhecimentos básicos de matemática do 5º ano do Ensino Fundamental.",
+      "questions": [
+        {
+          "title": "João tem 45 reais e ganhou mais 20 reais de sua avó. Quantos reais João tem agora?",
+          "text": "João tem 45 reais e ganhou mais 20 reais de sua avó. Quantos reais João tem agora?",
+          "options": [
+            "25 reais",
+            "65 reais",
+            "45 reais",
+            "55 reais"
+          ],
+          "correct": "2",
+          "habilidade": "Adição",
+          "dificuldade": "facil"
+        },
+        {
+          "title": "Qual é o valor da expressão: 8 × (5 + 3)?",
+          "text": "Qual é o valor da expressão: 8 × (5 + 3)?",
+          "options": [
+            "64",
+            "72",
+            "40",
+            "56"
+          ],
+          "correct": "1",
+          "habilidade": "Multiplicação e adição",
+          "dificuldade": "medio"
+        },
+        {
+          "title": "Um retângulo tem 8 cm de comprimento e 5 cm de largura. Qual é o perímetro desse retângulo?",
+          "text": "Um retângulo tem 8 cm de comprimento e 5 cm de largura. Qual é o perímetro desse retângulo?",
+          "options": [
+            "13 cm",
+            "26 cm",
+            "40 cm",
+            "20 cm"
+          ],
+          "correct": "2",
+          "habilidade": "Geometria (perímetro)",
+          "dificuldade": "medio"
+        }
+      ]
+    },
+    {
+      "id": "ikxdco",
+      "alunoId": "c1ee4092da151be5",
+      "isTest": true,
+      "title": "Exercício de Revisão Matemática - 5º Ano",
+      "description": "Questões de múltipla escolha para avaliar conhecimentos básicos de matemática do 5º ano do Ensino Fundamental.",
+      "questions": [
+        {
+          "title": "Qual é o resultado da soma 345 + 278?",
+          "text": "Qual é o resultado da soma 345 + 278?",
+          "options": [
+            "513",
+            "623",
+            "613",
+            "523"
+          ],
+          "correct": "2",
+          "habilidade": "Adição",
+          "dificuldade": "facil"
+        },
+        {
+          "title": "Se um retângulo tem 12 cm de comprimento e 8 cm de largura, qual é o seu perímetro?",
+          "text": "Se um retângulo tem 12 cm de comprimento e 8 cm de largura, qual é o seu perímetro?",
+          "options": [
+            "20 cm",
+            "36 cm",
+            "40 cm",
+            "96 cm"
+          ],
+          "correct": "3",
+          "habilidade": "Geometria",
+          "dificuldade": "medio"
+        },
+        {
+          "title": "Qual fração representa 0,75 na forma fracionária?",
+          "text": "Qual fração representa 0,75 na forma fracionária?",
+          "options": [
+            "1/2",
+            "3/4",
+            "1/4",
+            "2/3"
+          ],
+          "correct": "2",
+          "habilidade": "Frações e Decimais",
+          "dificuldade": "facil"
+        }
+      ]
+    },
+    {
+      "id": "gow8i",
+      "alunoId": "1d1bf44cff77e139",
+      "isTest": true,
+      "title": "Exercício de Matemática - 5º Ano",
+      "description": "Exercício com 3 questões de múltipla escolha sobre operações básicas, frações e geometria para o 5º ano do ensino fundamental.",
+      "questions": [
+        {
+          "title": "Qual é o resultado de 456 + 321?",
+          "text": "Qual é o resultado de 456 + 321?",
+          "options": [
+            "777",
+            "787",
+            "767",
+            "757"
+          ],
+          "correct": "1",
+          "habilidade": "Adição",
+          "dificuldade": "facil"
+        },
+        {
+          "title": "João tem 3/4 de um bolo e come metade. Que fração do bolo ele comeu?",
+          "text": "João tem 3/4 de um bolo e come metade. Que fração do bolo ele comeu?",
+          "options": [
+            "1/2",
+            "3/8",
+            "1/4",
+            "3/4"
+          ],
+          "correct": "3",
+          "habilidade": "Frações",
+          "dificuldade": "medio"
+        },
+        {
+          "title": "Um quadrado tem lados medindo 6 cm. Qual é o seu perímetro?",
+          "text": "Um quadrado tem lados medindo 6 cm. Qual é o seu perímetro?",
+          "options": [
+            "12 cm",
+            "18 cm",
+            "24 cm",
+            "36 cm"
+          ],
+          "correct": "3",
+          "habilidade": "Geometria",
+          "dificuldade": "facil"
+        }
+      ]
+    },
+    {
+      "id": "3jw12l",
+      "alunoId": "516f91ffb9f1acf0",
+      "isTest": true,
+      "title": "Exercício de Matemática - 5º Ano",
+      "description": "Exercício com 3 questões de múltipla escolha para o 5º ano do Ensino Fundamental, abordando operações básicas e resolução de problemas.",
+      "questions": [
+        {
+          "title": "Maria tinha 45 reais e comprou um livro por 18 reais. Quanto dinheiro ela ainda tem?",
+          "text": "Maria tinha 45 reais e comprou um livro por 18 reais. Quanto dinheiro ela ainda tem?",
+          "options": [
+            "27 reais",
+            "33 reais",
+            "25 reais",
+            "37 reais"
+          ],
+          "correct": "1",
+          "habilidade": "Subtração",
+          "dificuldade": "facil"
+        },
+        {
+          "title": "Qual é o dobro de 15 mais 12?",
+          "text": "Qual é o dobro de 15 mais 12?",
+          "options": [
+            "42",
+            "30",
+            "36",
+            "48"
+          ],
+          "correct": "1",
+          "habilidade": "Multiplicação e Adição",
+          "dificuldade": "medio"
+        },
+        {
+          "title": "Um quadrado tem lados de 6 cm cada. Qual é o perímetro desse quadrado?",
+          "text": "Um quadrado tem lados de 6 cm cada. Qual é o perímetro desse quadrado?",
+          "options": [
+            "12 cm",
+            "18 cm",
+            "24 cm",
+            "36 cm"
+          ],
+          "correct": "3",
+          "habilidade": "Geometria",
+          "dificuldade": "facil"
+        }
+      ]
+    },
+    {
+      "id": "iqebj5",
+      "alunoId": "516f91ffb9f1acf0",
+      "isTest": true,
+      "title": "Atividade de Matemática - 5º Ano",
+      "description": "Exercício com 3 questões de múltipla escolha para avaliar habilidades básicas de matemática do 5º ano do ensino fundamental.",
+      "questions": [
+        {
+          "title": "Qual é o resultado de 245 + 137?",
+          "text": "Qual é o resultado de 245 + 137?",
+          "options": {
+            "1": "372",
+            "2": "382",
+            "3": "392",
+            "4": "402"
+          },
+          "correct": "2",
+          "habilidade": "Adição",
+          "dificuldade": "facil"
+        },
+        {
+          "title": "Um retângulo tem 8 cm de comprimento e 5 cm de largura. Qual é a área desse retângulo?",
+          "text": "Um retângulo tem 8 cm de comprimento e 5 cm de largura. Qual é a área desse retângulo?",
+          "options": {
+            "1": "13 cm²",
+            "2": "30 cm²",
+            "3": "40 cm²",
+            "4": "50 cm²"
+          },
+          "correct": "3",
+          "habilidade": "Geometria (Área)",
+          "dificuldade": "medio"
+        },
+        {
+          "title": "Qual fração representa 0,75?",
+          "text": "Qual fração representa 0,75?",
+          "options": {
+            "1": "1/4",
+            "2": "3/4",
+            "3": "1/2",
+            "4": "2/3"
+          },
+          "correct": "2",
+          "habilidade": "Frações",
+          "dificuldade": "facil"
+        }
+      ]
+    },
+    {
+      "title": "Exercícios de Frações com Múltipla Escolha",
+      "description": "Resolva 10 exercícios sobre frações com 3 alternativas de múltipla escolha cada.",
+      "questions": [
+        {
+          "title": "Qual é o valor da fração 3/4 na forma decimal?",
+          "type": "multiple_choice",
+          "options": [
+            "0,25",
+            "0,5",
+            "0,75"
+          ],
+          "correct": "3"
+        },
+        {
+          "title": "Simplifique a fração 8/12.",
+          "type": "multiple_choice",
+          "options": [
+            "4/6",
+            "2/3",
+            "1/2"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual é a fração equivalente a 2/5 com denominador 15?",
+          "type": "multiple_choice",
+          "options": [
+            "4/15",
+            "6/15",
+            "8/15"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Some as frações 1/3 e 1/6.",
+          "type": "multiple_choice",
+          "options": [
+            "1/9",
+            "1/2",
+            "2/9"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Subtraia 3/8 de 5/8.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "1/4",
+            "2/8",
+            "1/8"
+          ]
+        },
+        {
+          "title": "Multiplique 2/5 por 3/4.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "6/20",
+            "5/9",
+            "3/10"
+          ]
+        },
+        {
+          "title": "Divida 7/8 por 1/2.",
+          "type": "multiple_choice",
+          "options": [
+            "7/16",
+            "7/4",
+            "14/8"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual é a fração irredutível equivalente a 18/24?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "3/4",
+            "9/12",
+            "6/8"
+          ]
+        },
+        {
+          "title": "Some 1/2, 1/3 e 1/4.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "13/12",
+            "11/12",
+            "12/12"
+          ]
+        },
+        {
+          "title": "Subtraia 2/7 de 5/6.",
+          "type": "multiple_choice",
+          "options": [
+            "17/42",
+            "23/42",
+            "13/42"
+          ],
+          "correct": "2"
+        }
+      ],
+      "id": "wjukn",
+      "professorId": "7b0e763e1d8a3f19"
+    },
+    {
+      "id": "8l2jn",
+      "alunoId": "516f91ffb9f1acf0",
+      "isTest": false,
+      "title": "Exercício de Divisão - Múltipla Escolha",
+      "description": "Resolva 5 questões de múltipla escolha sobre divisão, cada uma com 3 alternativas. Escolha a alternativa correta para cada pergunta.",
+      "questions": [
+        {
+          "title": "Qual é o resultado de 48 dividido por 6?",
+          "habilidade": "Divisão básica",
+          "dificuldade": "facil",
+          "options": {
+            "1": "6",
+            "2": "8",
+            "3": "12"
+          },
+          "correct": "2"
+        },
+        {
+          "title": "Se dividirmos 100 por 4, qual é o quociente?",
+          "habilidade": "Divisão com números inteiros",
+          "dificuldade": "facil",
+          "options": {
+            "1": "20",
+            "2": "25",
+            "3": "30"
+          },
+          "correct": "2"
+        },
+        {
+          "title": "O resultado de 144 ÷ 12 é igual a:",
+          "habilidade": "Divisão com números maiores",
+          "dificuldade": "medio",
+          "options": {
+            "1": "10",
+            "2": "12",
+            "3": "14"
+          },
+          "correct": "2"
+        },
+        {
+          "title": "Dividindo 56 por 7, obtemos:",
+          "habilidade": "Divisão simples",
+          "dificuldade": "facil",
+          "options": {
+            "1": "6",
+            "2": "7",
+            "3": "8"
+          },
+          "correct": "3"
+        },
+        {
+          "title": "Qual é o valor de 1000 ÷ 25?",
+          "habilidade": "Divisão com números terminados em zero",
+          "dificuldade": "medio",
+          "options": {
+            "1": "30",
+            "2": "40",
+            "3": "50"
+          },
+          "correct": "2"
+        }
+      ],
+      "professorNome": "Abdala"
+    },
+    {
+      "title": "Perguntas matemáticas dissertativas",
+      "description": "Questões dissertativas sobre matemática",
+      "questions": [
+        {
+          "title": "Uma loja oferece 20% de desconto em um produto que custa R$ 150,00. Qual será o preço do produto após o desconto?",
+          "type": "short_text",
+          "correctAnswer": "R$ 120,00.",
+          "options": []
+        },
+        {
+          "title": "Uma escola possui 240 alunos. Em uma pesquisa, verificou-se que 35% dos alunos praticam futebol, 25% praticam vôlei e o restante não pratica nenhum desses dois esportes. a) Quantos alunos praticam futebol? b) Quantos alunos praticam vôlei? c) Quantos alunos não praticam nenhum dos dois esportes? (exemplo de formato esperado da resposta: a) X alunos; b) X alunos...)",
+          "type": "long_text",
+          "correctAnswer": "a) 84 alunos; b) 60 alunos; c) 96 alunos.",
+          "options": []
+        }
+      ],
+      "id": "5e37950775e100f3",
+      "professorId": "7b0e763e1d8a3f19"
+    },
+    {
+      "id": "73a94be0e0f5943b",
+      "alunoId": "d5014ee1e44aae8d",
+      "isTest": true,
+      "title": "Desafios Matemáticos do 5º Ano",
+      "description": "Exercício de matemática com questões de múltipla escolha abordando operações básicas, frações e geometria.",
+      "questions": [
+        {
+          "title": "João tem 145 figurinhas e ganhou mais 87 de seu aniversário. Com quantas figurinhas João ficou no total?",
+          "habilidade": "Soma",
+          "dificuldade": "facil",
+          "options": {
+            "1": "212",
+            "2": "222",
+            "3": "232",
+            "4": "242"
+          },
+          "correct": "C",
+          "text": "João tem 145 figurinhas e ganhou mais 87 de seu aniversário. Com quantas figurinhas João ficou no total?",
+          "type": "multiple_choice",
+          "correctAnswer": "C"
+        },
+        {
+          "title": "Uma pizza foi dividida em 8 pedaços iguais. Ana comeu 3 pedaços. Qual fração representa a quantidade de pizza que Ana comeu?",
+          "habilidade": "Frações",
+          "dificuldade": "medio",
+          "options": {
+            "1": "3/5",
+            "2": "5/8",
+            "3": "3/8",
+            "4": "8/3"
+          },
+          "correct": "C",
+          "text": "Uma pizza foi dividida em 8 pedaços iguais. Ana comeu 3 pedaços. Qual fração representa a quantidade de pizza que Ana comeu?",
+          "type": "multiple_choice",
+          "correctAnswer": "C"
+        },
+        {
+          "title": "Qual é o perímetro de um campo de futebol retangular que mede 40 metros de largura e 90 metros de comprimento?",
+          "habilidade": "Geometria",
+          "dificuldade": "dificil",
+          "options": {
+            "1": "130 metros",
+            "2": "220 metros",
+            "3": "260 metros",
+            "4": "3600 metros"
+          },
+          "correct": "B",
+          "text": "Qual é o perímetro de um campo de futebol retangular que mede 40 metros de largura e 90 metros de comprimento?",
+          "type": "multiple_choice",
+          "correctAnswer": "B"
+        }
+      ]
+    },
+    {
+      "id": "a867a6d87e86886f",
+      "alunoId": "518e4e96033b3459",
+      "isTest": true,
+      "title": "Exercício de Matemática - 1º Ano do Ensino Médio",
+      "description": "Lista com 10 questões de múltipla escolha abordando tópicos fundamentais do 1º ano do ensino médio, como funções, equações, geometria e estatística.",
+      "questions": [
+        {
+          "title": "Qual é a soma das raízes da equação do 2º grau x² - 7x + 10 = 0?",
+          "habilidade": "Equações do 2º Grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "5",
+            "2": "7",
+            "3": "10",
+            "4": "-7"
+          },
+          "correct": "B",
+          "text": "Qual é a soma das raízes da equação do 2º grau x² - 7x + 10 = 0?",
+          "type": "multiple_choice",
+          "correctAnswer": "B"
+        },
+        {
+          "title": "Dada a função afim f(x) = 3x - 5, qual é o valor de f(4)?",
+          "habilidade": "Funções do 1º Grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "7",
+            "2": "12",
+            "3": "17",
+            "4": "2"
+          },
+          "correct": "A",
+          "text": "Dada a função afim f(x) = 3x - 5, qual é o valor de f(4)?",
+          "type": "multiple_choice",
+          "correctAnswer": "A"
+        },
+        {
+          "title": "Qual é o valor da expressão numérica: 2³ + 4² - 10?",
+          "habilidade": "Expressões Numéricas",
+          "dificuldade": "facil",
+          "options": {
+            "1": "14",
+            "2": "24",
+            "3": "12",
+            "4": "18"
+          },
+          "correct": "A",
+          "text": "Qual é o valor da expressão numérica: 2³ + 4² - 10?",
+          "type": "multiple_choice",
+          "correctAnswer": "A"
+        },
+        {
+          "title": "Se um triângulo retângulo possui catetos medindo 6 cm e 8 cm, qual é o comprimento da hipotenusa?",
+          "habilidade": "Teorema de Pitágoras",
+          "dificuldade": "medio",
+          "options": {
+            "1": "14 cm",
+            "2": "10 cm",
+            "3": "12 cm",
+            "4": "100 cm"
+          },
+          "correct": "B",
+          "text": "Se um triângulo retângulo possui catetos medindo 6 cm e 8 cm, qual é o comprimento da hipotenusa?",
+          "type": "multiple_choice",
+          "correctAnswer": "B"
+        },
+        {
+          "title": "Qual é a área de um círculo cujo raio mede 5 cm? (Considere π = 3,14)",
+          "habilidade": "Geometria Plana",
+          "dificuldade": "medio",
+          "options": {
+            "1": "31,4 cm²",
+            "2": "15,7 cm²",
+            "3": "78,5 cm²",
+            "4": "25,0 cm²"
+          },
+          "correct": "C",
+          "text": "Qual é a área de um círculo cujo raio mede 5 cm? (Considere π = 3,14)",
+          "type": "multiple_choice",
+          "correctAnswer": "C"
+        },
+        {
+          "title": "Resolva o sistema de equações lineares:\nx + y = 10\nx - y = 4\nQual é o valor de x?",
+          "habilidade": "Sistemas Lineares",
+          "dificuldade": "medio",
+          "options": {
+            "1": "3",
+            "2": "7",
+            "3": "5",
+            "4": "6"
+          },
+          "correct": "B",
+          "text": "Resolva o sistema de equações lineares:\nx + y = 10\nx - y = 4\nQual é o valor de x?",
+          "type": "multiple_choice",
+          "correctAnswer": "B"
+        },
+        {
+          "title": "Qual é o valor do décimo termo da Progressão Aritmética (PA) (2, 5, 8, 11, ...)?",
+          "habilidade": "Progressão Aritmética",
+          "dificuldade": "medio",
+          "options": {
+            "1": "29",
+            "2": "32",
+            "3": "27",
+            "4": "30"
+          },
+          "correct": "A",
+          "text": "Qual é o valor do décimo termo da Progressão Aritmética (PA) (2, 5, 8, 11, ...)?",
+          "type": "multiple_choice",
+          "correctAnswer": "A"
+        },
+        {
+          "title": "Qual é a soma dos ângulos internos de um pentágono regular?",
+          "habilidade": "Geometria Plana",
+          "dificuldade": "facil",
+          "options": {
+            "1": "360°",
+            "2": "540°",
+            "3": "720°",
+            "4": "180°"
+          },
+          "correct": "B",
+          "text": "Qual é a soma dos ângulos internos de um pentágono regular?",
+          "type": "multiple_choice",
+          "correctAnswer": "B"
+        },
+        {
+          "title": "Em uma turma de 40 alunos, 25 jogam futebol, 15 jogam basquete e 5 jogam ambos. Quantos alunos não jogam nenhum desses dois esportes?",
+          "habilidade": "Teoria dos Conjuntos",
+          "dificuldade": "dificil",
+          "options": {
+            "1": "5",
+            "2": "10",
+            "3": "15",
+            "4": "0"
+          },
+          "correct": "A",
+          "text": "Em uma turma de 40 alunos, 25 jogam futebol, 15 jogam basquete e 5 jogam ambos. Quantos alunos não jogam nenhum desses dois esportes?",
+          "type": "multiple_choice",
+          "correctAnswer": "A"
+        },
+        {
+          "title": "Qual é o conjunto solução da inequação 2x - 6 > 4 no conjunto dos números reais?",
+          "habilidade": "Inequações",
+          "dificuldade": "medio",
+          "options": {
+            "1": "x > 5",
+            "2": "x < 5",
+            "3": "x > 2",
+            "4": "x < 2"
+          },
+          "correct": "A",
+          "text": "Qual é o conjunto solução da inequação 2x - 6 > 4 no conjunto dos números reais?",
+          "type": "multiple_choice",
+          "correctAnswer": "A"
+        }
+      ]
+    },
+    {
+      "title": "Atividade número 1",
+      "description": "Essa atividade serve para testar os forms.",
+      "questions": [
+        {
+          "title": "1 + 1 = ?",
+          "type": "multiple_choice",
+          "options": [
+            "3",
+            "2",
+            "1",
+            "5"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual o animal que não toma sorvete de chocolate?",
+          "type": "short_text",
+          "correctAnswer": "William*",
+          "keywords": [
+            {
+              "text": "William",
+              "required": "1",
+              "peso": "1"
+            }
+          ],
+          "options": []
+        },
+        {
+          "title": "Quais são as cores primárias?",
+          "type": "long_text",
+          "correctAnswer": "Azul*, Amarelo*, Vermelho*",
+          "keywords": [
+            {
+              "text": "Azul",
+              "required": "1",
+              "peso": "1"
+            },
+            {
+              "text": "Amarelo",
+              "required": "1",
+              "peso": "1"
+            },
+            {
+              "text": "Vermelho",
+              "required": "1",
+              "peso": "1"
+            }
+          ],
+          "options": []
+        },
+        {
+          "title": "A garota de blusa branca deveria voltar pro William? Justifique.",
+          "type": "long_text",
+          "correctAnswer": "Sim*",
+          "keywords": [
+            {
+              "text": "Sim",
+              "required": "1",
+              "peso": "1"
+            }
+          ],
+          "options": []
+        }
+      ],
+      "id": "7c6cf50a981b120d",
+      "professorId": "2dd53c8e0b747182"
+    },
+    {
+      "title": "Não sei",
+      "description": "não sei",
+      "questions": [
+        {
+          "title": "Escolha o mais saudável",
+          "type": "multiple_choice",
+          "options": [
+            "Refrigerante",
+            "Suco",
+            "Água",
+            "Pote de sorvete"
+          ],
+          "correct": "3",
+          "correctAnswer": "",
+          "keywords": []
+        }
+      ],
+      "id": "d90efc4f2985b4f1",
+      "professorId": "6a559e0c30f92420"
+    },
+    {
+      "title": "Equações do 2º Grau",
+      "description": "Exercício contendo 15 questões sobre resolução e propriedades de equações do 2º grau.",
+      "questions": [
+        {
+          "title": "Determine as raízes da equação do 2º grau x² - 5x + 6 = 0.",
+          "type": "multiple_choice",
+          "options": [
+            "x = 1 e x = 6",
+            "x = 2 e x = 3",
+            "x = -2 e x = -3",
+            "x = 0 e x = 5"
+          ],
+          "correct": "2",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Qual é o valor do discriminante (delta) da equação 2x² - 8x + 6 = 0?",
+          "type": "multiple_choice",
+          "options": [
+            "16",
+            "8",
+            "4",
+            "0"
+          ],
+          "correct": "3",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Resolva a equação incompleta x² - 9 = 0 no conjunto dos números reais.",
+          "type": "multiple_choice",
+          "options": [
+            "x = 3",
+            "x = -3",
+            "x = 3 e x = -3",
+            "Não possui raízes reais"
+          ],
+          "correct": "3",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Determine o conjunto solução da equação x² + 7x = 0.",
+          "type": "multiple_choice",
+          "options": [
+            "S = {0, 7}",
+            "S = {0, -7}",
+            "S = {7, -7}",
+            "S = {0}"
+          ],
+          "correct": "2",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Qual é a soma das raízes da equação 3x² - 12x + 9 = 0?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "4",
+            "-4",
+            "3",
+            "-3"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Qual é o produto das raízes da equação 2x² + 10x - 12 = 0?",
+          "type": "multiple_choice",
+          "options": [
+            "6",
+            "-6",
+            "5",
+            "-5"
+          ],
+          "correct": "2",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Para qual valor de 'k' a equação x² - 6x + k = 0 possui uma única raiz real (delta igual a zero)?",
+          "type": "multiple_choice",
+          "options": [
+            "3",
+            "6",
+            "9",
+            "36"
+          ],
+          "correct": "3",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Encontre as raízes da equação 4x² - 4x - 3 = 0.",
+          "type": "multiple_choice",
+          "options": [
+            "x = 1/2 e x = -3/2",
+            "x = 3/2 e x = -1/2",
+            "x = 1 e x = -3/4",
+            "x = 3 e x = -1"
+          ],
+          "correct": "2",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Se a área de um quadrado é representada por x² e seu perímetro por 4x, determine a medida do lado 'x' sabendo que a área é igual a 5 vezes o lado.",
+          "type": "multiple_choice",
+          "options": [
+            "x = 0",
+            "x = 2,5",
+            "x = 5",
+            "x = 10"
+          ],
+          "correct": "3",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Determine a equação do 2º grau cujas raízes são 2 e 5, e o coeficiente principal (a) é igual a 1.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "x² - 7x + 10 = 0",
+            "x² + 7x + 10 = 0",
+            "x² - 5x + 7 = 0",
+            "x² + 2x + 5 = 0"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Resolva a equação x² - 2x - 8 = 0 e indique a maior raiz.",
+          "type": "multiple_choice",
+          "options": [
+            "-2",
+            "2",
+            "4",
+            "-4"
+          ],
+          "correct": "3",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Quantas raízes reais possui a equação x² + 2x + 5 = 0?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "Nenhuma raiz real",
+            "Uma raiz real",
+            "Duas raízes reais e iguais",
+            "Duas raízes reais e distintas"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Qual é a abscissa do vértice da parábola dada pela função f(x) = x² - 6x + 8?",
+          "type": "multiple_choice",
+          "options": [
+            "2",
+            "3",
+            "-3",
+            "6"
+          ],
+          "correct": "2",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Dada a equação x² - (k + 1)x + 6 = 0, determine o valor positivo de 'k' para que o número 2 seja uma das raízes da equação.",
+          "type": "multiple_choice",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "correct": "2",
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Encontre o conjunto solução da equação biquadrada x⁴ - 10x² + 9 = 0 no conjunto dos números reais.",
+          "type": "multiple_choice",
+          "options": [
+            "S = {1, 3}",
+            "S = {-1, 1, -3, 3}",
+            "S = {-3, 3}",
+            "S = {0, 1, 3}"
+          ],
+          "correct": "2",
+          "correctAnswer": "",
+          "keywords": []
+        }
+      ],
+      "id": "9c3d19a60716ee17",
+      "professorId": "f14f816434baf77d"
+    },
+    {
+      "id": "05d29f6e83c6fddf",
+      "alunoId": "f14f816434baf77d",
+      "isTest": true,
+      "nivelEscolar": "fundamental7",
+      "title": "Exercício de Matemática - 7º Ano",
+      "description": "Lista de 10 questões de múltipla escolha abordando tópicos do 7º ano do ensino fundamental, como números inteiros, frações, porcentagem, equações e geometria.",
+      "questions": [
+        {
+          "title": "Qual é o resultado da expressão numérica: -15 + 8 - (-5) + 3?",
+          "habilidade": "Números Inteiros",
+          "dificuldade": "facil",
+          "options": {
+            "1": "-1",
+            "2": "1",
+            "3": "-9",
+            "4": "9"
+          },
+          "correct": "B",
+          "text": "Qual é o resultado da expressão numérica: -15 + 8 - (-5) + 3?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Em uma escola, 40% dos 500 alunos do 7º ano participam da feira de ciências. Quantos alunos NÃO participam da feira?",
+          "habilidade": "Porcentagem",
+          "dificuldade": "facil",
+          "options": {
+            "1": "200",
+            "2": "250",
+            "3": "300",
+            "4": "150"
+          },
+          "correct": "C",
+          "text": "Em uma escola, 40% dos 500 alunos do 7º ano participam da feira de ciências. Quantos alunos NÃO participam da feira?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Qual é a solução da equação do 1º grau: 3x - 5 = 16?",
+          "habilidade": "Álgebra",
+          "dificuldade": "medio",
+          "options": {
+            "1": "x = 5",
+            "2": "x = 7",
+            "3": "x = 8",
+            "4": "x = 6"
+          },
+          "correct": "B",
+          "text": "Qual é a solução da equação do 1º grau: 3x - 5 = 16?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Qual é a fração irredutível equivalente a 45/60?",
+          "habilidade": "Frações",
+          "dificuldade": "facil",
+          "options": {
+            "1": "3/4",
+            "2": "5/6",
+            "3": "2/3",
+            "4": "4/5"
+          },
+          "correct": "A",
+          "text": "Qual é a fração irredutível equivalente a 45/60?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual é a área de um retângulo que possui 12,5 cm de comprimento e 4 cm de largura?",
+          "habilidade": "Geometria",
+          "dificuldade": "medio",
+          "options": {
+            "1": "33 cm²",
+            "2": "50 cm²",
+            "3": "45 cm²",
+            "4": "48,5 cm²"
+          },
+          "correct": "B",
+          "text": "Qual é a área de um retângulo que possui 12,5 cm de comprimento e 4 cm de largura?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Um par de tênis custava R$ 200,00 e sofreu um desconto de 15%. Qual passou a ser o novo preço do tênis?",
+          "habilidade": "Porcentagem",
+          "dificuldade": "medio",
+          "options": {
+            "1": "R$ 185,00",
+            "2": "R$ 170,00",
+            "3": "R$ 160,00",
+            "4": "R$ 175,00"
+          },
+          "correct": "B",
+          "text": "Um par de tênis custava R$ 200,00 e sofreu um desconto de 15%. Qual passou a ser o novo preço do tênis?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Qual é a medida do ângulo complementar a um ângulo de 37°?",
+          "habilidade": "Geometria",
+          "dificuldade": "facil",
+          "options": {
+            "1": "143°",
+            "2": "53°",
+            "3": "63°",
+            "4": "45°"
+          },
+          "correct": "B",
+          "text": "Qual é a medida do ângulo complementar a um ângulo de 37°?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Qual é o valor da expressão: (-3)³ + 4² - (-2)?",
+          "habilidade": "Potenciação",
+          "dificuldade": "dificil",
+          "options": {
+            "1": "-9",
+            "2": "-11",
+            "3": "9",
+            "4": "-13"
+          },
+          "correct": "A",
+          "text": "Qual é o valor da expressão: (-3)³ + 4² - (-2)?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Se 5 operários constroem um muro em 12 dias, quantos dias seriam necessários para 10 operários construírem o mesmo muro, mantendo o mesmo ritmo?",
+          "habilidade": "Grandezas Proporcionais",
+          "dificuldade": "dificil",
+          "options": {
+            "1": "24 dias",
+            "2": "10 dias",
+            "3": "6 dias",
+            "4": "15 dias"
+          },
+          "correct": "C",
+          "text": "Se 5 operários constroem um muro em 12 dias, quantos dias seriam necessários para 10 operários construírem o mesmo muro, mantendo o mesmo ritmo?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Resolva a operação com frações: 2/3 + 1/4",
+          "habilidade": "Frações",
+          "dificuldade": "medio",
+          "options": {
+            "1": "3/7",
+            "2": "11/12",
+            "3": "3/12",
+            "4": "5/6"
+          },
+          "correct": "B",
+          "text": "Resolva a operação com frações: 2/3 + 1/4",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        }
+      ]
+    },
+    {
+      "id": "6edb9168181440fa",
+      "title": "Matemática Divertida - 2º Ano",
+      "description": "Exercício de matemática com 10 questões de múltipla escolha para o 2º ano do ensino fundamental.",
+      "questions": [
+        {
+          "title": "Ana tem 12 lápis de cor e ganhou mais 5 de sua tia. Com quantos lápis Ana ficou no total?",
+          "habilidade": "Adição",
+          "dificuldade": "facil",
+          "options": {
+            "1": "15",
+            "2": "16",
+            "3": "17",
+            "4": "18"
+          },
+          "correct": "C",
+          "text": "Ana tem 12 lápis de cor e ganhou mais 5 de sua tia. Com quantos lápis Ana ficou no total?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Lucas tinha 15 figurinhas e deu 6 para seu amigo Pedro. Com quantas figurinhas Lucas ficou?",
+          "habilidade": "Subtração",
+          "dificuldade": "facil",
+          "options": {
+            "1": "8",
+            "2": "9",
+            "3": "10",
+            "4": "11"
+          },
+          "correct": "B",
+          "text": "Lucas tinha 15 figurinhas e deu 6 para seu amigo Pedro. Com quantas figurinhas Lucas ficou?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Maria comprou 3 pacotes de balas. Cada pacote tem 4 balas. Quantas balas Maria comprou ao todo?",
+          "habilidade": "Multiplicação",
+          "dificuldade": "medio",
+          "options": {
+            "1": "7",
+            "2": "10",
+            "3": "12",
+            "4": "14"
+          },
+          "correct": "C",
+          "text": "Maria comprou 3 pacotes de balas. Cada pacote tem 4 balas. Quantas balas Maria comprou ao todo?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "João organizou seus carrinhos em 2 fileiras, com 5 carrinhos em cada fileira. Quantos carrinhos João tem?",
+          "habilidade": "Multiplicação",
+          "dificuldade": "facil",
+          "options": {
+            "1": "7",
+            "2": "10",
+            "3": "12",
+            "4": "15"
+          },
+          "correct": "B",
+          "text": "João organizou seus carrinhos em 2 fileiras, com 5 carrinhos em cada fileira. Quantos carrinhos João tem?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Em uma caixa havia 20 bombons. As crianças comeram 8 bombons. Quantos bombons sobraram na caixa?",
+          "habilidade": "Subtração",
+          "dificuldade": "facil",
+          "options": {
+            "1": "10",
+            "2": "11",
+            "3": "12",
+            "4": "13"
+          },
+          "correct": "C",
+          "text": "Em uma caixa havia 20 bombons. As crianças comeram 8 bombons. Quantos bombons sobraram na caixa?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Sofia tem 14 pulseiras e ganhou mais 6 de aniversário. Com quantas pulseiras Sofia ficou?",
+          "habilidade": "Adição",
+          "dificuldade": "facil",
+          "options": {
+            "1": "18",
+            "2": "19",
+            "3": "20",
+            "4": "21"
+          },
+          "correct": "C",
+          "text": "Sofia tem 14 pulseiras e ganhou mais 6 de aniversário. Com quantas pulseiras Sofia ficou?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Pedro tem 10 reais e quer dividir igualmente entre seus 2 irmãos. Quanto cada irmão vai receber?",
+          "habilidade": "Divisão",
+          "dificuldade": "medio",
+          "options": {
+            "1": "3 reais",
+            "2": "4 reais",
+            "3": "5 reais",
+            "4": "6 reais"
+          },
+          "correct": "C",
+          "text": "Pedro tem 10 reais e quer dividir igualmente entre seus 2 irmãos. Quanto cada irmão vai receber?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Qual figura geométrica possui 4 lados com a mesma medida e 4 cantos iguais?",
+          "habilidade": "Geometria",
+          "dificuldade": "facil",
+          "options": {
+            "1": "Triângulo",
+            "2": "Quadrado",
+            "3": "Círculo",
+            "4": "Retângulo"
+          },
+          "correct": "B",
+          "text": "Qual figura geométrica possui 4 lados com a mesma medida e 4 cantos iguais?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Quantos dias tem uma semana completa?",
+          "habilidade": "Medidas de tempo",
+          "dificuldade": "facil",
+          "options": {
+            "1": "5 dias",
+            "2": "6 dias",
+            "3": "7 dias",
+            "4": "30 dias"
+          },
+          "correct": "C",
+          "text": "Quantos dias tem uma semana completa?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Beatriz foi ao mercado e comprou 8 laranjas e depois comprou mais 7 laranjas. Quantas laranjas ela tem agora?",
+          "habilidade": "Adição",
+          "dificuldade": "facil",
+          "options": {
+            "1": "13",
+            "2": "14",
+            "3": "15",
+            "4": "16"
+          },
+          "correct": "C",
+          "text": "Beatriz foi ao mercado e comprou 8 laranjas e depois comprou mais 7 laranjas. Quantas laranjas ela tem agora?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        }
+      ],
+      "professorId": "f14f816434baf77d",
+      "isTest": false
+    },
+    {
+      "title": "Exercício de Matemática - 8º Ano",
+      "description": "Lista com 10 questões de múltipla escolha abordando tópicos do 8º ano do ensino fundamental, como equações, porcentagem, produtos notáveis, estatística e geometria.",
+      "questions": [
+        {
+          "title": "Qual é o valor de x na equação 3x - 5 = 16?",
+          "type": "multiple_choice",
+          "options": [
+            "5",
+            "7",
+            "8",
+            "11"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual é o resultado da expressão algébrica (x + 3)²?",
+          "type": "multiple_choice",
+          "options": [
+            "x² + 9",
+            "x² + 6x + 9",
+            "x² + 3x + 9",
+            "x² + 6x + 3"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Um artigo que custava R$ 200,00 sofreu um desconto de 15%. Qual passou a ser o preço do artigo?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "R$ 170,00",
+            "R$ 175,00",
+            "R$ 185,00",
+            "R$ 160,00"
+          ]
+        },
+        {
+          "title": "Qual é a soma dos ângulos internos de um pentágono regular?",
+          "type": "multiple_choice",
+          "options": [
+            "360°",
+            "540°",
+            "720°",
+            "900°"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual é o valor da raiz quadrada de 1.296?",
+          "type": "multiple_choice",
+          "options": [
+            "34",
+            "36",
+            "46",
+            "44"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Simplificando a fração algébrica (x² - 9) / (x + 3) para x ≠ -3, obtemos:",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "x - 3",
+            "x + 3",
+            "x - 9",
+            "3x"
+          ]
+        },
+        {
+          "title": "Em um triângulo retângulo, os catetos medem 6 cm e 8 cm. Qual é o comprimento da hipotenusa?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "10 cm",
+            "12 cm",
+            "14 cm",
+            "16 cm"
+          ]
+        },
+        {
+          "title": "Qual é a média aritmética dos números 12, 15, 18, 22 e 28?",
+          "type": "multiple_choice",
+          "options": [
+            "18",
+            "19",
+            "20",
+            "21"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Se 4 pintores constroem um muro em 6 dias, quantos dias seriam necessários para 8 pintores construírem o mesmo muro, mantendo o mesmo ritmo?",
+          "type": "multiple_choice",
+          "options": [
+            "12 dias",
+            "4 dias",
+            "3 dias",
+            "2 dias"
+          ],
+          "correct": "3"
+        },
+        {
+          "title": "Qual é o valor da expressão numérica: 5 + 3 × 2² - 10 ÷ 2?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "12",
+            "17",
+            "22",
+            "27"
+          ]
+        }
+      ],
+      "id": "615ee48e47e2c2e1",
+      "professorId": "f14f816434baf77d"
+    },
+    {
+      "id": "fc0d7a55f3b0094d",
+      "title": "Exercício de Matemática do 8º ano",
+      "description": "Exercício com 10 questões de múltipla escolha para o 8º ano do ensino fundamental.",
+      "questions": [
+        {
+          "title": "Um carro faz uma viagem de 240 km. Se o carro faz 30 km por hora, quantos minutos ele leva para fazer essa viagem?",
+          "habilidade": "Tempo e Distância",
+          "dificuldade": "facil",
+          "options": {
+            "1": "60 minutos",
+            "2": "120 minutos",
+            "3": "240 minutos",
+            "4": "360 minutos"
+          },
+          "correct": "A",
+          "text": "Um carro faz uma viagem de 240 km. Se o carro faz 30 km por hora, quantos minutos ele leva para fazer essa viagem?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        }
+      ],
+      "professorId": "f14f816434baf77d",
+      "isTest": false
+    },
+    {
+      "title": "Exercício de Matemática - 2º Ano",
+      "description": "Conjunto de 10 questões de múltipla escolha para praticar operações básicas, contagem e noções de geometria.",
+      "questions": [
+        {
+          "title": "Quanto é 23 + 45?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "68",
+            "66",
+            "70",
+            "64"
+          ]
+        },
+        {
+          "title": "Se você tem 100 reais e gasta 27 reais, quanto resta?",
+          "type": "multiple_choice",
+          "options": [
+            "72",
+            "73",
+            "74",
+            "75"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual é o resultado de 12 + 15 + 9?",
+          "type": "multiple_choice",
+          "options": [
+            "35",
+            "36",
+            "37",
+            "34"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Quanto é 6 × 7?",
+          "type": "multiple_choice",
+          "options": [
+            "36",
+            "42",
+            "48",
+            "40"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "João tem 5 maçãs e compra mais 8. Quantas maçãs ele tem agora?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "13",
+            "12",
+            "14",
+            "15"
+          ]
+        },
+        {
+          "title": "Qual é o resultado de 50 - 19?",
+          "type": "multiple_choice",
+          "options": [
+            "30",
+            "31",
+            "32",
+            "33"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Quanto é 48 ÷ 6?",
+          "type": "multiple_choice",
+          "options": [
+            "7",
+            "8",
+            "9",
+            "6"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Ana tem R$ 12,50 e recebe mais R$ 7,30. Quanto ela tem agora?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "19,80",
+            "18,80",
+            "20,80",
+            "19,00"
+          ]
+        },
+        {
+          "title": "Quantos lados tem um quadrado?",
+          "type": "multiple_choice",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Metade de 10 é:",
+          "type": "multiple_choice",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "8"
+          ],
+          "correct": "2"
+        }
+      ],
+      "id": "cdc3d177340f6f69",
+      "professorId": "f14f816434baf77d"
+    },
+    {
+      "id": "5b28ab12074b6e96",
+      "title": "Exercício de Matemática - 1º Ano do Ensino Médio",
+      "description": "Conjunto de 10 questões de múltipla escolha para praticar os principais conteúdos do 1º ano do ensino médio.",
+      "questions": [
+        {
+          "title": "Resolva a equação: 3x - 7 = 11.",
+          "habilidade": "Equação do 1º grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "6",
+            "2": "5",
+            "3": "7",
+            "4": "8"
+          },
+          "correct": "A",
+          "text": "Resolva a equação: 3x - 7 = 11.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Calcule a área de um retângulo cuja base mede 12 cm e a altura 5 cm.",
+          "habilidade": "Geometria - Área",
+          "dificuldade": "facil",
+          "options": {
+            "1": "54",
+            "2": "60",
+            "3": "70",
+            "4": "65"
+          },
+          "correct": "B",
+          "text": "Calcule a área de um retângulo cuja base mede 12 cm e a altura 5 cm.",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Simplifique a expressão: (2/3) × (9/4).",
+          "habilidade": "Frações",
+          "dificuldade": "facil",
+          "options": {
+            "1": "1,25",
+            "2": "2",
+            "3": "1,5",
+            "4": "0,75"
+          },
+          "correct": "C",
+          "text": "Simplifique a expressão: (2/3) × (9/4).",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Quais são as raízes da equação x² - 5x + 6 = 0?",
+          "habilidade": "Equação do 2º grau",
+          "dificuldade": "medio",
+          "options": {
+            "1": "1 e 6",
+            "2": "-2 e -3",
+            "3": "3 e 4",
+            "4": "2 e 3"
+          },
+          "correct": "D",
+          "text": "Quais são as raízes da equação x² - 5x + 6 = 0?",
+          "type": "multiple_choice",
+          "correctAnswer": "D",
+          "keywords": []
+        },
+        {
+          "title": "Um produto custava R$ 80,00 e passou a custar R$ 100,00. Qual foi o percentual de aumento?",
+          "habilidade": "Porcentagem",
+          "dificuldade": "facil",
+          "options": {
+            "1": "20%",
+            "2": "25%",
+            "3": "30%",
+            "4": "15%"
+          },
+          "correct": "B",
+          "text": "Um produto custava R$ 80,00 e passou a custar R$ 100,00. Qual foi o percentual de aumento?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Em um triângulo retângulo, os catetos medem 6 cm e 8 cm. Qual é o comprimento da hipotenusa?",
+          "habilidade": "Trigonometria - Teorema de Pitágoras",
+          "dificuldade": "medio",
+          "options": {
+            "1": "10",
+            "2": "12",
+            "3": "9",
+            "4": "11"
+          },
+          "correct": "A",
+          "text": "Em um triângulo retângulo, os catetos medem 6 cm e 8 cm. Qual é o comprimento da hipotenusa?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual a probabilidade de, ao retirar uma carta de um baralho padrão de 52 cartas, obter um ás?",
+          "habilidade": "Probabilidade",
+          "dificuldade": "facil",
+          "options": {
+            "1": "1/13",
+            "2": "4/52",
+            "3": "1/12",
+            "4": "1/10"
+          },
+          "correct": "A",
+          "text": "Qual a probabilidade de, ao retirar uma carta de um baralho padrão de 52 cartas, obter um ás?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Calcule o valor de 5! (fatorial de 5).",
+          "habilidade": "Fatorial",
+          "dificuldade": "medio",
+          "options": {
+            "1": "60",
+            "2": "24",
+            "3": "120",
+            "4": "720"
+          },
+          "correct": "C",
+          "text": "Calcule o valor de 5! (fatorial de 5).",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Converta o número decimal 0,375 para fração irredutível.",
+          "habilidade": "Conversão de decimal para fração",
+          "dificuldade": "facil",
+          "options": {
+            "1": "5/12",
+            "2": "3/8",
+            "3": "7/16",
+            "4": "3/10"
+          },
+          "correct": "B",
+          "text": "Converta o número decimal 0,375 para fração irredutível.",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Determine o coeficiente angular da reta que passa pelos pontos (2, 3) e (5, 11).",
+          "habilidade": "Coeficiente angular",
+          "dificuldade": "medio",
+          "options": {
+            "1": "3/8",
+            "2": "5/2",
+            "3": "7/3",
+            "4": "8/3"
+          },
+          "correct": "D",
+          "text": "Determine o coeficiente angular da reta que passa pelos pontos (2, 3) e (5, 11).",
+          "type": "multiple_choice",
+          "correctAnswer": "D",
+          "keywords": []
+        }
+      ],
+      "alunoId": "f7c419816efd8fbd",
+      "isTest": true,
+      "nivelEscolar": "medio1"
+    },
+    {
+      "title": "Multiplicação Básica",
+      "description": "Questões de multiplicação",
+      "questions": [
+        {
+          "title": "Calcule: 7 × 8 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "56",
+            "54",
+            "63",
+            "49"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Calcule: 12 × 15 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "180",
+            "175",
+            "190",
+            "200"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Calcule: 0,5 × 0,4 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "0,20",
+            "0,25",
+            "0,15",
+            "0,30"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Calcule: 123 × 45 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "5.535",
+            "5.445",
+            "5.625",
+            "5.400"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Calcule: 9 × 0 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "0",
+            "9",
+            "-9",
+            "1"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Calcule: 250 × 4 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "1.000",
+            "1.250",
+            "750",
+            "500"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Calcule: 3/5 × 10 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "6",
+            "5",
+            "8",
+            "4"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Calcule: 7 × 13 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "91",
+            "84",
+            "98",
+            "100"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Calcule: 15 × 0,2 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "3,0",
+            "2,5",
+            "3,5",
+            "4"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Calcule: 1.200 × 3 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "3.600",
+            "3.200",
+            "4.200",
+            "2.800"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        }
+      ],
+      "id": "6b67ebd43d121b87",
+      "professorId": "e6abac2d92e6c2fb"
+    },
+    {
+      "title": "Exercício de Divisão",
+      "description": "Dez questões de divisão com números inteiros.",
+      "questions": [
+        {
+          "title": "84 ÷ 7 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "12",
+            "11",
+            "13",
+            "10"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "144 ÷ 12 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "12",
+            "11",
+            "13",
+            "14"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "56 ÷ 8 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "7",
+            "6",
+            "8",
+            "5"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "225 ÷ 15 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "15",
+            "14",
+            "16",
+            "13"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "81 ÷ 9 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "9",
+            "8",
+            "10",
+            "7"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "1.000 ÷ 25 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "40",
+            "39",
+            "41",
+            "38"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "98 ÷ 14 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "7",
+            "6",
+            "8",
+            "5"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "169 ÷ 13 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "13",
+            "12",
+            "14",
+            "11"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "256 ÷ 16 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "16",
+            "15",
+            "17",
+            "14"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "360 ÷ 18 = ?",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "20",
+            "19",
+            "21",
+            "18"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        }
+      ],
+      "id": "5c06174e9dfbaf88",
+      "professorId": "e6abac2d92e6c2fb"
+    },
+    {
+      "title": "Exercício de Matemática - 9º Ano",
+      "description": "Conjunto de 10 questões de múltipla escolha para avaliação de conhecimentos do 9º ano.",
+      "questions": [
+        {
+          "title": "Resolva a equação 3x - 7 = 2x + 5.",
+          "type": "multiple_choice",
+          "options": [
+            "10",
+            "12",
+            "14",
+            "8"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual das seguintes é uma raiz da equação x² - 5x + 6 = 0?",
+          "type": "multiple_choice",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Calcule a área de um triângulo com base 12 cm e altura 8 cm.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "48 cm²",
+            "96 cm²",
+            "24 cm²",
+            "60 cm²"
+          ]
+        },
+        {
+          "title": "Se f(x) = 2x + 3, qual é o valor de f(5)?",
+          "type": "multiple_choice",
+          "options": [
+            "11",
+            "13",
+            "15",
+            "10"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Determine a média dos dados {4, 8, 12, 16, 20}.",
+          "type": "multiple_choice",
+          "options": [
+            "10",
+            "12",
+            "14",
+            "8"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Se 3 kg de arroz custam R$ 18,00, quanto custarão 7 kg?",
+          "type": "multiple_choice",
+          "options": [
+            "R$ 36,00",
+            "R$ 42,00",
+            "R$ 48,00",
+            "R$ 30,00"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Simplifique (2³ × 2⁴) ÷ 2⁵.",
+          "type": "multiple_choice",
+          "options": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual a probabilidade de obter um número par ao lançar um dado honesto?",
+          "type": "multiple_choice",
+          "options": [
+            "1/3",
+            "1/2",
+            "2/3",
+            "1/6"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Calcule a distância entre os pontos (1,2) e (4,6).",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "4"
+          ]
+        },
+        {
+          "title": "Simplifique a expressão 3(x + 2) - 2(x - 3).",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "x + 12",
+            "x + 6",
+            "5x + 12",
+            "x - 12"
+          ]
+        }
+      ],
+      "id": "f02d9764c4ce4bd3",
+      "professorId": "e6abac2d92e6c2fb"
+    },
+    {
+      "id": "a3f8f212d78ca433",
+      "alunoId": "f1acf67836df194c",
+      "isTest": false,
+      "title": "Exercício de Equações do Segundo Grau",
+      "description": "Dez questões de múltipla escolha sobre equações quadráticas.",
+      "questions": [
+        {
+          "title": "Determine as raízes da equação x² - 5x + 6 = 0.",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "x = 2 ou x = 3",
+            "2": "x = 1 ou x = 6",
+            "3": "x = -2 ou x = -3",
+            "4": "x = 0 ou x = 5"
+          },
+          "correct": "A",
+          "text": "Determine as raízes da equação x² - 5x + 6 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Calcule o discriminante da equação 2x² + 4x + 2 = 0.",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "0",
+            "2": "4",
+            "3": "-4",
+            "4": "8"
+          },
+          "correct": "A",
+          "text": "Calcule o discriminante da equação 2x² + 4x + 2 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Encontre o vértice da parábola y = -x² + 4x - 3.",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "(2, 1)",
+            "2": "(2, -1)",
+            "3": "(-2, 1)",
+            "4": "(1, 2)"
+          },
+          "correct": "A",
+          "text": "Encontre o vértice da parábola y = -x² + 4x - 3.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Resolva a equação 3x² - 12x + 9 = 0.",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "x = 1 ou x = 3",
+            "2": "x = 2 ou x = 2",
+            "3": "x = -1 ou x = -3",
+            "4": "x = 0 ou x = 4"
+          },
+          "correct": "A",
+          "text": "Resolva a equação 3x² - 12x + 9 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual o valor positivo de k para que a equação x² + kx + 9 = 0 tenha raízes iguais?",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "6",
+            "2": "-6",
+            "3": "3",
+            "4": "9"
+          },
+          "correct": "A",
+          "text": "Qual o valor positivo de k para que a equação x² + kx + 9 = 0 tenha raízes iguais?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Determine a soma das raízes da equação 5x² - 20x + 15 = 0.",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "4",
+            "2": "-4",
+            "3": "5",
+            "4": "3"
+          },
+          "correct": "A",
+          "text": "Determine a soma das raízes da equação 5x² - 20x + 15 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Calcule o produto das raízes da equação 2x² + 7x + 3 = 0.",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "1,5",
+            "2": "3",
+            "3": "2",
+            "4": "6"
+          },
+          "correct": "A",
+          "text": "Calcule o produto das raízes da equação 2x² + 7x + 3 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Encontre as raízes da equação x² + 2x - 8 = 0.",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "x = -4 ou x = 2",
+            "2": "x = 4 ou x = -2",
+            "3": "x = -2 ou x = 4",
+            "4": "x = 0 ou x = -8"
+          },
+          "correct": "A",
+          "text": "Encontre as raízes da equação x² + 2x - 8 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Determine o eixo de simetria da função f(x) = 2x² - 8x + 6.",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "x = 2",
+            "2": "x = -2",
+            "3": "x = 4",
+            "4": "x = 1"
+          },
+          "correct": "A",
+          "text": "Determine o eixo de simetria da função f(x) = 2x² - 8x + 6.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual o valor de c para que a equação x² - 6x + c = 0 tenha raízes 2 e 4?",
+          "habilidade": "Equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "8",
+            "2": "6",
+            "3": "10",
+            "4": "12"
+          },
+          "correct": "A",
+          "text": "Qual o valor de c para que a equação x² - 6x + c = 0 tenha raízes 2 e 4?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        }
+      ],
+      "professorNome": "Miguel"
+    },
+    {
+      "id": "c5c2c02b8db2d886",
+      "alunoId": "f1acf67836df194c",
+      "isTest": false,
+      "title": "Equações do Segundo Grau",
+      "description": "Cinco questões de múltipla escolha sobre equações quadráticas.",
+      "questions": [
+        {
+          "title": "Quais são as raízes da equação x^2 -5x +6 =0?",
+          "habilidade": "Resolução de equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "2 e 3",
+            "2": "1 e 6",
+            "3": "-2 e -3",
+            "4": "0 e 5"
+          },
+          "correct": "A",
+          "text": "Quais são as raízes da equação x^2 -5x +6 =0?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual o discriminante da equação 2x^2 +4x +2 =0?",
+          "habilidade": "Cálculo do discriminante",
+          "dificuldade": "facil",
+          "options": {
+            "1": "0",
+            "2": "4",
+            "3": "-4",
+            "4": "8"
+          },
+          "correct": "A",
+          "text": "Qual o discriminante da equação 2x^2 +4x +2 =0?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual o vértice da parábola y = x^2 -4x +3?",
+          "habilidade": "Determinação do vértice de parábola",
+          "dificuldade": "facil",
+          "options": {
+            "1": "(2, -1)",
+            "2": "(-2, -1)",
+            "3": "(2, 1)",
+            "4": "(-2, 1)"
+          },
+          "correct": "A",
+          "text": "Qual o vértice da parábola y = x^2 -4x +3?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "As soluções da equação 3x^2 -12x +9 =0 são:",
+          "habilidade": "Resolução de equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "1 e 3",
+            "2": "2 e 2",
+            "3": "-1 e -3",
+            "4": "0 e 4"
+          },
+          "correct": "A",
+          "text": "As soluções da equação 3x^2 -12x +9 =0 são:",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual o valor positivo de k para que a equação x^2 + kx + 9 =0 tenha raízes iguais?",
+          "habilidade": "Condição de raízes iguais",
+          "dificuldade": "facil",
+          "options": {
+            "1": "6",
+            "2": "-6",
+            "3": "0",
+            "4": "12"
+          },
+          "correct": "A",
+          "text": "Qual o valor positivo de k para que a equação x^2 + kx + 9 =0 tenha raízes iguais?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        }
+      ],
+      "professorNome": "Miguel"
+    },
+    {
+      "id": "043e762540dd1b3f",
+      "alunoId": "f1acf67836df194c",
+      "isTest": false,
+      "title": "Equações de Segundo Grau - Múltipla Escolha",
+      "description": "Cinco questões de múltipla escolha sobre equações quadráticas.",
+      "questions": [
+        {
+          "title": "Resolva a equação x² - 5x + 6 = 0.",
+          "habilidade": "Resolução de equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "x = 2 ou x = 3",
+            "2": "x = -2 ou x = -3",
+            "3": "x = 1 ou x = 6",
+            "4": "x = 0 ou x = 5"
+          },
+          "correct": "A",
+          "text": "Resolva a equação x² - 5x + 6 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Calcule o discriminante (Δ) da equação 2x² + 4x + 2 = 0.",
+          "habilidade": "Cálculo do discriminante",
+          "dificuldade": "facil",
+          "options": {
+            "1": "0",
+            "2": "4",
+            "3": "-4",
+            "4": "8"
+          },
+          "correct": "A",
+          "text": "Calcule o discriminante (Δ) da equação 2x² + 4x + 2 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Determine o vértice da parábola y = x² - 4x + 3.",
+          "habilidade": "Vértice de parábola",
+          "dificuldade": "facil",
+          "options": {
+            "1": "(2, -1)",
+            "2": "(-2, -1)",
+            "3": "(2, 1)",
+            "4": "(-2, 1)"
+          },
+          "correct": "A",
+          "text": "Determine o vértice da parábola y = x² - 4x + 3.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Resolva a equação 3x² - 12x + 9 = 0.",
+          "habilidade": "Resolução de equações do segundo grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "x = 1 ou x = 3",
+            "2": "x = -1 ou x = -3",
+            "3": "x = 2 ou x = 2",
+            "4": "x = 0 ou x = 4"
+          },
+          "correct": "A",
+          "text": "Resolva a equação 3x² - 12x + 9 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Encontre a soma das raízes da equação 5x² - 20x + 15 = 0.",
+          "habilidade": "Soma das raízes",
+          "dificuldade": "facil",
+          "options": {
+            "1": "4",
+            "2": "-4",
+            "3": "5",
+            "4": "3"
+          },
+          "correct": "A",
+          "text": "Encontre a soma das raízes da equação 5x² - 20x + 15 = 0.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        }
+      ],
+      "professorNome": "Miguel"
+    },
+    {
+      "id": "ae0feb7119969f2f",
+      "title": "Matemática 7º Ano - Exercício de Múltipla Escolha",
+      "description": "Exercício com 10 questões de múltipla escolha para o 7º ano do ensino fundamental.",
+      "questions": [
+        {
+          "title": "Qual é o valor de 3² + 4²?",
+          "habilidade": "Potências e operações com números inteiros",
+          "dificuldade": "facil",
+          "options": {
+            "1": "25",
+            "2": "13",
+            "3": "7",
+            "4": "5"
+          },
+          "correct": "A",
+          "text": "Qual é o valor de 3² + 4²?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Calcule 2/3 + 1/6.",
+          "habilidade": "Adição de frações",
+          "dificuldade": "facil",
+          "options": {
+            "1": "5/6",
+            "2": "1/2",
+            "3": "3/4",
+            "4": "7/12"
+          },
+          "correct": "A",
+          "text": "Calcule 2/3 + 1/6.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual é o produto de 0,5 × 0,4?",
+          "habilidade": "Multiplicação de números decimais",
+          "dificuldade": "facil",
+          "options": {
+            "1": "0,2",
+            "2": "0,02",
+            "3": "2",
+            "4": "0,5"
+          },
+          "correct": "A",
+          "text": "Qual é o produto de 0,5 × 0,4?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "20% de 150 é igual a:",
+          "habilidade": "Porcentagem",
+          "dificuldade": "facil",
+          "options": {
+            "1": "30",
+            "2": "15",
+            "3": "45",
+            "4": "25"
+          },
+          "correct": "A",
+          "text": "20% de 150 é igual a:",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Resolva a equação 2x + 5 = 17.",
+          "habilidade": "Equações lineares simples",
+          "dificuldade": "medio",
+          "options": {
+            "1": "6",
+            "2": "5",
+            "3": "7",
+            "4": "8"
+          },
+          "correct": "A",
+          "text": "Resolva a equação 2x + 5 = 17.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "A área de um retângulo com base 12 cm e altura 7 cm é:",
+          "habilidade": "Área de retângulo",
+          "dificuldade": "medio",
+          "options": {
+            "1": "84 cm²",
+            "2": "72 cm²",
+            "3": "96 cm²",
+            "4": "84 cm"
+          },
+          "correct": "A",
+          "text": "A área de um retângulo com base 12 cm e altura 7 cm é:",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Em uma turma há 18 meninos e 12 meninas. A razão meninos:meninas na forma mais simples é:",
+          "habilidade": "Razão e proporção",
+          "dificuldade": "medio",
+          "options": {
+            "1": "3:2",
+            "2": "2:3",
+            "3": "9:6",
+            "4": "6:4"
+          },
+          "correct": "A",
+          "text": "Em uma turma há 18 meninos e 12 meninas. A razão meninos:meninas na forma mais simples é:",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Se 5 lápis custam R$ 7,50, quanto custam 8 lápis?",
+          "habilidade": "Proporcionalidade direta",
+          "dificuldade": "medio",
+          "options": {
+            "1": "R$ 12,00",
+            "2": "R$ 10,00",
+            "3": "R$ 14,00",
+            "4": "R$ 9,00"
+          },
+          "correct": "A",
+          "text": "Se 5 lápis custam R$ 7,50, quanto custam 8 lápis?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "O perímetro de um quadrado de lado 9 cm é:",
+          "habilidade": "Perímetro de quadrado",
+          "dificuldade": "facil",
+          "options": {
+            "1": "36 cm",
+            "2": "27 cm",
+            "3": "45 cm",
+            "4": "18 cm"
+          },
+          "correct": "A",
+          "text": "O perímetro de um quadrado de lado 9 cm é:",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "A tabela mostra a quantidade de livros lidos por 5 alunos: 3, 5, 2, 6, 4. Qual a média de livros lidos?",
+          "habilidade": "Média aritmética",
+          "dificuldade": "facil",
+          "options": {
+            "1": "4",
+            "2": "3,5",
+            "3": "5",
+            "4": "4,5"
+          },
+          "correct": "A",
+          "text": "A tabela mostra a quantidade de livros lidos por 5 alunos: 3, 5, 2, 6, 4. Qual a média de livros lidos?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        }
+      ],
+      "alunoId": "68fabed3db738510",
+      "isTest": true,
+      "nivelEscolar": "fundamental7"
+    },
+    {
+      "id": "dfe071185365b591",
+      "title": "Exercício de Matemática - 9º Ano",
+      "description": "Conjunto de 10 questões de múltipla escolha abordando álgebra, geometria, funções, estatística e probabilidade.",
+      "questions": [
+        {
+          "title": "Resolva a equação linear: 3x - 7 = 2x + 5.",
+          "habilidade": "Equações lineares",
+          "dificuldade": "facil",
+          "options": {
+            "1": "10",
+            "2": "12",
+            "3": "14",
+            "4": "8"
+          },
+          "correct": "B",
+          "text": "Resolva a equação linear: 3x - 7 = 2x + 5.",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Qual das seguintes é uma raiz da equação quadrática x² - 5x + 6 = 0?",
+          "habilidade": "Equações quadráticas",
+          "dificuldade": "facil",
+          "options": {
+            "1": "1",
+            "2": "2",
+            "3": "4",
+            "4": "5"
+          },
+          "correct": "B",
+          "text": "Qual das seguintes é uma raiz da equação quadrática x² - 5x + 6 = 0?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Simplifique a expressão (2³ × 2⁴) / 2⁵.",
+          "habilidade": "Potenciação",
+          "dificuldade": "facil",
+          "options": {
+            "1": "2",
+            "2": "4",
+            "3": "8",
+            "4": "16"
+          },
+          "correct": "B",
+          "text": "Simplifique a expressão (2³ × 2⁴) / 2⁵.",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Calcule a área de um círculo de raio 7 cm.",
+          "habilidade": "Geometria plana",
+          "dificuldade": "facil",
+          "options": {
+            "1": "49π cm²",
+            "2": "98π cm²",
+            "3": "14π cm²",
+            "4": "21π cm²"
+          },
+          "correct": "A",
+          "text": "Calcule a área de um círculo de raio 7 cm.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Dada a função f(x) = 2x + 3, determine f(5).",
+          "habilidade": "Funções",
+          "dificuldade": "facil",
+          "options": {
+            "1": "10",
+            "2": "13",
+            "3": "15",
+            "4": "8"
+          },
+          "correct": "B",
+          "text": "Dada a função f(x) = 2x + 3, determine f(5).",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Uma urna contém 3 bolas vermelhas, 5 azuis e 2 verdes. Qual a probabilidade de retirar uma bola azul?",
+          "habilidade": "Probabilidade",
+          "dificuldade": "facil",
+          "options": {
+            "1": "1/5",
+            "2": "1/2",
+            "3": "3/10",
+            "4": "2/5"
+          },
+          "correct": "B",
+          "text": "Uma urna contém 3 bolas vermelhas, 5 azuis e 2 verdes. Qual a probabilidade de retirar uma bola azul?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Considere o conjunto de dados: 4, 7, 9, 10, 12. Qual é a mediana?",
+          "habilidade": "Estatística",
+          "dificuldade": "facil",
+          "options": {
+            "1": "7",
+            "2": "9",
+            "3": "10",
+            "4": "8"
+          },
+          "correct": "B",
+          "text": "Considere o conjunto de dados: 4, 7, 9, 10, 12. Qual é a mediana?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Resolva o sistema linear: 2x + y = 10; x - y = 2. Qual o valor de x?",
+          "habilidade": "Sistemas lineares",
+          "dificuldade": "facil",
+          "options": {
+            "1": "3",
+            "2": "4",
+            "3": "5",
+            "4": "6"
+          },
+          "correct": "B",
+          "text": "Resolva o sistema linear: 2x + y = 10; x - y = 2. Qual o valor de x?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Calcule 5⁰ + 2³.",
+          "habilidade": "Potenciação",
+          "dificuldade": "facil",
+          "options": {
+            "1": "7",
+            "2": "9",
+            "3": "11",
+            "4": "13"
+          },
+          "correct": "B",
+          "text": "Calcule 5⁰ + 2³.",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Se 3 kg de arroz custam R$ 12,00, quanto custarão 7 kg?",
+          "habilidade": "Proporcionalidade",
+          "dificuldade": "facil",
+          "options": {
+            "1": "R$ 24,00",
+            "2": "R$ 28,00",
+            "3": "R$ 32,00",
+            "4": "R$ 20,00"
+          },
+          "correct": "B",
+          "text": "Se 3 kg de arroz custam R$ 12,00, quanto custarão 7 kg?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        }
+      ],
+      "alunoId": "f1acf67836df194c",
+      "isTest": true,
+      "nivelEscolar": "fundamental9"
+    },
+    {
+      "id": "3e004ddff8ba5741",
+      "title": "Exercício de Matemática - 9º Ano",
+      "description": "Conjunto de 10 questões de múltipla escolha abordando tópicos do 9º ano do ensino fundamental.",
+      "questions": [
+        {
+          "title": "Resolva a equação 3x - 7 = 2x + 5.",
+          "habilidade": "Equações do 1º grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "10",
+            "2": "12",
+            "3": "14",
+            "4": "8"
+          },
+          "correct": "B",
+          "text": "Resolva a equação 3x - 7 = 2x + 5.",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Qual das seguintes é uma raiz da equação x² - 5x + 6 = 0?",
+          "habilidade": "Equações do 2º grau",
+          "dificuldade": "facil",
+          "options": {
+            "1": "1",
+            "2": "2",
+            "3": "4",
+            "4": "5"
+          },
+          "correct": "B",
+          "text": "Qual das seguintes é uma raiz da equação x² - 5x + 6 = 0?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Simplifique a expressão (2³ × 2⁴) / 2⁵.",
+          "habilidade": "Potenciação",
+          "dificuldade": "facil",
+          "options": {
+            "1": "2",
+            "2": "4",
+            "3": "8",
+            "4": "16"
+          },
+          "correct": "B",
+          "text": "Simplifique a expressão (2³ × 2⁴) / 2⁵.",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Calcule a área de um círculo de raio 7 cm.",
+          "habilidade": "Geometria plana",
+          "dificuldade": "facil",
+          "options": {
+            "1": "49π cm²",
+            "2": "98π cm²",
+            "3": "14π cm²",
+            "4": "21π cm²"
+          },
+          "correct": "A",
+          "text": "Calcule a área de um círculo de raio 7 cm.",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Se f(x) = 2x + 3, qual é o valor de f(5)?",
+          "habilidade": "Funções",
+          "dificuldade": "facil",
+          "options": {
+            "1": "11",
+            "2": "13",
+            "3": "15",
+            "4": "10"
+          },
+          "correct": "B",
+          "text": "Se f(x) = 2x + 3, qual é o valor de f(5)?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Uma bolsa contém 3 bolas vermelhas, 5 azuis e 2 verdes. Qual a probabilidade de retirar uma bola azul?",
+          "habilidade": "Probabilidade",
+          "dificuldade": "facil",
+          "options": {
+            "1": "1/3",
+            "2": "1/2",
+            "3": "2/5",
+            "4": "3/10"
+          },
+          "correct": "B",
+          "text": "Uma bolsa contém 3 bolas vermelhas, 5 azuis e 2 verdes. Qual a probabilidade de retirar uma bola azul?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Determine a mediana do conjunto de dados: 4, 7, 7, 9, 10.",
+          "habilidade": "Estatística",
+          "dificuldade": "facil",
+          "options": {
+            "1": "6",
+            "2": "7",
+            "3": "8",
+            "4": "9"
+          },
+          "correct": "B",
+          "text": "Determine a mediana do conjunto de dados: 4, 7, 7, 9, 10.",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Resolva o sistema: 2x + y = 10; x - y = 2. Qual o valor de x?",
+          "habilidade": "Sistemas lineares",
+          "dificuldade": "facil",
+          "options": {
+            "1": "3",
+            "2": "4",
+            "3": "5",
+            "4": "6"
+          },
+          "correct": "B",
+          "text": "Resolva o sistema: 2x + y = 10; x - y = 2. Qual o valor de x?",
+          "type": "multiple_choice",
+          "correctAnswer": "B",
+          "keywords": []
+        },
+        {
+          "title": "Uma população de 1000 indivíduos dobra a cada 3 anos. Quantos indivíduos haverá após 9 anos?",
+          "habilidade": "Crescimento exponencial",
+          "dificuldade": "facil",
+          "options": {
+            "1": "4000",
+            "2": "6000",
+            "3": "8000",
+            "4": "10000"
+          },
+          "correct": "C",
+          "text": "Uma população de 1000 indivíduos dobra a cada 3 anos. Quantos indivíduos haverá após 9 anos?",
+          "type": "multiple_choice",
+          "correctAnswer": "C",
+          "keywords": []
+        },
+        {
+          "title": "Simplifique a divisão de frações: (3/4) ÷ (2/5).",
+          "habilidade": "Operações com frações",
+          "dificuldade": "facil",
+          "options": {
+            "1": "15/8",
+            "2": "8/15",
+            "3": "3/10",
+            "4": "5/6"
+          },
+          "correct": "A",
+          "text": "Simplifique a divisão de frações: (3/4) ÷ (2/5).",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        }
+      ],
+      "alunoId": "5c0299367eda0a34",
+      "isTest": true,
+      "nivelEscolar": "fundamental9"
+    },
+    {
+      "id": "f4a93117078b50a7",
+      "alunoId": "5c0299367eda0a34",
+      "isTest": false,
+      "title": "Exercício de Geometria",
+      "description": "Cinco questões sobre áreas, perímetros, volumes e triângulos.",
+      "questions": [
+        {
+          "title": "Qual é a área de um triângulo com base 10 cm e altura 6 cm?",
+          "habilidade": "Área de triângulo",
+          "dificuldade": "facil",
+          "options": {
+            "1": "30 cm²",
+            "2": "20 cm²",
+            "3": "40 cm²",
+            "4": "25 cm²"
+          },
+          "correct": "A",
+          "text": "Qual é a área de um triângulo com base 10 cm e altura 6 cm?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual é o perímetro de um retângulo com comprimento 12 cm e largura 5 cm?",
+          "habilidade": "Perímetro de retângulo",
+          "dificuldade": "facil",
+          "options": {
+            "1": "34 cm",
+            "2": "30 cm",
+            "3": "28 cm",
+            "4": "36 cm"
+          },
+          "correct": "A",
+          "text": "Qual é o perímetro de um retângulo com comprimento 12 cm e largura 5 cm?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual é o volume de um cilindro de raio 3 cm e altura 7 cm?",
+          "habilidade": "Volume de cilindro",
+          "dificuldade": "medio",
+          "options": {
+            "1": "63π cm³",
+            "2": "54π cm³",
+            "3": "72π cm³",
+            "4": "48π cm³"
+          },
+          "correct": "A",
+          "text": "Qual é o volume de um cilindro de raio 3 cm e altura 7 cm?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual é o comprimento da hipotenusa de um triângulo retângulo com catetos 8 cm e 15 cm?",
+          "habilidade": "Teorema de Pitágoras",
+          "dificuldade": "facil",
+          "options": {
+            "1": "17 cm",
+            "2": "16 cm",
+            "3": "18 cm",
+            "4": "15 cm"
+          },
+          "correct": "A",
+          "text": "Qual é o comprimento da hipotenusa de um triângulo retângulo com catetos 8 cm e 15 cm?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        },
+        {
+          "title": "Qual é a área de um círculo cujo diâmetro mede 14 cm?",
+          "habilidade": "Área de círculo",
+          "dificuldade": "facil",
+          "options": {
+            "1": "49π cm²",
+            "2": "42π cm²",
+            "3": "56π cm²",
+            "4": "35π cm²"
+          },
+          "correct": "A",
+          "text": "Qual é a área de um círculo cujo diâmetro mede 14 cm?",
+          "type": "multiple_choice",
+          "correctAnswer": "A",
+          "keywords": []
+        }
+      ],
+      "professorNome": "Laura"
+    },
+    {
+      "title": "Exercício de Fatoração",
+      "description": "Conjunto de 15 questões sobre fatoração de polinômios.",
+      "questions": [
+        {
+          "title": "Fatore a expressão x² - 9.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(x - 3)(x + 3)",
+            "(x - 9)(x + 1)",
+            "(x - 3)²",
+            "(x + 3)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão 4x² - 25.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(2x - 5)(2x + 5)",
+            "(4x - 5)(x + 5)",
+            "(2x - 5)²",
+            "(2x + 5)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão x³ - 27.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(x - 3)(x² + 3x + 9)",
+            "(x - 3)(x² - 3x + 9)",
+            "(x - 9)(x² + 3x + 3)",
+            "(x - 3)³"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão 8x³ + 27.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(2x + 3)(4x² - 6x + 9)",
+            "(2x - 3)(4x² + 6x + 9)",
+            "(2x + 3)³",
+            "(2x + 3)(4x² + 6x + 9)"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão x² + 6x + 9.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(x + 3)²",
+            "(x + 9)(x + 1)",
+            "(x + 3)(x - 3)",
+            "(x - 3)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão 2x² + 7x + 3.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(2x + 1)(x + 3)",
+            "(2x + 3)(x + 1)",
+            "(2x - 1)(x - 3)",
+            "(x + 3)(2x - 1)"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão x⁴ - 16.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(x - 2)(x + 2)(x² + 4)",
+            "(x² - 4)(x² + 4)",
+            "(x - 4)(x + 4)(x² + 1)",
+            "(x² - 2)(x² + 8)"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão 3x² - 12x + 12.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "3(x - 2)²",
+            "3(x - 2)(x + 2)",
+            "(3x - 6)²",
+            "3(x - 4)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão x³ + 8x² + 16x.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "x(x + 4)²",
+            "x(x + 8)²",
+            "(x + 4)³",
+            "x(x - 4)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão 5x² - 20.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "5(x - 2)(x + 2)",
+            "5(x - 4)(x + 1)",
+            "(5x - 10)(x + 2)",
+            "5(x - 2)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão x² - 5x + 6.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(x - 2)(x - 3)",
+            "(x - 1)(x - 6)",
+            "(x + 2)(x + 3)",
+            "(x - 2)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão 9x² - 1.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(3x - 1)(3x + 1)",
+            "(9x - 1)(x + 1)",
+            "(3x - 1)²",
+            "(3x + 1)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão x³ - 8x² + 16x.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "x(x - 4)²",
+            "x(x - 8)²",
+            "(x - 4)³",
+            "x(x + 4)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão 2x³ + 4x² - 6x.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "2x(x + 3)(x - 1)",
+            "2x(x - 3)(x + 1)",
+            "2x(x + 1)(x - 3)",
+            "2x(x + 3)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        },
+        {
+          "title": "Fatore a expressão x⁴ - 5x² + 4.",
+          "type": "multiple_choice",
+          "correct": "1",
+          "options": [
+            "(x - 1)(x + 1)(x - 2)(x + 2)",
+            "(x² - 1)(x² - 4)",
+            "(x - 2)²(x + 2)²",
+            "(x - 1)(x + 1)(x - 2)²"
+          ],
+          "correctAnswer": "",
+          "keywords": []
+        }
+      ],
+      "id": "31f3987abbfd618f",
+      "professorId": "e6abac2d92e6c2fb"
+    },
+    {
+      "title": "Exercício de Matemática - 1º Ano",
+      "description": "Conjunto de 10 questões de múltipla escolha para o primeiro ano do ensino médio.",
+      "questions": [
+        {
+          "title": "Resolva a equação linear: 3x - 7 = 2x + 5.",
+          "type": "multiple_choice",
+          "options": [
+            "10",
+            "12",
+            "14",
+            "8"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual das seguintes é uma raiz da equação quadrática x² - 5x + 6 = 0?",
+          "type": "multiple_choice",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Se f(x) = 2x + 3, qual é o valor de f(4)?",
+          "type": "multiple_choice",
+          "options": [
+            "9",
+            "11",
+            "13",
+            "7"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Calcule a área de um triângulo com base 10 cm e altura 6 cm.",
+          "type": "multiple_choice",
+          "options": [
+            "20 cm²",
+            "30 cm²",
+            "40 cm²",
+            "25 cm²"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Qual é o valor de sen 30°?",
+          "type": "multiple_choice",
+          "options": [
+            "0",
+            "1/2",
+            "√2/2",
+            "√3/2"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Ao lançar um dado honesto, qual a probabilidade de obter um número par?",
+          "type": "multiple_choice",
+          "options": [
+            "1/3",
+            "1/2",
+            "2/3",
+            "1/6"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Em uma progressão aritmética de primeiro termo 5 e razão 3, qual é o 10º termo?",
+          "type": "multiple_choice",
+          "options": [
+            "29",
+            "32",
+            "35",
+            "26"
+          ],
+          "correct": "2"
+        },
+        {
+          "title": "Em uma progressão geométrica de primeiro termo 2 e razão 3, qual é o 4º termo?",
+          "type": "multiple_choice",
+          "options": [
+            "18",
+            "27",
+            "54",
+            "81"
+          ],
+          "correct": "3"
+        },
+        {
+          "title": "Resolva o sistema: x + y = 10 e x - y = 2. Qual o valor de x?",
+          "type": "multiple_choice",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "correct": "3"
+        },
+        {
+          "title": "Simplifique a expressão (2x³y²) · (3x²y).",
+          "type": "multiple_choice",
+          "options": [
+            "5x⁵y³",
+            "6x⁵y³",
+            "6x⁶y³",
+            "5x⁶y³"
+          ],
+          "correct": "2"
+        }
+      ],
+      "id": "c1a07be458c04e1d",
+      "professorId": "e6abac2d92e6c2fb"
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes do Professor | Painel Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=OpenDyslexic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/painel_adm.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+  <link rel="icon" href="/imagens/Regimath_sem fundo cor preto2.png" />
+  <style>
+    :root {
+      --primary: #800020;
+      --primary-hover: #b22222;
+      --bg-color: #f7f8fa;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    header {
+      display: flex;
+  justify-content: space-between;
+  align-items: center;
+      background: #fff;
+      padding: 8px var(--spacing-md);
+  height: 60px;
+  width: 100%;
+  border-bottom: 2px solid var(--color-primary);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+    }
+
+    .logo {
+      position: absolute;
+  top: -10px;
+  left: 0;
+  width: 120px;
+  height: 70px;
+  object-fit: contain;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      color: var(--primary-hover);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    .detail-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+      margin-bottom: 24px;
+    }
+
+    .detail-card h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--text-main);
+      border-bottom: 2px solid var(--bg-color);
+      padding-bottom: 10px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-img-container {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f1f5f9;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .info-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-item.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .detail-value a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .detail-value a:hover {
+      text-decoration: underline;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-pending { background: #fef3c7; color: #b45309; }
+    .status-approved { background: #dcfce7; color: #166534; }
+    .status-rejected { background: #fee2e2; color: #991b1b; }
+    .status-suspended { background: #ffedd5; color: #9a3412; }
+
+    .comprovante-wrapper {
+      margin-top: 12px;
+    }
+
+    .comprovante-img {
+      max-width: 100%;
+      max-height: 500px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .action-box {
+      background: var(--bg-color);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .motivo-box textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      resize: vertical;
+      background: #fff;
+    }
+
+    .motivo-box textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #fff;
+      transition: filter 0.2s, transform 0.1s;
+      width: 100%;
+    }
+
+    .btn-action:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-approve { background: #10b981; }
+    .btn-reject { background: #ef4444; }
+    .btn-suspend { background: #f97316; }
+    .btn-reactivate { background: #64748b; }
+  </style>
+</head>
+<body>
+  <li class="a11y-fab pa" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+  <header>
+    <a href="/admin/dashboard" class="logo-link" aria-label="Painel admin">
+      <img src="/imagens/RM_bordo.png" alt="Logo Regimath" class="logo">
+    </a>
+  </header>
+
+  <main>
+    <a href="/admin/dashboard#page-users" class="back-link" style="text-decoration: underline;">
+      <i class="fas fa-arrow-left"></i> Voltar à lista de usuários
+    </a>
+
+    <h1>Detalhes do Professor</h1>
+
+    <!-- Seção de Informações Principais -->
+    <section class="detail-card">
+      <div class="detail-grid">
+        <!-- Foto de Perfil -->
+        <div class="profile-img-container">
+          <% if (professor.foto_perfil || professor.foto) { %>
+            <img src="<%= professor.foto_perfil || professor.foto %>" alt="Foto de <%= professor.nome %>">
+          <% } else { %>
+            <div style="color: var(--text-muted);">
+              <i class="fas fa-user" style="font-size: 3.5rem;"></i>
+            </div>
+          <% } %>
+        </div>
+
+        <!-- Dados do Usuário -->
+        <div class="info-group">
+          <div class="detail-item">
+            <span class="detail-label">Nome Completo</span>
+            <span class="detail-value"><%= professor.nome %></span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">E-mail</span>
+            <span class="detail-value"><%= professor.email %></span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Status de Aprovação</span>
+            <span class="detail-value">
+              <span class="status-badge status-<%= professor.aprovacao_status %>">
+                <i class="fas fa-circle" style="font-size: 0.5rem;"></i>
+                <%= professor.aprovacao_status %>
+              </span>
+            </span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Formação / Titulação</span>
+            <span class="detail-value"><%= professor.formacao || '— (não informada)' %></span>
+          </div>
+
+          <div class="detail-item full-width">
+            <span class="detail-label">Disciplinas</span>
+            <span class="detail-value">
+              <% if (professor.disciplinas && professor.disciplinas.length > 0) { %>
+                <%= professor.disciplinas.join(', ') %>
+              <% } else { %>
+                — (não informadas)
+              <% } %>
+            </span>
+          </div>
+
+          <div class="detail-item full-width">
+            <span class="detail-label">Descrição Profissional</span>
+            <span class="detail-value"><%= professor.descricao || '— (não informada)' %></span>
+          </div>
+
+          <% if (professor.link_previa || professor.previa_arquivo) { %>
+            <div class="detail-item full-width">
+              <span class="detail-label">Aula Prévia (Demo)</span>
+              <span class="detail-value" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <% if (professor.link_previa) { %>
+                  <button type="button" class="btn-action js-previa-link" data-previa-link="<%= professor.link_previa %>" style="background-color: var(--primary); width:auto; padding:8px 14px;">
+                    <i class="fas fa-external-link-alt"></i> Ver Link da Prévia
+                  </button>
+                <% } %>
+                <% if (professor.previa_arquivo) { %>
+                  <button type="button" class="btn-action js-previa-arquivo" data-previa-src="/professor/previa/<%= professor.id %>" style="width:auto; padding:8px 14px; background:var(--primary);">
+                    <i class="fas fa-play-circle"></i> Assistir Vídeo da Prévia
+                  </button>
+                <% } %>
+              </span>
+            </div>
+          <% } %>
+
+          <div class="detail-item">
+            <span class="detail-label">Perfil Enviado em</span>
+            <span class="detail-value">
+              <%= professor.perfil_enviado_em ? new Date(professor.perfil_enviado_em).toLocaleString('pt-BR') : '— (ainda não enviado)' %>
+            </span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Cadastrado em</span>
+            <span class="detail-value">
+              <%= professor.criado_em ? new Date(professor.criado_em).toLocaleString('pt-BR') : '—' %>
+            </span>
+          </div>
+
+          <% if (professor.motivo_reprovacao) { %>
+            <div class="detail-item full-width" style="background: #fef2f2; padding: 12px; border-radius: 8px; border: 1px solid #fecaca;">
+              <span class="detail-label" style="color: #991b1b;">Motivo da Última Reprovação / Suspensão</span>
+              <span class="detail-value" style="color: #991b1b;"><%= professor.motivo_reprovacao %></span>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Comprovante -->
+    <% if (professor.comprovante_formacao) { %>
+      <section class="detail-card">
+        <h2>Comprovante de Formação</h2>
+        <div class="comprovante-wrapper">
+          <% if (professor.comprovante_formacao.startsWith('data:image/')) { %>
+            <img src="<%= professor.comprovante_formacao %>" alt="Comprovante de Formação" class="comprovante-img">
+          <% } else if (professor.comprovante_formacao.startsWith('data:application/pdf')) { %>
+            <a href="<%= professor.comprovante_formacao %>" target="_blank" rel="noopener" class="btn-action btn-approve" style="text-decoration:none; width: auto; display: inline-flex;">
+              <i class="fas fa-file-pdf"></i> Abrir PDF do Comprovante
+            </a>
+          <% } else { %>
+            <p style="color: var(--text-muted);">Comprovante anexado (formato não reconhecido para exibição direta).</p>
+          <% } %>
+        </div>
+      </section>
+    <% } %>
+
+    <!-- Seção de Ações Administrativas -->
+    <section class="detail-card">
+      <h2>Ações Administrativas</h2>
+      <div class="actions-grid">
+        <% if (professor.aprovacao_status !== 'approved') { %>
+          <div class="action-box">
+            <span class="detail-label">Aprovar Cadastro</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">O professor terá o perfil validado e acesso liberado.</p>
+            <form method="POST" action="/admin/teachers/<%= professor.id %>/approve">
+              <button type="submit" class="btn-action btn-approve"><i class="fas fa-check"></i> Aprovar Perfil</button>
+            </form>
+          </div>
+        <% } %>
+
+        <% if (professor.aprovacao_status !== 'rejected') { %>
+          <div class="action-box">
+            <span class="detail-label">Reprovar Cadastro</span>
+            <form method="POST" action="/admin/teachers/<%= professor.id %>/reject" class="motivo-box">
+              <textarea name="reason" placeholder="Informe o motivo da reprovação..." required></textarea>
+              <button type="submit" class="btn-action btn-reject"><i class="fas fa-times"></i> Reprovar</button>
+            </form>
+          </div>
+        <% } %>
+
+        <% if (professor.aprovacao_status !== 'suspended') { %>
+          <div class="action-box">
+            <span class="detail-label">Suspender Professor</span>
+            <form method="POST" action="/admin/teachers/<%= professor.id %>/suspend" class="motivo-box">
+              <textarea name="reason" placeholder="Informe o motivo da suspensão..." required></textarea>
+              <button type="submit" class="btn-action btn-suspend"><i class="fas fa-pause"></i> Suspender</button>
+            </form>
+          </div>
+        <% } %>
+
+        <% if (professor.aprovacao_status === 'rejected' || professor.aprovacao_status === 'suspended') { %>
+          <div class="action-box">
+            <span class="detail-label">Reativar Status</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Retorna o status do professor para pendente de revisão.</p>
+            <form method="POST" action="/admin/teachers/<%= professor.id %>/reactivate">
+              <button type="submit" class="btn-action btn-reactivate"><i class="fas fa-undo"></i> Reativar para Pendente</button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+    </section>
+    <% if (professor.previa_arquivo || professor.link_previa) { %>
+  <div class="previa-modal" id="previaModal" aria-hidden="true">
+    <div class="previa-modal-backdrop" data-close-previa></div>
+    <div class="previa-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="previaModalTitle">
+      <div class="previa-modal-header">
+        <h2 id="previaModalTitle"><i class="fas fa-file-video"></i> Aula Prévia</h2>
+        <button type="button" class="previa-modal-close" id="previaModalClose" aria-label="Fechar aula prévia">&times;</button>
+      </div>
+      <div class="previa-modal-body">
+        <video id="previaVideoPlayer" controls preload="metadata" playsinline style="display:none;">Seu navegador não suporta vídeo HTML5.</video>
+        <iframe id="previaLinkFrame" title="Aula prévia" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:none;"></iframe>
+        <div id="previaLinkFallback" class="previa-link-fallback" style="display:none;">
+          <p>Este link não permite exibição embutida.</p>
+          <a id="previaLinkExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-approve" style="width:auto;text-decoration:none;">Abrir link externamente</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    .previa-modal{display:none;position:fixed;inset:0;z-index:1200}.previa-modal.is-open{display:block}
+    .previa-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+    .previa-modal-dialog{position:relative;width:min(920px,calc(100vw - 32px));margin:6vh auto;background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+    .previa-modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #e2e8f0}
+    .previa-modal-header h2{margin:0;font-size:1.1rem;color:#800020;display:flex;align-items:center;gap:8px}
+    .previa-modal-close{border:none;background:transparent;font-size:2rem;line-height:1;color:#555;cursor:pointer;padding:0 4px}
+    .previa-modal-body{padding:16px;background:#111}.previa-modal-body video,.previa-modal-body iframe{width:100%;max-height:70vh;display:block;border-radius:8px;background:#000}
+    .previa-modal-body iframe{height:min(70vh,56.25vw);min-height:320px;border:0}
+    .previa-link-fallback{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center}
+    body.no-scroll{overflow:hidden}
+  </style>
+  <% } %>
+</main>
+</body>
+<script>
+(() => {
+  const previaModal = document.getElementById('previaModal');
+  const previaVideo = document.getElementById('previaVideoPlayer');
+  const previaFrame = document.getElementById('previaLinkFrame');
+  const previaFallback = document.getElementById('previaLinkFallback');
+  const previaExternal = document.getElementById('previaLinkExternal');
+  const previaClose = document.getElementById('previaModalClose');
+  const getEmbedUrl = (url) => {
+    try {
+      const u = new URL(url, window.location.origin);
+      const host = u.hostname.replace(/^www\./, '').toLowerCase();
+      if (host === 'youtu.be') { const id = u.pathname.split('/').filter(Boolean)[0]; return id ? 'https://www.youtube.com/embed/' + id : null; }
+      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+        if (u.pathname === '/watch') return u.searchParams.get('v') ? 'https://www.youtube.com/embed/' + u.searchParams.get('v') : null;
+        const parts = u.pathname.split('/').filter(Boolean);
+        if (['embed','shorts','live'].includes(parts[0]) && parts[1]) return 'https://www.youtube.com/embed/' + parts[1];
+      }
+      if (host === 'vimeo.com' || host === 'player.vimeo.com') { const id = u.pathname.split('/').filter(Boolean).find(p => /^\d+$/.test(p)); return id ? 'https://player.vimeo.com/video/' + id : null; }
+      if (host === 'drive.google.com') { const m = u.pathname.match(/\/file\/d\/([^/]+)/); if (m) return 'https://drive.google.com/file/d/' + m[1] + '/preview'; }
+      if (/\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(u.pathname)) return u.href;
+      return null;
+    } catch (_) { return null; }
+  };
+  const closePrevia = () => {
+    if (!previaModal) return;
+    previaModal.classList.remove('is-open'); previaModal.setAttribute('aria-hidden','true'); document.body.classList.remove('no-scroll');
+    if (previaVideo) { previaVideo.pause(); previaVideo.removeAttribute('src'); previaVideo.load(); previaVideo.style.display='none'; }
+    if (previaFrame) { previaFrame.removeAttribute('src'); previaFrame.style.display='none'; }
+    if (previaFallback) previaFallback.style.display='none';
+    if (previaExternal) previaExternal.href='#';
+  };
+  const openPrevia = ({ src, link }) => {
+    if (!previaModal) return;
+    closePrevia();
+    if (src && previaVideo) { previaVideo.src = src; previaVideo.style.display='block'; }
+    else if (link) {
+      const embed = getEmbedUrl(link);
+      if (embed && /\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(embed) && previaVideo) { previaVideo.src = embed; previaVideo.style.display='block'; }
+      else if (embed && previaFrame) { previaFrame.src = embed; previaFrame.style.display='block'; }
+      else if (previaFallback && previaExternal) { previaExternal.href = link; previaFallback.style.display='flex'; }
+    }
+    previaModal.classList.add('is-open'); previaModal.setAttribute('aria-hidden','false'); document.body.classList.add('no-scroll');
+    if (previaClose) previaClose.focus();
+  };
+  document.querySelectorAll('.js-previa-arquivo').forEach(btn => btn.addEventListener('click', () => openPrevia({ src: btn.dataset.previaSrc })));
+  document.querySelectorAll('.js-previa-link').forEach(btn => btn.addEventListener('click', () => openPrevia({ link: btn.dataset.previaLink })));
+  if (previaClose) previaClose.addEventListener('click', closePrevia);
+  if (previaModal) {
+    previaModal.addEventListener('click', (e) => { if (e.target && e.target.hasAttribute('data-close-previa')) closePrevia(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && previaModal.classList.contains('is-open')) closePrevia(); });
+  }
+})();
+</script>
+<script src="/js/accessibility.js"></script>
+</html>
