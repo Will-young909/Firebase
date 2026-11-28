@@ -612,7 +612,7 @@ router.post('/professor/horarios', async (req, res) => {
         return res.status(400).json({ success: false, message: 'Data inválida.' });
     }
 
-    const now = getSaoPauloDateTime();const now = new Date();
+    const now = getSaoPauloDateTime();
     const normalizedSlots = [];
     for (const slot of slots) {
         if (!slot || !slot.start || !slot.end || slot.price === undefined || slot.price === null || slot.price === '') {
