@@ -612,7 +612,7 @@ router.post('/professor/horarios', async (req, res) => {
         return res.status(400).json({ success: false, message: 'Data inválida.' });
     }
 
-    const now = new Date();
+    const now = getSaoPauloDateTime();const now = new Date();
     const normalizedSlots = [];
     for (const slot of slots) {
         if (!slot || !slot.start || !slot.end || slot.price === undefined || slot.price === null || slot.price === '') {
@@ -628,9 +628,9 @@ router.post('/professor/horarios', async (req, res) => {
         if (!Number.isFinite(priceNum) || priceNum <= 0) {
             return res.status(400).json({ success: false, message: 'O preço deve ser maior que zero.' });
         }
-        const [sh, sm] = slot.start.split(':').map(Number);
-        const slotStart = new Date(year, month - 1, day, sh, sm, 0, 0);
-        if (slotStart <= now) {
+        const slotStart = `${date} ${slot.start}:00`;
+
+         if (slotStart <= now) {
             return res.status(400).json({ success: false, message: 'Não é permitido cadastrar horários que já passaram.' });
         }
         const hasOverlap = normalizedSlots.some(s => slot.start < s.end && slot.end > s.start);
