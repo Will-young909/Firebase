@@ -344,12 +344,12 @@ function proximaRevisao({ intervaloDias = 0, acertou = true, confianca = null, o
 
 const MOTIVOS_EXPLICABLES = Object.freeze({
   revisao: (decisao, mastery) => decisao.atrasoDias && decisao.atrasoDias > 0
-    ? `Revisión espaciada atrasada ${decisao.atrasoDias} día(s) para consolidar retención.`
-    : 'Revisión espaciada programada para consolidar retención.',
-  prerequisito: () => 'Antes de avanzar hay que consolidar un pré-requisito de esta habilidad.',
-  reforco: (decisao, mastery) => `La evidencia muestra dificultad (${mastery ? Math.round(mastery.percentual ?? 0) : 0}% de dominio estimado). Intervención de refuerzo instruccional.`,
-  avancar: (decisao, mastery) => `Dominio estable (${mastery ? Math.round(mastery.percentual ?? 0) : 0}%). Se desbloquea el próximo objetivo curricular.`,
-  praticar: (decisao, mastery) => `Práctica con dificultad progresiva para consolidar (${mastery ? Math.round(mastery.percentual ?? 0) : 0}% actual).`
+    ? `Revisão espaçada atrasada ${decisao.atrasoDias} dia(s) para consolidar a retenção.`
+    : 'Revisão espaçada programada para consolidar a retenção.',
+  prerequisito: () => 'Antes de prosseguir, é necessário consolidar um pré-requisito para esta habilidade.',
+  reforco: (decisao, mastery) => `A evidência mostra dificuldade (${mastery ? Math.round(mastery.percentual ?? 0) : 0}% domínio estimado). Intervenção de reforço instrucional.`,
+  avancar: (decisao, mastery) => `Domínio estável (${mastery ? Math.round(mastery.percentual ?? 0) : 0}%). O próximo objetivo curricular foi desbloqueado.`,
+  praticar: (decisao, mastery) => `Pratique com dificuldade progressiva para consolidar (${mastery ? Math.round(mastery.percentual ?? 0) : 0}% atual).`
 });
 
 /**
@@ -359,13 +359,13 @@ const MOTIVOS_EXPLICABLES = Object.freeze({
 function explicarDecisao({ decisao, skill = null, mastery = null }) {
   const nome = skill && (skill.descricao || skill.habilidade_nome)
     ? `"${skill.descricao || skill.habilidade_nome}"`
-    : `la habilidad ${decisao.skillId ?? 'seleccionada'}`;
-  const descritor = MOTIVOS_EXPLICABLES[decisao.action] || (() => `Motivo: ${decisao.reason ?? 'decisión del motor'}.`);
+    : `a habilidade ${decisao.skillId ?? 'selecionada'}`;
+  const descritor = MOTIVOS_EXPLICABLES[decisao.action] || (() => `Motivo: ${decisao.reason ?? 'decisão do motor'}.`);
   const frase = descritor(decisao, mastery);
   const pista = decisao.action === 'avancar'
-    ? 'Falta: ninguna. Podés avanzar al siguiente objetivo.'
+    ? 'Não faltam nada. Você pode prosseguir para o próximo objetivo.'
     : (decisao.action === 'prerequisito' || decisao.action === 'reforco')
-      ? 'Falta: responder correctamente la evidencia pendiente de refuerzo o aprendizaje.'
+      ? 'Falta: responda corretamente à questão pendente sobre evidências de reforço ou aprendizagem.'
       : '';
   return `Habilidade: ${nome}. ${frase} ${pista}`.trim();
 }

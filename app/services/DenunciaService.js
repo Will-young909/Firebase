@@ -72,8 +72,8 @@ async function updateStatus(denunciaId, status, adminUserId) {
 async function warnUser(denunciaId, userId, message, adminUserId) {
     if (!userId || !message) throw new Error('UserID e mensagem são obrigatórios para advertir.');
 
-    const fullMessage = `**Advertência da Moderação**\n\n` +
-                        `**Mensagem:** ${message}\n\n` +
+    const fullMessage = `Advertência da Moderação\n\n` +
+                        `Mensagem: ${message}\n\n` +
                         `Por favor, revise as diretrizes da comunidade. A reincidência pode levar a ações mais severas, como suspensão ou banimento da conta.`;
 
     await addHistory(denunciaId, 'Usuário Advertido', `Advertência enviada: "${message}"`, adminUserId);

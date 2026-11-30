@@ -1,16 +1,8 @@
 'use strict';
 
 /**
- * Cliente HTTP para chamadas internas (loopback) à própria API.
- *
- * O servidor sobe em HTTPS com certificado autoassinado (`certs/regimath-*.pem`).
- * O `fetch` global do Node (undici) rejeita esse certificado e falha com
- * `TypeError: fetch failed` (causa: `UNABLE_TO_VERIFY_LEAF_SIGNATURE`).
- *
- * Por isso usamos o módulo `https` nativo, que permite desativar a verificação
- * **apenas naquela requisição** (`rejectUnauthorized: false`). Isso evita
- * `process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'`, que desligaria a validação
- * de TLS para o processo inteiro (e para toda chamada externa de IA).
+ * Cliente HTTP para chamadas internas (loopback) à própria API. O servidor
+ * local usa HTTP; SITE_URL é a URL pública e pode ter outro protocolo.
  */
 
 const http = require('http');
@@ -18,14 +10,10 @@ const https = require('https');
 
 const DEFAULT_TIMEOUT_MS = 30000;
 
-/** URL base da própria API, derivada das variáveis de ambiente. */
+/** URL base do listener local, independentemente da URL pública do site. */
 function getBaseUrl() {
-  const siteUrl = process.env.SITE_URL;
-  if (siteUrl) {
-    return siteUrl;
-  }
   const port = process.env.APP_PORT || 3000;
-  const scheme = String(process.env.APP_SCHEME || 'https').toLowerCase() === 'http' ? 'http' : 'https';
+  const scheme = String(process.env.APP_SCHEME || 'http').toLowerCase() === 'https' ? 'https' : 'http';
   return `${scheme}://localhost:${port}`;
 }
 

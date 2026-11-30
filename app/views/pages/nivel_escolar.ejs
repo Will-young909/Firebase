@@ -104,7 +104,7 @@
 </head>
 <body>
   <li class="a11y-fab pa">
-    <button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;">
+    <button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;" type="button">
       <i class="fas fa-universal-access"></i>Acessibilidade
     </button>
   </li>
@@ -119,8 +119,8 @@
   </header>
 
   <main class="atividades-container">
-    <div class="ia-generator-container card">
-      <h2>Escolha o nível escolar</h2>
+    <section class="ia-generator-container card">
+      <h1>Escolha o nível escolar</h1>
       <form id="level-form" action="/gerar_atividade" method="GET">
         <label for="level-select">Nível</label>
         <select name="level" id="level-select">
@@ -139,7 +139,7 @@
         </select>
         <button type="submit" class="btn-primary">Gerar Atividade</button>
       </form>
-    </div>
+    </section>
   </main>
 
   <script src="../js/accessibility.js"></script>

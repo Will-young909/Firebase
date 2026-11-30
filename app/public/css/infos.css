@@ -251,7 +251,7 @@ h1 {
   margin-bottom: 0.1rem;
 }
 
-.linha-mov__info span {
+.linha-mov__info b {
   font-size: 0.8rem;
   color: var(--cinza-texto);
 }
@@ -422,13 +422,13 @@ h1 {
   font-size: 0.8rem;
 }
 
-.fb-card__nota span:first-child {
+.fb-card__nota b:first-child {
   display: block;
   font-weight: 700;
   color: var(--bordo);
 }
 
-.fb-card__nota span:last-child {
+.fb-card__nota b:last-child {
   color: var(--amarelo);
   font-size: 0.75rem;
 }

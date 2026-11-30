@@ -551,9 +551,9 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
-  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
-  <div class="page-shell">
-    <div class="container">
+  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;" type="button"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+  <main class="page-shell">
+    <section class="container">
 
       <% if (tarefa && tarefa.tarefaTipo !== 'CONCLUIDO') { %>
         
@@ -569,7 +569,7 @@
             <% } %>
           </header>
 
-          <% if (tarefa.tarefaTipo === 'REVISAO') { %><div class="revisao-indicator"> <i class="fas fa-history"></i> Hora da revisão! </div><% } %>
+          <% if (tarefa.tarefaTipo === 'REVISAO') { %><section class="revisao-indicator"> <i class="fas fa-history"></i> Hora da revisão! </section><% } %>
           <% if (progresso) { %>
             <section class="feedback-box" aria-label="Progresso da trilha">
               <h3>Progresso da trilha: <%= progresso.progressoGeral %>%</h3>
@@ -598,10 +598,10 @@
                   <p class="skill-row<%= semPratica ? ' sem-pratica' : '' %>">
                     <strong><%= habilidade.habilidade_nome %></strong>:
                     <% if (semPratica) { %>
-                      <span class="skill-pct">ainda não praticada</span>
+                      <b class="skill-pct">ainda não praticada</b>
                     <% } else { %>
-                      <span class="skill-pct"><%= pct %>%</span>
-                      <span class="skill-status"><%= rotulos[habilidade.status_dominio] || habilidade.status_dominio %></span>
+                      <b class="skill-pct"><%= pct %>%</b>
+                      <b class="skill-status"><%= rotulos[habilidade.status_dominio] || habilidade.status_dominio %></b>
                     <% } %>
                   </p>
                 <% }) %>
@@ -611,73 +611,73 @@
               <% } %>
             </section>
           <% } %>
-          <% if (questao.habilidade_nome) { %><span class="skill-badge"> <i class="fas fa-bolt"></i> Habilidade: <%= questao.habilidade_nome %> </span><% } %>
+          <% if (questao.habilidade_nome) { %><b class="skill-badge"> <i class="fas fa-bolt"></i> Habilidade: <%= questao.habilidade_nome %> </b><% } %>
           
           <section class="question-box"> <p><%- questao.titulo || questao.enunciado %></p> </section>
 
           <form id="trilha-form">
             <input type="hidden" name="item_id" value="<%= questao.item_id %>">
-            <div class="options-group" id="options-group">
-              <% if(questao.alternativa_a){ %> <div class="option-card"><input type="radio" name="resposta" id="opcao-a" value="A" required><label for="opcao-a"><span class="option-letter">A</span><span><%- questao.alternativa_a %></span></label></div> <% } %>
-              <% if(questao.alternativa_b){ %> <div class="option-card"><input type="radio" name="resposta" id="opcao-b" value="B" required><label for="opcao-b"><span class="option-letter">B</span><span><%- questao.alternativa_b %></span></label></div> <% } %>
-              <% if(questao.alternativa_c){ %> <div class="option-card"><input type="radio" name="resposta" id="opcao-c" value="C" required><label for="opcao-c"><span class="option-letter">C</span><span><%- questao.alternativa_c %></span></label></div> <% } %>
-              <% if(questao.alternativa_d){ %> <div class="option-card"><input type="radio" name="resposta" id="opcao-d" value="D" required><label for="opcao-d"><span class="option-letter">D</span><span><%- questao.alternativa_d %></span></label></div> <% } %>
-            </div>
-            <div class="actions">
+            <section class="options-group" id="options-group">
+              <% if(questao.alternativa_a){ %> <section class="option-card"><input type="radio" name="resposta" id="opcao-a" value="A" required><label for="opcao-a"><b class="option-letter">A</b><b><%- questao.alternativa_a %></b></label></section> <% } %>
+              <% if(questao.alternativa_b){ %> <section class="option-card"><input type="radio" name="resposta" id="opcao-b" value="B" required><label for="opcao-b"><b class="option-letter">B</b><b><%- questao.alternativa_b %></b></label></section> <% } %>
+              <% if(questao.alternativa_c){ %> <section class="option-card"><input type="radio" name="resposta" id="opcao-c" value="C" required><label for="opcao-c"><b class="option-letter">C</b><b><%- questao.alternativa_c %></b></label></section> <% } %>
+              <% if(questao.alternativa_d){ %> <section class="option-card"><input type="radio" name="resposta" id="opcao-d" value="D" required><label for="opcao-d"><b class="option-letter">D</b><b><%- questao.alternativa_d %></b></label></section> <% } %>
+            </section>
+            <section class="actions">
               <button type="submit" class="submit-btn" id="submit-btn"> <i class="fas fa-paper-plane"></i> Enviar resposta </button>
               <button type="button" class="tutor-btn" id="btn-dica" title="Peça uma dica antes de responder">
                 <i class="fas fa-lightbulb"></i> Pedir dica
               </button>
-            </div>
+            </section>
           </form>
-          <div id="tutor-container"></div>
-          <div id="feedback-container"></div>
+          <section id="tutor-container"></section>
+          <section id="feedback-container"></section>
         <% } %>
 
       <% } else { %>
-        <div class="finish-state">
-          <div class="finish-icon"> <i class="fas fa-flag-checkered"></i> </div>
+        <section class="finish-state">
+          <section class="finish-icon"> <i class="fas fa-flag-checkered"></i> </section>
           <h2>Trilha concluída!</h2>
           <p> Parabéns, você completou todos os exercícios. Volte mais tarde para novas atividades. </p>
-        </div>
+        </section>
       <% } %>
 
       <a href="/dashboard_aluno" class="home-link"> <i class="fas fa-arrow-left"></i> Voltar para o Painel </a>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <% if (!locals.passeAtivo || !passeAtivo.passeAtivo) { %>
-    <div id="purchaseModal" class="modal-backdrop" style="display: none;">
-      <div class="modal">
-        <div class="modal-header">
+    <section id="purchaseModal" class="modal-backdrop" style="display: none;">
+      <section class="modal">
+        <section class="modal-header">
           <h3><i class="fas fa-ticket-alt"></i> Passe de Estudos</h3>
           <button type="button" class="close-button" aria-label="Fechar">&times;</button>
-        </div>
-        <div class="modal-body">
+        </section>
+        <section class="modal-body">
           <p class="modal-intro-text">Escolha o Passe de Estudos ideal para você e continue aprendendo!</p>
-          <div class="pass-options">
-            <div class="pass-card">
+          <section class="pass-options">
+            <section class="pass-card">
               <h4>Passe +10</h4>
               <p>+10 atividades para usar quando quiser.</p>
               <p class="price">R$ 10,00</p>
               <a href="/comprar-passe/quantidade_10" class="btn-purchase">Comprar Agora</a>
-            </div>
-            <div class="pass-card">
+            </section>
+            <section class="pass-card">
               <h4>Passe Diário</h4>
               <p>Atividades ilimitadas pelas próximas 24 horas.</p>
               <p class="price">R$ 15,00</p>
               <a href="/comprar-passe/diario" class="btn-purchase">Comprar Agora</a>
-            </div>
-            <div class="pass-card">
+            </section>
+            <section class="pass-card">
               <h4>Passe Semanal</h4>
               <p>Atividades ilimitadas por 7 dias.</p>
               <p class="price">R$ 25,00</p>
               <a href="/comprar-passe/semanal" class="btn-purchase">Comprar Agora</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </section>
+          </section>
+        </section>
+      </section>
+    </section>
   <% } %>
 
 <script src="../js/accessibility.js"></script>  
@@ -727,7 +727,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } catch (error) {
           console.error('Erro no fetch:', error);
-          feedbackContainer.innerHTML = `<div class="feedback-box"><p>Houve um problema. Tente recarregar a página.</p></div>`;
+          feedbackContainer.innerHTML = `<section class="feedback-box"><p>Houve um problema. Tente recarregar a página.</p></section>`;
           submitBtn.disabled = false;
           submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar resposta';
         }
@@ -749,7 +749,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       function mostrarTutor(titulo, texto, nota, ehErro) {
         tutorContainer.innerHTML = '';
-        const box = document.createElement('div');
+        const box = document.createElement('section');
         box.className = `tutor-box${ehErro ? ' tutor-erro' : ''}`;
         const h = document.createElement('p');
         h.className = 'tutor-rotulo';
@@ -806,7 +806,7 @@ document.addEventListener('DOMContentLoaded', () => {
       function displayFeedback(result, respostaDada) {
         const { feedback } = result;
         if (!feedback) {
-            feedbackContainer.innerHTML = `<div class="feedback-box"><p>Ocorreu um erro ao processar o feedback.</p></div>`;
+            feedbackContainer.innerHTML = `<section class="feedback-box"><p>Ocorreu um erro ao processar o feedback.</p></section>`;
             return;
         }
         const { acertou, gabarito, explicacao, xpGanho, novoStreak, streakAnterior, planoReforco, podeTentarNovamente, tentativasRestantes } = feedback;
@@ -816,19 +816,19 @@ document.addEventListener('DOMContentLoaded', () => {
             optionsGroup.querySelectorAll('input[type="radio"]').forEach(radio => { radio.checked = false; radio.disabled = false; });
 
             const streakHTML = streakAnterior > 0
-              ? `<div class="streak-perdido">
+              ? `<section class="streak-perdido">
                    <i class="fas fa-fire"></i>
-                   <span>Você perdeu sua sequência de <strong>${streakAnterior}</strong> acerto(s) seguido(s). Acerte na próxima para recomeçar!</span>
-                 </div>`
+                   <b>Você perdeu sua sequência de <strong>${streakAnterior}</strong> acerto(s) seguido(s). Acerte na próxima para recomeçar!</b>
+                 </section>`
               : '';
 
             feedbackContainer.innerHTML = `
-              <div class="feedback-box retry-box">
+              <section class="feedback-box retry-box">
                 <h3>Ainda não é essa.</h3>
                 <p>${explicacao || 'Reveja o enunciado com atenção e tente novamente.'}</p>
                 ${streakHTML}
                 <p class="retry-hint">Você ainda pode errar ${tentativasRestantes} vez(es) antes de esta resposta ser definitiva.</p>
-              </div>`;
+              </section>`;
             submitBtn.innerHTML = '<i class="fas fa-rotate-right"></i> Tentar novamente';
             submitBtn.classList.remove('continuar');
             submitBtn.disabled = false;
@@ -847,41 +847,41 @@ document.addEventListener('DOMContentLoaded', () => {
         let gamificationHTML = '';
         if (acertou && xpGanho > 0) {
           gamificationHTML = `
-            <div class="gamification-feedback">
-              <span class="gamification-pill xp">
+            <section class="gamification-feedback">
+              <b class="gamification-pill xp">
                 <i class="fas fa-star"></i>
                 <strong>+${xpGanho} XP</strong>
-              </span>
+              </b>
               ${novoStreak > 1 ? `
-                <span class="gamification-pill streak">
+                <b class="gamification-pill streak">
                   <i class="fas fa-fire"></i>
                   <strong>${novoStreak} acertos seguidos!</strong>
-                </span>
+                </b>
               ` : ''}
-            </div>`;
+            </section>`;
         }
 
         const reforcoHTML = (planoReforco && planoReforco.length)
-          ? `<div class="reforco-plano">
+          ? `<section class="reforco-plano">
                <strong><i class="fas fa-stairs"></i> Vamos reforçar esse conteúdo:</strong>
                <ol>${planoReforco.map(passo => `<li>${passo}</li>`).join('')}</ol>
-             </div>`
+             </section>`
           : '';
 
         const feedbackHTML = `
-          <div class="feedback-box">
+          <section class="feedback-box">
             <h3>${acertou ? 'Resposta Correta!' : 'Quase lá!'}</h3>
             <p>${explicacao || "Nenhuma explicação fornecida."}</p>
             ${reforcoHTML}
             ${gamificationHTML}
-          </div>`;
+          </section>`;
         feedbackContainer.innerHTML = feedbackHTML;
 
         const btnDicaFinal = document.getElementById('btn-dica');
         if (btnDicaFinal) btnDicaFinal.style.display = 'none';
 
         if (!acertou) {
-          const acoesTutor = document.createElement('div');
+          const acoesTutor = document.createElement('section');
           acoesTutor.className = 'tutor-actions';
           const btnExplicacao = document.createElement('button');
           btnExplicacao.type = 'button';

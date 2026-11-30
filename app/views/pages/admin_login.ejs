@@ -45,7 +45,7 @@
 </head>
 
 <body>
-  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;" type="button"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
   <header>
     <a href="/">
       <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo">
@@ -53,7 +53,7 @@
   </header>
   <main>
     <form id="loginForm" action="/admin/login" method="POST" novalidate>
-      <h2>Acesso Administrativo</h2>
+      <h1>Acesso Administrativo</h1>
 
       <% if (typeof erros !== 'undefined' && Object.keys(erros).length > 0) { %>
         <section class="error-summary" role="alert" aria-live="assertive">
@@ -97,6 +97,17 @@
       </section>
     </form>
   </main>
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const submitButton = document.getElementById('btn-submit');
+
+    loginForm?.addEventListener('submit', () => {
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Entrando...';
+      }
+    });
+  </script>
 </body>
 <script src="../js/accessibility.js"></script>
 </html>

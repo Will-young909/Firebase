@@ -20,6 +20,7 @@
  */
 
 const { postJson } = require('../utils/internalFetch');
+const { conferenceGabarito } = require('./GabaritoConferenceService');
 
 // Explicação é mais lenta que gerar questão: o default de 30s do internalFetch
 // é curto para texto longo com passo a passo.
@@ -70,6 +71,7 @@ const TutorIAService = {
    * dica nenhuma — uma dica construída sobre resposta errada ensinaria o errado.
    */
   async pedirDica({ questao, tentativaAtual = 1 }) {
+    const conferencia = conferenceGabarito(questao);
     if (!conferencia.ok) {
       console.error('[TRILHA][TUTOR] Dica bloqueada |', conferencia.motivo);
       return { ok: false, bloqueado: true, motivo: conferencia.motivo };
@@ -111,6 +113,7 @@ Tom: encorajador e direto. Escreva de 1 a 3 frases, em português do Brasil.
    * Aqui a resposta PODE (e deve) aparecer: não há mais tentativa em jogo.
    */
   async explicarErro({ questao, respostaDada = null }) {
+    const conferencia = conferenceGabarito(questao);
     if (!conferencia.ok) {
       console.error('[TRILHA][TUTOR] Explicação bloqueada |', conferencia.motivo);
       return { ok: false, bloqueado: true, motivo: conferencia.motivo };

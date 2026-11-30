@@ -31,13 +31,13 @@ const feedbackFor = (questao, acertou, resposta, { ocultarExplicacao = false } =
 
 /** Traduce la escalera de refuerzo del motor a pasos legibles para el alumno. */
 const LEGENDA_REFORCO = Object.freeze({
-  feedback_explicativo: 'Te explicamos por qué tu respuesta no era correcta.',
-  representacion_diferente: 'Cambiamos la representación (gráfica, tabla o ejemplo concreto).',
-  ejemplo_resuelto: 'Primero resolvemos juntos un ejemplo paso a paso.',
-  verificar_prerequisito: 'Repasamos el prerrequisito necesario antes de continuar.',
-  retomar_prerequisito: 'Volvemos al prerrequisito para asegurar la base.',
-  pregunta_semelhante: 'Practicamos con una pregunta del mismo tipo.',
-  practica_independiente: 'Finalmente resolvés un ejercicio por tu cuenta.'
+  feedback_explicativo: 'Explicaremos por que sua resposta estava incorreta.',
+  representacion_diferente: 'Alteramos a representação (gráfico, tabela ou exemplo concreto).',
+  ejemplo_resuelto: 'Primeiro, vamos resolver um exemplo juntos, passo a passo.',
+  verificar_prerequisito: 'Vamos revisar os pré-requisitos necessários antes de prosseguirmos.',
+  retomar_prerequisito: 'Retornamos ao pré-requisito para garantir a segurança da base.',
+  pregunta_semelhante: 'Praticamos com uma questão do mesmo tipo.',
+  practica_independiente: 'Por fim, você resolve um exercício sozinho.'
 });
 
 const planoReforcoLegible = pasos => (pasos || []).filter(p => LEGENDA_REFORCO[p]).map(p => LEGENDA_REFORCO[p]);

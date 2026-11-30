@@ -180,7 +180,7 @@
 
 <body>
   <li class="a11y-fab pa">
-    <button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;">
+    <button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;" type="button">
       <i class="fas fa-universal-access"></i>Acessibilidade
     </button>
   </li>
@@ -199,12 +199,13 @@
   <main class="perfil-container">
     <section class="conteudo-principal">
       <article class="card form-card" aria-labelledby="titulo-editar">
-        <h2 id="titulo-editar"><i class="fas fa-user-edit"></i> Editar Perfil de Professor</h2>
+        <h1 id="titulo-editar"><i class="fas fa-user-edit"></i> Editar Perfil de Professor</h1>
 
         <% 
           const fichaProfissionalIncompleta = !user.formacao || !user.comprovante_formacao || !user.descricao || !user.disciplinas || user.disciplinas.length === 0;
           const fichaJaEnviada = !!user.perfil_enviado_em || user.aprovacao_status === 'pending' || user.aprovacao_status === 'approved';
           const mostrarAvisoFicha = ((typeof perfil_pendente !== 'undefined' && perfil_pendente) || fichaProfissionalIncompleta) && !fichaJaEnviada;
+          const mostrarAvisoAguardandoAnalise = user.aprovacao_status === 'pending' && !(typeof perfil_pendente !== 'undefined' && perfil_pendente && typeof enviado !== 'undefined' && enviado);
         %>
         <% if (mostrarAvisoFicha) { %>
           <section class="form-group aviso-pendente">
@@ -213,14 +214,23 @@
           </section>
         <% } %>
 
+        <% if (mostrarAvisoAguardandoAnalise) { %>
+          <section class="form-group aviso-pendente" role="status">
+            <strong>⏳ Perfil enviado e aguardando análise.</strong>
+            <p>Sua ficha profissional ainda está pendente de aprovação pela administração. Não é necessário enviá-la novamente.</p>
+            <a href="/perfil_prof" class="btn btn-primary" style="color: var(--vinho); font-weight: 600;">Ver Perfil</a>
+            <a href="/" class="btn btn-primary" style="color: var(--vinho); font-weight: 600;">Ir para a página inicial</a>
+          </section>
+        <% } %>
+
         <% if (typeof perfil_pendente !== 'undefined' && perfil_pendente && typeof enviado !== 'undefined' && enviado) { %>
           <section class="form-group aviso-sucesso">
             <strong>✅ Perfil enviado para análise!</strong>
             <p>Sua ficha profissional foi enviada e está aguardando aprovação da administração.</p>
-            <div class="aviso-sucesso-acoes">
-              <a href="/perfil_prof" class="btn btn-primary">Ver Perfil</a>
-              <a href="/" class="btn btn-primary">Ir para a página inicial</a>
-            </div>
+            <section class="aviso-sucesso-acoes">
+              <a href="/perfil_prof" class="btn btn-primary" style="color: var(--vinho); font-weight: 600;">Ver Perfil</a>
+              <a href="/" class="btn btn-primary" style="color: var(--vinho); font-weight: 600;">Ir para a página inicial</a>
+            </section>
           </section>
         <% } %>
 
@@ -235,7 +245,7 @@
           </section>
 
           <section class="form-group">
-            <label for="nome">Nome <span class="required">*</span></label>
+            <label for="nome">Nome <b class="required">*</b></label>
             <input type="text" id="nome" name="nome" value="<%= dados?.nome || user.nome %>" required 
                    class="<%= erros?.nome ? 'invalid' : '' %>"
                    aria-invalid="<%= erros?.nome ? 'true' : 'false' %>"
@@ -244,7 +254,7 @@
           </section>
 
           <section class="form-group">
-            <label for="email">E-mail <span class="required">*</span></label>
+            <label for="email">E-mail <b class="required">*</b></label>
             <input type="email" id="email" name="email" value="<%= dados?.email || user.email %>" required 
                    class="<%= erros?.email ? 'invalid' : '' %>"
                    aria-invalid="<%= erros?.email ? 'true' : 'false' %>"
@@ -260,7 +270,7 @@
           </section>
 
           <section class="form-group">
-            <label for="formacao">Formação / Titulação <span class="required"><%= (typeof perfil_pendente !== 'undefined' && perfil_pendente) ? '*' : '' %></span></label>
+            <label for="formacao">Formação / Titulação <b class="required"><%= (typeof perfil_pendente !== 'undefined' && perfil_pendente) ? '*' : '' %></b></label>
             <select id="formacao" name="formacao"
                     class="<%= erros?.formacao ? 'invalid' : '' %>"
                     aria-invalid="<%= erros?.formacao ? 'true' : 'false' %>"
@@ -283,7 +293,7 @@
           </section>
 
           <section class="form-group" id="form-group-disciplinas">
-            <label for="disciplinas">Matérias Lecionadas <span class="required">*</span></label>
+            <label for="disciplinas">Matérias Lecionadas <b class="required">*</b></label>
 
             <section id="disciplinas-container"
                  class="<%= erros?.['disciplinas[]'] ? 'invalid' : '' %>"
@@ -308,13 +318,13 @@
           
           <section class="form-group">
             <label>Aula Prévia (escolha apenas uma opção)</label>
-            <div class="previa-radios">
+            <section class="previa-radios">
               <label><input type="radio" name="previa_tipo" value="link" <%= (user.link_previa && !user.previa_arquivo) ? 'checked' : '' %>> Usar link</label>
               <label><input type="radio" name="previa_tipo" value="arquivo" <%= user.previa_arquivo ? 'checked' : '' %>> Enviar arquivo</label>
               <label><input type="radio" name="previa_tipo" value="nenhum" <%= (!user.link_previa && !user.previa_arquivo) ? 'checked' : '' %>> Sem aula prévia</label>
-            </div>
+            </section>
 
-            <div id="previa-link-group">
+            <section id="previa-link-group">
               <label for="link_previa">Link da Aula Prévia (Vídeo de Apresentação)</label>
               <input type="url" id="link_previa" name="link_previa" value="<%= dados?.link_previa || user.link_previa || '' %>" placeholder="Ex: https://youtube.com/watch?v=seu-video"
                      class="<%= erros?.link_previa ? 'invalid' : '' %>"
@@ -327,9 +337,9 @@
                 </label>
               <% } %>
               <p id="err-link_previa" class="error-feedback"><%= erros?.link_previa?.msg || '' %></p>
-            </div>
+            </section>
 
-            <div id="previa-arquivo-group" style="margin-top:12px;">
+            <section id="previa-arquivo-group" style="margin-top:12px;">
               <label for="previa_arquivo"><i class="fas fa-file-video"></i> Arquivo da Aula Prévia (vídeo)</label>
               <input type="file" id="previa_arquivo" name="previa_arquivo" accept="video/mp4,video/webm,video/quicktime,video/x-matroska,.mp4,.webm,.mov,.mkv"
                      class="<%= erros?.previa_arquivo ? 'invalid' : '' %>"
@@ -337,16 +347,16 @@
                      aria-describedby="err-previa_arquivo" />
               <small style="display:block; margin-top:4px; color:#555;">Formatos: MP4, WEBM, MOV, MKV. Máx. 100MB.</small>
               <% if (user.previa_arquivo) { %>
-                <div style="margin-top:8px;">
+                <section style="margin-top:8px;">
                   <video src="/professor/previa/<%= user.id %>" controls class="previa-video-preview"></video>
                   <label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-weight:400;">
                     <input type="checkbox" name="remover_previa_arquivo" value="1" style="width:auto;">
                     Remover vídeo enviado
                   </label>
-                </div>
+                </section>
               <% } %>
               <p id="err-previa_arquivo" class="error-feedback"><%= erros?.previa_arquivo?.msg || '' %></p>
-            </div>
+            </section>
 
             <p class="input-dica">Escolha apenas uma forma de aula prévia. Ao salvar link, o arquivo é removido; ao enviar arquivo, o link é removido.</p>
           </section>

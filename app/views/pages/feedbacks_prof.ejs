@@ -102,12 +102,12 @@
   </head>
 
 <body>
-  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;" type="button"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
     <header class="header">
     <a href="/">
       <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo">
     </a>
-    <button class="subheader__back" onclick="history.back()">
+    <button class="subheader__back" onclick="history.back()" type="button">
       <i class="fas fa-arrow-left"></i> Voltar
     </button>
     </header>
@@ -173,7 +173,7 @@
             </p>
             <footer class="fb-card__rodape">
               <p><%= new Date(fb.data).toLocaleDateString('pt-BR') %></p>
-              <button class="fb-card__responder" data-feedback-id="<%= fb.id %>" data-aluno-id="<%= fb.aluno_id %>" data-aluno-nome="<%= fb.usuario || fb.usuario_nome || 'Aluno' %>">Responder</button>
+              <button type="button" class="fb-card__responder" data-feedback-id="<%= fb.id %>" data-aluno-id="<%= fb.aluno_id %>" data-aluno-nome="<%= fb.usuario || fb.usuario_nome || 'Aluno' %>">Responder</button>
             </footer>
           </article>
         <% }); %>
@@ -184,23 +184,23 @@
 
     <!-- Modal de Resposta -->
     <section id="response-modal" class="modal-overlay">
-      <div class="modal-content">
+      <section class="modal-content">
         <header class="modal-header">
-          <h2>Responder a <span id="modal-aluno-nome"></span></h2>
-          <button id="modal-close-btn" class="modal-close">&times;</button>
+          <h2>Responder a <b id="modal-aluno-nome"></b></h2>
+          <button id="modal-close-btn" class="modal-close" type="button">&times;</button>
         </header>
         <form id="response-form">
           <input type="hidden" id="modal-feedback-id" name="feedbackId">
           <input type="hidden" id="modal-aluno-id" name="alunoId">
-          <div class="form-group">
+          <section class="form-group">
             <label for="modal-response-text">Sua resposta:</label>
             <textarea id="modal-response-text" name="responseText" placeholder="Escreva uma mensagem privada para o aluno..." required></textarea>
-          </div>
+          </section>
           <footer class="modal-footer">
             <button type="submit" class="btn-primary">Enviar Resposta</button>
           </footer>
         </form>
-      </div>
+      </section>
     </section>
   </main>
 

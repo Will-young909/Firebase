@@ -144,12 +144,12 @@
 </head>
 
 <body>
-    <li class="a11y-fab pa" style="display: none; position: absolute; visibility: hidden; z-index: -99; left: -260px;"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" ><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+    <li class="a11y-fab pa" style="display: none; position: absolute; visibility: hidden; z-index: -99; left: -260px;"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade"  type="button"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
     <header class="header">
         <a href="/">
           <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo">
         </a>
-        <button class="subheader__back" id="btn-voltar">
+        <button class="subheader__back" id="btn-voltar" type="button">
           <i class="fas fa-arrow-left"></i> Voltar
         </button>
       </header>
@@ -259,7 +259,7 @@
             </button>
             <% } %>
             <% if (!professor.link_previa && !professor.previa_arquivo) { %>
-                <button class="btn-secondary btn-previa disabled" disabled aria-disabled="true">
+                <button class="btn-secondary btn-previa disabled" disabled aria-disabled="true" type="button">
                     <i class="fas fa-video"></i> Aula Prévia Não Disponível
                 </button>
             <% } %>    
@@ -269,7 +269,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="var(--color-card-bg)"><path d="M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></svg> Conversar com Professor
                 </a>
             <% } else { %>
-                <button class="btn-primary btn-chat disabled" disabled aria-disabled="true">
+                <button class="btn-primary btn-chat disabled" disabled aria-disabled="true" type="button">
                     <i class="fas fa-comments"></i> Indisponível para Chat
                 </button>
             <% } %>
@@ -312,9 +312,9 @@
                                       <section class="aula-info">
                                         <p class="hora">
                                           <i class="far fa-clock"></i>
-                                          <span><%= horario.hora_inicio %></span>
-                                          <span class="separador">-</span>
-                                          <span><%= horario.hora_fim %></span>
+                                          <b><%= horario.hora_inicio %></b>
+                                          <b class="separador">-</b>
+                                          <b><%= horario.hora_fim %></b>
                                         </p>
                               
                                         <% if (isOwner && horario.status === 'agendado') { %>
@@ -322,7 +322,7 @@
                                         <% } %>
                                       </section>
                               
-                                      <div class="aula-actions">
+                                      <section class="aula-actions">
                                         <% if (!isOwner && horario.status === 'disponivel' && session.user_aluno) { %>
                                           <form action="/agendar-horario" method="POST" class="form-agendar">
                                             <input type="hidden" name="profId" value="<%= professor.id %>">
@@ -330,11 +330,11 @@
                                             <button type="submit" class="btn-primary btn-agendar">Agendar</button>
                                           </form>
                                         <% } else if (isOwner && horario.status === 'agendado') { %>
-                                          <span class="status-tag agendado">Agendado</span>
+                                          <b class="status-tag agendado">Agendado</b>
                                         <% } else if (isOwner && horario.status === 'disponivel') { %>
-                                          <span class="status-tag disponivel">Disponível</span>
+                                          <b class="status-tag disponivel">Disponível</b>
                                         <% } %>
-                                      </div>
+                                      </section>
                                     </li>
                                   <% }) %>
                                 </ul>
@@ -367,9 +367,9 @@
                             : comentario.usuario_nome === user.nome); %>
                         <li aria-label="Comentário de <%= comentario.usuario %>">
                             <header class="comentario-header" style="border: none; background: transparent; box-shadow: none;">
-                                <div class="comentario-user" style="display:flex; align-items:center; gap:10px;">
+                                <section class="comentario-user" style="display:flex; align-items:center; gap:10px;">
                                     <img src="<%= comentario.aluno_foto || comentario.prof_foto || '/imagens/imagem_perfil.jpg' %>" alt="Foto de <%= comentario.usuario %>" class="comentario-avatar" style="width:40px; height:40px; border-radius:50%; object-fit:cover; flex-shrink:0;">
-                                    <div>
+                                    <section>
                                         <strong><%= comentario.usuario %></strong>
                                         <% if (comentario.nota && comentario.nota > 0) { %>
                                             <section class="comentario-rating" aria-label="Nota: <%= comentario.nota %> de 5 estrelas">
@@ -378,8 +378,8 @@
                                                 <% } %>
                                             </section>
                                         <% } %>
-                                    </div>
-                                </div>
+                                    </section>
+                                </section>
                                 <% if (isCommentOwner) { %>
                                     <a href="/exibir_prof/<%= professor.id %>/comentario/<%= comentario.id %>/editar" class="btn-editar-comentario" style="font-size:0.8rem; color:var(--color-primary); text-decoration:none; margin-left:auto;">
                                         <i class="fas fa-pen"></i> Editar
@@ -402,7 +402,7 @@
                 <% } %>
             </ul>
 
-            <% if (typeof session !== 'undefined' && (session.user_aluno || session.user_prof)) { %>
+            <% if (typeof session !== 'undefined' && (session.user_aluno)) { %>
                 <form action="/exibir_prof/<%= professor.id %>/comentar" method="POST" class="form-comentario" id="form-comentario">
                     <section class="rating-input">
                         <fieldset class="rating">
@@ -420,7 +420,7 @@
                             <i class="fas fa-paper-plane"></i> Enviar Comentário
                         </button>
                 </form>
-            <% } else if (session.user_admin) { %>
+            <% } else if (session.user_admin || session.user_prof) { %>
             
             <% } else { %>    
                 <p class="login-prompt">
@@ -430,25 +430,25 @@
         </section>
     </main>
     <% if (professor.previa_arquivo || professor.link_previa) { %>
-    <div class="previa-modal" id="previaModal" aria-hidden="true">
-        <div class="previa-modal-backdrop" data-close-previa></div>
-        <div class="previa-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="previaModalTitle">
-            <div class="previa-modal-header">
+    <section class="previa-modal" id="previaModal" aria-hidden="true">
+        <section class="previa-modal-backdrop" data-close-previa></section>
+        <section class="previa-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="previaModalTitle">
+            <section class="previa-modal-header">
                 <h2 id="previaModalTitle"><i class="fas fa-file-video"></i> Aula Prévia</h2>
                 <button type="button" class="previa-modal-close" id="previaModalClose" aria-label="Fechar aula prévia">&times;</button>
-            </div>
-            <div class="previa-modal-body">
+            </section>
+            <section class="previa-modal-body">
                 <video id="previaVideoPlayer" controls preload="metadata" playsinline style="display:none;">
                     Seu navegador não suporta vídeo HTML5.
                 </video>
                 <iframe id="previaLinkFrame" title="Aula prévia" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:none;"></iframe>
-                <div id="previaLinkFallback" class="previa-link-fallback" style="display:none;">
+                <section id="previaLinkFallback" class="previa-link-fallback" style="display:none;">
                     <p>Este link não permite exibição embutida.</p>
                     <a id="previaLinkExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">Abrir link externamente</a>
-                </div>
-            </div>
-        </div>
-    </div>
+                </section>
+            </section>
+        </section>
+    </section>
     <% } %>
     <script src="../js/accessibility.js"></script>
     <script>

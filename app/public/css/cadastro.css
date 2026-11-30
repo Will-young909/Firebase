@@ -69,6 +69,7 @@ form {
   flex-direction: column;
 }
 
+h1,
 h2 {
     color: var(--color-primary);
     font-size: 1.8rem;

@@ -27,6 +27,7 @@ const PaymentSettlementService = require('../services/PaymentSettlementService')
 const FinanceService = require('../services/FinanceService');
 const { postJson } = require('../utils/internalFetch');
 const { getSaoPauloDateTime } = require('../utils/brasiliaTime');
+const buildResultExplanationPrompt = require('../utils/resultExplanationPrompt');
 const C = require('../constants/trilha');
 
 /**
@@ -3224,21 +3225,12 @@ router.get('/api/resultado/:tentativaId/explicacao/:questionIndex', async (req, 
 
 
     const optionsText = Object.entries(question.options || {}).map(([k, v]) => `${k}) ${v}`).join(', ');
-    const instrucao = `Aja como um tutor de IA chamado Regi, especialista em matemática.
-Sua tarefa é fornecer uma explicação clara e didática sobre um erro que um aluno cometeu em uma atividade.
-
-Contexto da Atividade:
-- Questão: "${question.text}"
-- Opções: ${optionsText}
-- Resposta Correta: Alternativa "${question.correct}"
-- Resposta do Aluno: Alternativa "${userAnswer.resposta_marcada}"
-
-Sua Resposta:
-- Explique detalhadamente por que a resposta do aluno está incorreta.
-- Explique o conceito matemático necessário para resolver a questão corretamente.
-- Mostre o passo-a-passo para chegar na resposta certa.
-- Mantenha um tom amigável, encorajador e didático.
-- Sua resposta deve ser apenas o texto da explicação. Não crie um novo exercício, não adicione título ou descrição no texto.`;
+    const instrucao = buildResultExplanationPrompt({
+        question: question.text,
+        optionsText,
+        correctAnswer: question.correct,
+        selectedAnswer: userAnswer.resposta_marcada
+    });
 
     try {
         const response = await postJson('/ia/tutor/texto', { instrucao }, { timeoutMs: 60000 });
@@ -4282,7 +4274,7 @@ router.get('/gerar_atividade', async (req, res) => {
             prompt = 'um exercício de matemática para o 4º ano do ensino fundamental com 10 questões de múltipla escolha.';
             break;
         case 'fundamental5':
-            prompt = 'um exercício de matemática para o 5º ano do ensino fundamental com 3 questões de múltipla escolha.';
+            prompt = 'um exercício de matemática para o 5º ano do ensino fundamental com 10 questões de múltipla escolha.';
             break;
         case 'fundamental6':
             prompt = 'um exercício de matemática para o 6º ano do ensino fundamental com 10 questões de múltipla escolha.';

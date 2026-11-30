@@ -290,6 +290,39 @@ main {
 .kpi-card.warning .kpi-value { color: var(--color-warning); }
 .kpi-card.error .kpi-value { color: var(--color-error); }
 
+.finance-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.finance-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-warning);
+    border-radius: var(--border-radius);
+    background: var(--color-card-bg);
+}
+
+.finance-summary-card strong {
+    color: var(--color-primary);
+    font-size: 1.35rem;
+}
+
+.finance-summary-cancellation {
+    border-left-color: var(--color-error);
+}
+
+.finance-summary-label {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
 
 /* Tabelas */
 .table-wrapper {
@@ -554,6 +587,9 @@ main {
 
 
 @media (max-width: 768px) {
+    .finance-summary {
+        grid-template-columns: 1fr;
+    }
     .modal {
         padding: var(--spacing-md);
     }
@@ -583,6 +619,9 @@ main {
 
 /* === Tablet (768px) === */
 @media (min-width: 768px) {
+    .finance-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .menu-btn,
     #overlay,
     #close-menu {

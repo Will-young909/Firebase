@@ -410,6 +410,25 @@ router.post('/generate-exercise', async (req, res) => {
   }
 });
 
+router.post('/generate-problem', async (req, res) => {
+  const prompt = req.body?.prompt;
+  if (typeof prompt !== 'string' || !prompt.trim()) {
+    return res.status(400).json({ error: 'Prompt é obrigatório' });
+  }
+
+  try {
+    const raw = await generateWithAI(prompt);
+    const problem = extractJSON(raw);
+    if (!problem || typeof problem !== 'object' || Array.isArray(problem)) {
+      return res.status(502).json({ error: 'IA não retornou um problema estruturado' });
+    }
+    return res.json(problem);
+  } catch (error) {
+    console.error('[IA][PROBLEM_FAILED]', error.message);
+    return res.status(502).json({ error: 'Falha ao gerar problema estruturado' });
+  }
+});
+
 /**
  * Tutor de texto livre para a TRILHA ADAPTATIVA.
  *

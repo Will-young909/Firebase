@@ -28,7 +28,7 @@
 }
 
 .pagination li a,
-.pagination li span {
+.pagination li b {
     display: block;
     padding: 8px 12px;
     border: 1px solid #ddd;
@@ -38,13 +38,13 @@
     background-color: #fff;
 }
 
-.pagination li.active span {
+.pagination li.active b {
     background-color: var(--color-primary);
     color: #fff;
     border-color: var(--color-primary);
 }
 
-.pagination li.disabled span {
+.pagination li.disabled b {
     color: #aaa;
     pointer-events: none;
 }
@@ -57,14 +57,14 @@
         <a href="/">
             <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo">
         </a>
-        <button id="menu-btn" class="menu-btn" aria-label="Abrir menu principal">☰</button>
+        <button id="menu-btn" class="menu-btn" aria-label="Abrir menu principal" type="button">☰</button>
     </header>
 
     <section id="overlay"></section>
 
     <nav id="menu" class="overlay collapsed">
-        <button id="close-menu" aria-label="Fechar menu">&times;</button>
-        <button id="toggle-menu" aria-label="Recolher menu">
+        <button id="close-menu" aria-label="Fechar menu" type="button">&times;</button>
+        <button id="toggle-menu" aria-label="Recolher menu" type="button">
             <svg id="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="white">
                 <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
             </svg>
@@ -86,7 +86,7 @@
                 <% } %>
       
               <li class="dropdown-regimath">
-                  <button class="dropdown-toggle" aria-expanded="false" aria-controls="dropdown-content">
+                  <button class="dropdown-toggle" aria-expanded="false" aria-controls="dropdown-content" type="button">
                       <p class="label">Ver mais</p>
                       <p class="arrow">▼</p>
                   </button>
@@ -114,7 +114,7 @@
                   <li><a href="/minhas-notificacoes"><i class="fas fa-bell"></i> Notificações</a></li>
               <% } %>
       
-                  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="background: transparent; border: none; color: #fff; font-size: 1.1rem; cursor: pointer;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+                  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="background: transparent; border: none; color: #fff; font-size: 1.1rem; cursor: pointer;" type="button"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
       
               <% if (session.user_aluno || session.user_prof || session.user_admin) { %>
                   <li><a href="/logout"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#fff"><path d="M216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h264v72H216v528h264v72H216Zm432-168-51-51 81-81H384v-72h294l-81-81 51-51 168 168-168 168Z"/></svg>Sair</a></li>
@@ -206,12 +206,12 @@
                         <% if (currentPage > 1) { %>
                             <li><a href="<%= url %>?page=<%= currentPage - 1 %>&query=<%= encodeURIComponent(query) %>">Anterior</a></li>
                         <% } else { %>
-                            <li class="disabled"><span>Anterior</span></li>
+                            <li class="disabled"><b>Anterior</b></li>
                         <% } %>
 
                         <% for (let i = 1; i <= totalPages; i++) { %>
                             <% if (i === currentPage) { %>
-                                <li class="active"><span><%= i %></span></li>
+                                <li class="active"><b><%= i %></b></li>
                             <% } else { %>
                                 <li><a href="<%= url %>?page=<%= i %>&query=<%= encodeURIComponent(query) %>"><%= i %></a></li>
                             <% } %>
@@ -220,7 +220,7 @@
                         <% if (currentPage < totalPages) { %>
                             <li><a href="<%= url %>?page=<%= currentPage + 1 %>&query=<%= encodeURIComponent(query) %>">Próxima</a></li>
                         <% } else { %>
-                            <li class="disabled"><span>Próxima</span></li>
+                            <li class="disabled"><b>Próxima</b></li>
                         <% } %>
                     </ul>
                 </section>

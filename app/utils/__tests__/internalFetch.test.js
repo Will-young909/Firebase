@@ -15,10 +15,11 @@ describe('internalFetch', () => {
   });
 
   describe('getBaseUrl', () => {
-    test('usa https e APP_PORT por padrão', () => {
+    test('usa http e APP_PORT por padrão, ignorando a URL pública', () => {
       process.env.APP_PORT = '4000';
       delete process.env.APP_SCHEME;
-      expect(getBaseUrl()).toBe('https://localhost:4000');
+      process.env.SITE_URL = 'https://localhost:4000';
+      expect(getBaseUrl()).toBe('http://localhost:4000');
     });
 
     test('respeita APP_SCHEME=http', () => {
@@ -27,10 +28,17 @@ describe('internalFetch', () => {
       expect(getBaseUrl()).toBe('http://localhost:4000');
     });
 
-    test(' cai para a porta 3000 quando APP_PORT não existe', () => {
+    test('respeita APP_SCHEME=https', () => {
+      process.env.APP_PORT = '4000';
+      process.env.APP_SCHEME = 'https';
+      expect(getBaseUrl()).toBe('https://localhost:4000');
+    });
+
+    test('cai para a porta 3000 quando APP_PORT não existe', () => {
       delete process.env.APP_PORT;
       delete process.env.APP_SCHEME;
-      expect(getBaseUrl()).toBe('https://localhost:3000');
+      delete process.env.SITE_URL;
+      expect(getBaseUrl()).toBe('http://localhost:3000');
     });
   });
 
@@ -68,6 +76,10 @@ describe('internalFetch', () => {
       });
       return req;
     }
+
+    beforeEach(() => {
+      process.env.APP_SCHEME = 'https';
+    });
 
     test('desativa a verificação do certificado apenas na requisição (loopback)', async () => {
       setupRequest(createResponse(200, '{"ok":true}'));

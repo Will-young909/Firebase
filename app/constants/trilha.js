@@ -92,7 +92,7 @@ const REVISAO_ATRASO_PRIORITARIO_DIAS = 3;
 // Cota diária de questões da trilha.
 // O total é derivado: revisões devidas hoje + 1 nova questão por habilidade ativa
 // não dominada, com piso mínimo para o aluno nunca ficar sem nada para fazer.
-const QUESTOES_DIARIAS_MINIMO = 3;
+const QUESTOES_DIARIAS_MINIMO = 5;
 const QUESTOES_DIARIAS_POR_HABILIDADE = 1;
 
 // Limite total de questÃµes por trilha (parada definitiva).

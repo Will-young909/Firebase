@@ -18,6 +18,10 @@ const AdminFinanceController = {
                 p.taxa_plataforma,
                 p.valor_liquido,
                 p.status,
+                ag.status as agendamento_status,
+                rb.status as reembolso_status,
+                rb.tipo as reembolso_tipo,
+                rb.valor_reembolso,
                 COALESCE(p.pago_em, p.criado_em) as criado_em,
                 COALESCE(ag.aluno_id, p.criado_por) as aluno_id,
                 COALESCE(al_ag.nome, al_pag.nome) as aluno_nome,
@@ -25,6 +29,7 @@ const AdminFinanceController = {
                 prof.nome as professor_nome
             FROM pagamentos p
             LEFT JOIN agendamentos ag ON p.sala = ag.sala_id
+            LEFT JOIN reembolsos rb ON rb.agendamento_id = ag.id
             LEFT JOIN alunos al_ag ON ag.aluno_id = al_ag.id
             LEFT JOIN alunos al_pag ON p.criado_por = al_pag.id
             LEFT JOIN professores prof ON prof.id = COALESCE(ag.professor_id, p.professor_id)
@@ -93,10 +98,23 @@ const AdminFinanceController = {
   async getRepasses(req, res) {
     try {
       const [repasses] = await pool.query(
-        `SELECT r.*, p.nome as professor_nome
+        `SELECT r.*, professor.nome as professor_nome,
+                MAX(ag.id) as agendamento_id,
+                MAX(ag.status) as agendamento_status,
+                MAX(rb.status) as reembolso_status,
+                MAX(rb.tipo) as reembolso_tipo,
+                MAX(rb.valor_reembolso) as valor_reembolso
          FROM repasses r
-         JOIN professores p ON r.professor_id = p.id
+         JOIN professores professor ON r.professor_id = professor.id
+         LEFT JOIN pagamentos payment
+           ON payment.payment_id = r.referencia_transacao
+           OR r.referencia_transacao = CONCAT('preference:', payment.preference_id)
+         LEFT JOIN agendamentos ag ON ag.sala_id = payment.sala
+         LEFT JOIN reembolsos rb ON rb.agendamento_id = ag.id
          WHERE r.status IN ('retido', 'pendente')
+         GROUP BY r.id, r.professor_id, r.valor, r.status, r.data_solicitacao,
+                  r.data_pagamento, r.metodo_pagamento, r.referencia_transacao,
+                  professor.nome
          ORDER BY r.data_solicitacao ASC`
       );
       res.json(repasses);

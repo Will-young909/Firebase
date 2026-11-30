@@ -67,12 +67,12 @@
 </head>
 
 <body>
-  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+  <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;" type="button"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
   <header class="topbar">
     <a href="/">
       <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo">
     </a>
-    <button class="subheader__back" onclick="history.back()">
+    <button class="subheader__back" onclick="history.back()" type="button">
       <i class="fas fa-arrow-left"></i> Voltar
     </button>
   </header>
@@ -83,7 +83,7 @@
     <section class="conteudo-principal">
       
       <article class="card form-card width-fix" aria-labelledby="titulo-editar">
-        <h2 id="titulo-editar"><i class="fas fa-user-edit"></i> Editar Perfil</h2>
+        <h1 id="titulo-editar"><i class="fas fa-user-edit"></i> Editar Perfil</h1>
 
 
 
@@ -132,7 +132,7 @@
         <!-- Modal: Alterar Senha -->
         <section id="change-password-modal" class="modal" aria-hidden="true">
           <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="change-password-title">
-            <button class="modal-close" id="close-change-password" aria-label="Fechar">&times;</button>
+            <button class="modal-close" id="close-change-password" aria-label="Fechar" type="button">&times;</button>
             <h3 id="change-password-title" style="color: var(--vinho-escuro);">Alterar Senha</h3>
             <form id="changePasswordForm" action="/alterar-senha" method="POST">
               <section class="form-group">

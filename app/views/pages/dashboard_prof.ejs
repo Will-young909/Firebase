@@ -43,16 +43,16 @@
     <a href="/">
       <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo">
     </a>
-    <button id="menu-btn" class="menu-btn" aria-label="Abrir menu principal">☰</button>
+    <button id="menu-btn" class="menu-btn" aria-label="Abrir menu principal" type="button">☰</button>
   </header>
 
   <section id="overlay"></section>
 
   <nav id="menu" class="overlay collapsed">
 
-    <button id="close-menu" aria-label="Fechar menu">&times;</button>
+    <button id="close-menu" aria-label="Fechar menu" type="button">&times;</button>
 
-    <button id="toggle-menu" aria-label="Recolher menu">
+    <button id="toggle-menu" aria-label="Recolher menu" type="button">
       <svg id="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="white">
         <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
       </svg>
@@ -68,7 +68,7 @@
             <li><a href="/historico_aulas" class="pa"><i class="fa-solid fa-chalkboard-user fa-lg" style="color: #ffffff;"></i> Histórico de Aulas</a></li>
             <li><a href="/historico_chats" class="pa"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></svg>Histórico de Chats</a></li>
             <li><a href="/minhas-notificacoes"><i class="fas fa-bell"></i> Notificações</a></li>
-            <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="background: transparent; border: none; color: #fff; font-size: 1.1rem; cursor: pointer;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+            <li class="a11y-fab pa"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="background: transparent; border: none; color: #fff; font-size: 1.1rem; cursor: pointer;" type="button"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
           <li><a href="/logout"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#fff"><path d="M216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h264v72H216v528h264v72H216Zm432-168-51-51 81-81H384v-72h294l-81-81 51-51 168 168-168 168Z"/></svg>Sair</a></li>
       <% } %>
     </ul>
@@ -94,21 +94,21 @@
         <i class="fas fa-wallet icon success"></i>
         <h3>Ganhos no Mês</h3>
         <p class="value">R$ <%= ganhosMes.total.toFixed(2) %></p>
-        <button class="hidden-btn" data-popup="popup-ganhos">Detalhes <i class="fas fa-arrow-right"></i></button>
+        <button class="hidden-btn" data-popup="popup-ganhos" type="button">Detalhes <i class="fas fa-arrow-right"></i></button>
       </section>
 
       <section class="card">
         <i class="fas fa-star icon warning"></i>
         <h3>Avaliação Média</h3>
         <p class="value"><%= avaliacaoMedia.media %> / 5.0</p>
-        <button class="hidden-btn" data-popup="popup-avaliacao">Feedback <i class="fas fa-arrow-right"></i></button>
+        <button class="hidden-btn" data-popup="popup-avaliacao" type="button">Feedback <i class="fas fa-arrow-right"></i></button>
       </section>
     </section>
 
     <!-- POPUP GANHOS -->
 <section class="popup-overlay" id="popup-ganhos">
   <section class="popup">
-    <button class="popup-close" data-close>&times;</button>
+    <button class="popup-close" data-close type="button">&times;</button>
     <h2>Ganhos no Mês</h2>
     <p>Resumo dos seus ganhos neste mês.</p>
     <ul class="popup-list">
@@ -116,14 +116,14 @@
       <li>Aulas concluídas: <strong><%= ganhosMes.concluidas %></strong></li>
       <li>Aulas agendadas futuras: <strong><%= ganhosMes.futuras %></strong></li>
     </ul>
-    <a href="/ganhos_mes"><button class="popup-action">Ver relatório completo</button></a>
+    <a href="/ganhos_mes"><button class="popup-action" type="button">Ver relatório completo</button></a>
   </section>
 </section>
 
 <!-- POPUP AVALIAÇÃO -->
 <section class="popup-overlay" id="popup-avaliacao">
   <section class="popup">
-    <button class="popup-close" data-close>&times;</button>
+    <button class="popup-close" data-close type="button">&times;</button>
     <h2>Avaliação Média</h2>
     <p>Veja como os alunos têm avaliado suas aulas.</p>
     <ul class="popup-list">
@@ -131,7 +131,7 @@
       <li>Número de avaliações: <strong><%= avaliacaoMedia.totalAvaliacoes %></strong></li>
       <li>Último feedback: <strong>“<%= avaliacaoMedia.ultimoFeedback %>”</strong></li>
     </ul>
-    <a href="/feedbacks_prof"><button class="popup-action">Ver todos os feedbacks</button></a>
+    <a href="/feedbacks_prof"><button class="popup-action" type="button">Ver todos os feedbacks</button></a>
   </section>
 </section>
 

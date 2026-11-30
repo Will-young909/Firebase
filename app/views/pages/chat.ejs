@@ -15,13 +15,13 @@
   </head>
 
 <body>
-    <li class="a11y-fab pa" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+    <li class="a11y-fab pa" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" type="button"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
     <header class="chat-header">
         <section class="chat-header-content">
             <a onclick="history.back()" class="btn-back" aria-label="Voltar">
                 <i class="fas fa-arrow-left"></i>
             </a><br>
-            <h3>Conversa com <%= interlocutorName %></h3>
+            <h1>Conversa com <%= interlocutorName %></h1>
         </section>
         <a href="/video/<%= room %>" class="btn-video" aria-label="Acessar Sala de Vídeo">
             <i class="fas fa-video"></i>
@@ -31,10 +31,10 @@
     <% if (user && user.tipo === 'professor' && partner.tipo === 'aluno') { %>
         <section class="payment-request-ui is-collapsed" id="paymentRequestUi">
             <button type="button" class="payment-toggle" id="paymentToggle" aria-expanded="false" aria-controls="paymentRequestBody">
-                <span><i class="fas fa-calendar-check"></i> Agendar aula pelo chat</span>
+                <b><i class="fas fa-calendar-check"></i> Agendar aula pelo chat</b>
                 <i class="fas fa-chevron-down payment-toggle-icon" aria-hidden="true"></i>
             </button>
-            <div class="payment-request-body" id="paymentRequestBody">
+            <section class="payment-request-body" id="paymentRequestBody">
                 <select id="payHorario" class="ui-input desc-input" aria-label="Horário disponível">
                     <option value="">Selecione um horário disponível</option>
                     <% (horariosDisponiveis || []).forEach(h => { %>
@@ -45,11 +45,11 @@
                 </select>
                 <input id="payDescricao" type="hidden" maxlength="80" />
                 <input id="payValor" class="ui-input value-input" type="text" inputmode="decimal" placeholder="Valor" readonly />
-                <button id="sendPaymentReq" class="btn-billing btn-primary" disabled>Cobrar</button>
+                <button id="sendPaymentReq" class="btn-billing btn-primary" disabled type="button">Cobrar</button>
                 <% if (!horariosDisponiveis || horariosDisponiveis.length === 0) { %>
                     <p class="payment-empty-note">Sem horários disponíveis. Cadastre horários no seu perfil.</p>
                 <% } %>
-            </div>
+            </section>
         </section>
     <% } %>
 

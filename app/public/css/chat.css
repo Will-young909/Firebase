@@ -68,12 +68,12 @@ body {
   gap: var(--spacing-sm);
 }
 
-.chat-header h3 {
-  font-size: 1.2rem; /* Levemente reduzido para melhor mobile */
+.chat-header h1 {
+  font-size: medium; /* Levemente reduzido para melhor mobile */
   font-weight: 600;
   color: var(--color-text-dark); /* Cor do texto mais neutra */
 }
-.chat-header h3 **strong** {
+.chat-header h1 **strong** {
     color: var(--color-primary); /* Destaca o nome da sala */
 }
 
@@ -451,6 +451,10 @@ body {
         box-shadow: var(--shadow-md);
         border-radius: var(--border-radius-md);
         overflow: hidden;
+    }
+
+    .chat-header h1 {
+      font-size: 1.2em;
     }
     
     .chat-header, .payment-request-ui, .chat-main, .chat-form {

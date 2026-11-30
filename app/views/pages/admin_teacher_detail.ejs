@@ -263,7 +263,7 @@
   </style>
 </head>
 <body>
-  <li class="a11y-fab pa" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
+  <li class="a11y-fab pa" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;"><button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="display: none; position: absolute; visibility: hidden; z-index: -99; top: -260px;" type="button"><i class="fas fa-universal-access"></i>Acessibilidade</button></li>
   <header>
     <a href="/admin/dashboard" class="logo-link" aria-label="Painel admin">
       <img src="/imagens/RM_bordo.png" alt="Logo Regimath" class="logo">
@@ -279,65 +279,65 @@
 
     <!-- Seção de Informações Principais -->
     <section class="detail-card">
-      <div class="detail-grid">
+      <section class="detail-grid">
         <!-- Foto de Perfil -->
-        <div class="profile-img-container">
+        <section class="profile-img-container">
           <% if (professor.foto_perfil || professor.foto) { %>
             <img src="<%= professor.foto_perfil || professor.foto %>" alt="Foto de <%= professor.nome %>">
           <% } else { %>
-            <div style="color: var(--text-muted);">
+            <section style="color: var(--text-muted);">
               <i class="fas fa-user" style="font-size: 3.5rem;"></i>
-            </div>
+            </section>
           <% } %>
-        </div>
+        </section>
 
         <!-- Dados do Usuário -->
-        <div class="info-group">
-          <div class="detail-item">
-            <span class="detail-label">Nome Completo</span>
-            <span class="detail-value"><%= professor.nome %></span>
-          </div>
+        <section class="info-group">
+          <section class="detail-item">
+            <b class="detail-label">Nome Completo</b>
+            <b class="detail-value"><%= professor.nome %></b>
+          </section>
 
-          <div class="detail-item">
-            <span class="detail-label">E-mail</span>
-            <span class="detail-value"><%= professor.email %></span>
-          </div>
+          <section class="detail-item">
+            <b class="detail-label">E-mail</b>
+            <b class="detail-value"><%= professor.email %></b>
+          </section>
 
-          <div class="detail-item">
-            <span class="detail-label">Status de Aprovação</span>
-            <span class="detail-value">
-              <span class="status-badge status-<%= professor.aprovacao_status %>">
+          <section class="detail-item">
+            <b class="detail-label">Status de Aprovação</b>
+            <b class="detail-value">
+              <b class="status-badge status-<%= professor.aprovacao_status %>">
                 <i class="fas fa-circle" style="font-size: 0.5rem;"></i>
                 <%= professor.aprovacao_status %>
-              </span>
-            </span>
-          </div>
+              </b>
+            </b>
+          </section>
 
-          <div class="detail-item">
-            <span class="detail-label">Formação / Titulação</span>
-            <span class="detail-value"><%= professor.formacao || '— (não informada)' %></span>
-          </div>
+          <section class="detail-item">
+            <b class="detail-label">Formação / Titulação</b>
+            <b class="detail-value"><%= professor.formacao || '— (não informada)' %></b>
+          </section>
 
-          <div class="detail-item full-width">
-            <span class="detail-label">Disciplinas</span>
-            <span class="detail-value">
+          <section class="detail-item full-width">
+            <b class="detail-label">Disciplinas</b>
+            <b class="detail-value">
               <% if (professor.disciplinas && professor.disciplinas.length > 0) { %>
                 <%= professor.disciplinas.join(', ') %>
               <% } else { %>
                 — (não informadas)
               <% } %>
-            </span>
-          </div>
+            </b>
+          </section>
 
-          <div class="detail-item full-width">
-            <span class="detail-label">Descrição Profissional</span>
-            <span class="detail-value"><%= professor.descricao || '— (não informada)' %></span>
-          </div>
+          <section class="detail-item full-width">
+            <b class="detail-label">Descrição Profissional</b>
+            <b class="detail-value"><%= professor.descricao || '— (não informada)' %></b>
+          </section>
 
           <% if (professor.link_previa || professor.previa_arquivo) { %>
-            <div class="detail-item full-width">
-              <span class="detail-label">Aula Prévia (Demo)</span>
-              <span class="detail-value" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <section class="detail-item full-width">
+              <b class="detail-label">Aula Prévia (Demo)</b>
+              <b class="detail-value" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
                 <% if (professor.link_previa) { %>
                   <button type="button" class="btn-action js-previa-link" data-previa-link="<%= professor.link_previa %>" style="background-color: var(--primary); width:auto; padding:8px 14px;">
                     <i class="fas fa-external-link-alt"></i> Ver Link da Prévia
@@ -348,39 +348,39 @@
                     <i class="fas fa-play-circle"></i> Assistir Vídeo da Prévia
                   </button>
                 <% } %>
-              </span>
-            </div>
+              </b>
+            </section>
           <% } %>
 
-          <div class="detail-item">
-            <span class="detail-label">Perfil Enviado em</span>
-            <span class="detail-value">
+          <section class="detail-item">
+            <b class="detail-label">Perfil Enviado em</b>
+            <b class="detail-value">
               <%= professor.perfil_enviado_em ? new Date(professor.perfil_enviado_em).toLocaleString('pt-BR') : '— (ainda não enviado)' %>
-            </span>
-          </div>
+            </b>
+          </section>
 
-          <div class="detail-item">
-            <span class="detail-label">Cadastrado em</span>
-            <span class="detail-value">
+          <section class="detail-item">
+            <b class="detail-label">Cadastrado em</b>
+            <b class="detail-value">
               <%= professor.criado_em ? new Date(professor.criado_em).toLocaleString('pt-BR') : '—' %>
-            </span>
-          </div>
+            </b>
+          </section>
 
           <% if (professor.motivo_reprovacao) { %>
-            <div class="detail-item full-width" style="background: #fef2f2; padding: 12px; border-radius: 8px; border: 1px solid #fecaca;">
-              <span class="detail-label" style="color: #991b1b;">Motivo da Última Reprovação / Suspensão</span>
-              <span class="detail-value" style="color: #991b1b;"><%= professor.motivo_reprovacao %></span>
-            </div>
+            <section class="detail-item full-width" style="background: #fef2f2; padding: 12px; border-radius: 8px; border: 1px solid #fecaca;">
+              <b class="detail-label" style="color: #991b1b;">Motivo da Última Reprovação / Suspensão</b>
+              <b class="detail-value" style="color: #991b1b;"><%= professor.motivo_reprovacao %></b>
+            </section>
           <% } %>
-        </div>
-      </div>
+        </section>
+      </section>
     </section>
 
     <!-- Seção de Comprovante -->
     <% if (professor.comprovante_formacao) { %>
       <section class="detail-card">
         <h2>Comprovante de Formação</h2>
-        <div class="comprovante-wrapper">
+        <section class="comprovante-wrapper">
           <% if (professor.comprovante_formacao.startsWith('data:image/')) { %>
             <img src="<%= professor.comprovante_formacao %>" alt="Comprovante de Formação" class="comprovante-img">
           <% } else if (professor.comprovante_formacao.startsWith('data:application/pdf')) { %>
@@ -390,73 +390,73 @@
           <% } else { %>
             <p style="color: var(--text-muted);">Comprovante anexado (formato não reconhecido para exibição direta).</p>
           <% } %>
-        </div>
+        </section>
       </section>
     <% } %>
 
     <!-- Seção de Ações Administrativas -->
     <section class="detail-card">
       <h2>Ações Administrativas</h2>
-      <div class="actions-grid">
+      <section class="actions-grid">
         <% if (professor.aprovacao_status !== 'approved') { %>
-          <div class="action-box">
-            <span class="detail-label">Aprovar Cadastro</span>
+          <section class="action-box">
+            <b class="detail-label">Aprovar Cadastro</b>
             <p style="font-size: 0.85rem; color: var(--text-muted);">O professor terá o perfil validado e acesso liberado.</p>
             <form method="POST" action="/admin/teachers/<%= professor.id %>/approve">
               <button type="submit" class="btn-action btn-approve"><i class="fas fa-check"></i> Aprovar Perfil</button>
             </form>
-          </div>
+          </section>
         <% } %>
 
         <% if (professor.aprovacao_status !== 'rejected') { %>
-          <div class="action-box">
-            <span class="detail-label">Reprovar Cadastro</span>
+          <section class="action-box">
+            <b class="detail-label">Reprovar Cadastro</b>
             <form method="POST" action="/admin/teachers/<%= professor.id %>/reject" class="motivo-box">
               <textarea name="reason" placeholder="Informe o motivo da reprovação..." required></textarea>
               <button type="submit" class="btn-action btn-reject"><i class="fas fa-times"></i> Reprovar</button>
             </form>
-          </div>
+          </section>
         <% } %>
 
         <% if (professor.aprovacao_status !== 'suspended') { %>
-          <div class="action-box">
-            <span class="detail-label">Suspender Professor</span>
+          <section class="action-box">
+            <b class="detail-label">Suspender Professor</b>
             <form method="POST" action="/admin/teachers/<%= professor.id %>/suspend" class="motivo-box">
               <textarea name="reason" placeholder="Informe o motivo da suspensão..." required></textarea>
               <button type="submit" class="btn-action btn-suspend"><i class="fas fa-pause"></i> Suspender</button>
             </form>
-          </div>
+          </section>
         <% } %>
 
         <% if (professor.aprovacao_status === 'rejected' || professor.aprovacao_status === 'suspended') { %>
-          <div class="action-box">
-            <span class="detail-label">Reativar Status</span>
+          <section class="action-box">
+            <b class="detail-label">Reativar Status</b>
             <p style="font-size: 0.85rem; color: var(--text-muted);">Retorna o status do professor para pendente de revisão.</p>
             <form method="POST" action="/admin/teachers/<%= professor.id %>/reactivate">
               <button type="submit" class="btn-action btn-reactivate"><i class="fas fa-undo"></i> Reativar para Pendente</button>
             </form>
-          </div>
+          </section>
         <% } %>
-      </div>
+      </section>
     </section>
     <% if (professor.previa_arquivo || professor.link_previa) { %>
-  <div class="previa-modal" id="previaModal" aria-hidden="true">
-    <div class="previa-modal-backdrop" data-close-previa></div>
-    <div class="previa-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="previaModalTitle">
-      <div class="previa-modal-header">
+  <section class="previa-modal" id="previaModal" aria-hidden="true">
+    <section class="previa-modal-backdrop" data-close-previa></section>
+    <section class="previa-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="previaModalTitle">
+      <section class="previa-modal-header">
         <h2 id="previaModalTitle"><i class="fas fa-file-video"></i> Aula Prévia</h2>
         <button type="button" class="previa-modal-close" id="previaModalClose" aria-label="Fechar aula prévia">&times;</button>
-      </div>
-      <div class="previa-modal-body">
+      </section>
+      <section class="previa-modal-body">
         <video id="previaVideoPlayer" controls preload="metadata" playsinline style="display:none;">Seu navegador não suporta vídeo HTML5.</video>
         <iframe id="previaLinkFrame" title="Aula prévia" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:none;"></iframe>
-        <div id="previaLinkFallback" class="previa-link-fallback" style="display:none;">
+        <section id="previaLinkFallback" class="previa-link-fallback" style="display:none;">
           <p>Este link não permite exibição embutida.</p>
           <a id="previaLinkExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-approve" style="width:auto;text-decoration:none;">Abrir link externamente</a>
-        </div>
-      </div>
-    </div>
-  </div>
+        </section>
+      </section>
+    </section>
+  </section>
   <style>
     .previa-modal{display:none;position:fixed;inset:0;z-index:1200}.previa-modal.is-open{display:block}
     .previa-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65)}

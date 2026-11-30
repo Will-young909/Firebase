@@ -43,7 +43,7 @@ const MotorAdaptativoService = {
 
   /**
    * Actualiza la proficiência separando DOMINIO GLOBAL (todo el histórico) de
-   * DESEMPE�O DA SESI�N ACTUAL (evidencia desde `sessaoInicio`). El cierre de
+   * DESEMPENHO DA SESSÃO ACTUAL (evidencia desde `sessaoInicio`). El cierre de
    * la actividad usa solo la evidencia de la sesión, y el contenido generado
    * por IA aún no validado no puede servir como evidencia fuerte de dominio.
    */
@@ -66,7 +66,7 @@ const MotorAdaptativoService = {
       // 1) DOMINIO GLOBAL con el modelo probabilístico (recência, dificultad, tempo, incertidumbre).
       const mastery = Engine.estimateProficiency({ history, currentPercent: profile.percentual_dominio });
 
-      // 2) Evidencia de la SESI�N actual: solo respuestas desde el inicio de la sesión.
+      // 2) Evidencia de la SESSÃO actual: solo respuestas desde el inicio de la sesión.
       let sessionHistory = history;
       if (sessaoInicio) {
         const inicioMs = new Date(sessaoInicio).getTime();
@@ -217,8 +217,8 @@ const MotorAdaptativoService = {
       'Gere exatamente uma questão inédita de múltipla escolha para uma trilha adaptativa de matemática.',
       `Habilidade: ${habilidade.descricao || habilidade.habilidade_nome}.`,
       `Dificuldade: ${dificuldade}.`,
-      'Não repita enunciados já respondidos pelo aluno. Inclua quatro alternativas, indique apenas uma correta y explique por qué las demás son incorrectas.',
-      'La questão debe ser matemáticamente coherente y alineada con la habilidad indicada.'
+      'Não repita enunciados já respondidos pelo aluno. Inclua quatro alternativas, indique apenas uma correta e explique por que as outras estão incorretas.',
+      'A questão deve ser matematicamente coerente e estar alinhada com a habilidade indicada.'
     ].join(' ');
 
     const response = await postJson('/ia/generate-exercise', { prompt }, { timeoutMs: 180000 });
@@ -255,7 +255,11 @@ const MotorAdaptativoService = {
       habilidade: nomeHabilidade, dificuldade, tipo: tipoEscolhido, tentativa
     });
 
-    const response = await postJson(C.IA_ESTRUTURADO.ENDPOINT, { prompt, tipo: tipoEscolhido, dificuldade });
+    const response = await postJson(
+      C.IA_ESTRUTURADO.ENDPOINT,
+      { prompt, tipo: tipoEscolhido, dificuldade },
+      { timeoutMs: 180000 }
+    );
     if (!response.ok) return { ok: false, reason: 'ia_http_error', status: response.status };
     const bruto = await response.json();
     return { ok: true, bruto, tipoSolicitado: tipoEscolhido };
@@ -282,7 +286,8 @@ const MotorAdaptativoService = {
         continue;
       }
       if (!proposta || !proposta.ok) {
-        ultimoMotivo = (proposta && proposta.reason) || 'IA não retornou problema';
+        const reason = (proposta && proposta.reason) || 'IA não retornou problema';
+        ultimoMotivo = proposta?.status ? `${reason} (HTTP ${proposta.status})` : reason;
         console.error('[TRILHA][IA][DETERMINISTICA] Tentativa:', tentativa, '|', ultimoMotivo);
         continue;
       }
@@ -319,7 +324,7 @@ const MotorAdaptativoService = {
       const atividadeId = `trilha-ia-${crypto.randomBytes(12).toString('hex')}`;
       await pool.query('INSERT INTO atividades (id, professor_id, titulo, descricao) VALUES (?, NULL, ?, ?)', [
         atividadeId,
-        `Práctica complementar: ${habilidade.descricao || habilidade.habilidade_nome}`,
+        `Prática complementar: ${habilidade.descricao || habilidade.habilidade_nome}`,
         'Questão complementar gerada por IA com resposta calculada pelo backend.'
       ]);
       const [inserted] = await pool.query(`INSERT INTO questoes
@@ -388,7 +393,7 @@ const MotorAdaptativoService = {
       const atividadeId = `trilha-ia-${crypto.randomBytes(12).toString('hex')}`;
       await pool.query('INSERT INTO atividades (id, professor_id, titulo, descricao) VALUES (?, NULL, ?, ?)', [
         atividadeId,
-        `Práctica complementar: ${habilidade.descricao || habilidade.habilidade_nome}`,
+        `Prática complementar: ${habilidade.descricao || habilidade.habilidade_nome}`,
         'Questão complementar gerada por IA.'
       ]);
       const [inserted] = await pool.query(`INSERT INTO questoes

@@ -25,15 +25,15 @@
     <a href="/">
       <img src="/imagens/RM_bordo.png" alt="Regimath Logo" class="logo" />
     </a>
-    <button id="menu-btn" class="menu-btn" aria-label="Abrir menu principal">☰</button>
+    <button id="menu-btn" class="menu-btn" aria-label="Abrir menu principal" type="button">☰</button>
   </header>
 
-  <div id="overlay" aria-hidden="true"></div>
+  <section id="overlay" aria-hidden="true"></section>
 
   <nav id="menu" class="overlay collapsed" aria-label="Menu principal">
-    <button id="close-menu" aria-label="Fechar menu">&times;</button>
+    <button id="close-menu" aria-label="Fechar menu" type="button">&times;</button>
 
-    <button id="toggle-menu" aria-label="Recolher menu">
+    <button id="toggle-menu" aria-label="Recolher menu" type="button">
       <svg id="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="white">
         <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
       </svg>
@@ -59,7 +59,7 @@
           </a>
         </li>
         <li class="a11y-fab pa">
-          <button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="background: transparent; border: none; color: #fff; font-size: 1.1rem; cursor: pointer;">
+          <button id="a11y-open-modal" aria-label="Abrir painel de acessibilidade" style="background: transparent; border: none; color: #fff; font-size: 1.1rem; cursor: pointer;" type="button">
             <i class="fas fa-universal-access"></i> Acessibilidade
           </button>
         </li>
@@ -90,18 +90,18 @@
           <i class="fas fa-user-shield" aria-hidden="true"></i> Informações da Conta
         </h2>
         <dl class="data-list">
-          <div class="data-item">
+          <section class="data-item">
             <dt>Nome</dt>
             <dd class="highlight-data"><%= user.nome || "Não informado" %></dd>
-          </div>
-          <div class="data-item">
+          </section>
+          <section class="data-item">
             <dt>Email</dt>
             <dd><%= user.email || "Não informado" %></dd>
-          </div>
-          <div class="data-item">
+          </section>
+          <section class="data-item">
             <dt>Role</dt>
             <dd><%= user.role || "admin" %></dd>
-          </div>
+          </section>
         </dl>
       </article>
     </section>
