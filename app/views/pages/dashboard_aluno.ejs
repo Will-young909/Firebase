@@ -100,22 +100,11 @@
       </section>
     </section>
 
-    <% 
-        const now = new Date();
-        const next24Hours = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-
-        const aulasProximas24h = (user.agenda || []).filter(aula => {
-            const aulaDate = new Date(aula.data + 'T' + aula.hora);
-            return aulaDate >= now && aulaDate <= next24Hours;
-        });
-        const count = aulasProximas24h.length;
-    %>
-
     <section class="stats">
         <section class="card">
             <i class="fas fa-calendar-check icon primary"></i>
-            <h3>Próximas 24h</h3>
-            <p class="value"><%= count %> aula<%= count !== 1 ? 's' : '' %> agendada<%= count !== 1 ? 's' : '' %></p>
+          <h3>Aulas agendadas nas próximas 24h</h3>
+          <p class="value"><%= aulasAgendadas || 0 %> aula<%= aulasAgendadas !== 1 ? 's' : '' %> agendada<%= aulasAgendadas !== 1 ? 's' : '' %></p>
             <a href="/agenda" class="link">Ver agenda <i class="fas fa-arrow-right"></i></a>
         </section>
 
@@ -178,11 +167,6 @@
       <% } %>
     </section>
 
-    <% 
-        const sortedAgenda = (user.agenda || []).map(aula => ({...aula, fullDate: new Date(aula.data + 'T' + aula.hora)})).sort((a, b) => a.fullDate - b.fullDate);
-        const proximaAula = sortedAgenda.find(aula => aula.fullDate >= now);
-    %>
-
     <% if (proximaAula) { %>
     <section class="next-class">
         <section class="class-info">
@@ -192,7 +176,9 @@
             <p><i class="fas fa-calendar-day"></i> <%= new Date(proximaAula.data + 'T00:00:00').toLocaleDateString('pt-BR') %></p>
         </section>
         <section class="class-actions">
-            <a href="/video/<%= proximaAula.salaId %>" class="btn primary enter-room-btn"><i class="fas fa-video"></i> Entrar na Aula</a>
+            <% if (proximaAula.salaId) { %>
+              <a href="/video/<%= proximaAula.salaId %>" class="btn primary enter-room-btn"><i class="fas fa-video"></i> Entrar na Aula</a>
+            <% } %>
             <a href="/chat/with/<%= proximaAula.professor.id %>" class="btn secondary"><i class="fas fa-comment-dots"></i> Enviar Mensagem</a>
         </section>
     </section>
@@ -365,19 +351,25 @@
     if (enterRoomBtn) {
         <% if (proximaAula) { %>
             const classTime = new Date(`<%= proximaAula.data %>T<%= proximaAula.hora %>`);
-            const now = new Date();
-
             const startTime = new Date(classTime.getTime() - 10 * 60 * 1000); // 10 minutos antes
             const endTime = new Date(classTime.getTime() + 50 * 60 * 1000);   // 50 minutos depois (duração da aula)
+        const roomHref = enterRoomBtn.href;
 
-            if (now >= startTime && now <= endTime) {
-                enterRoomBtn.classList.remove('disabled');
-                enterRoomBtn.title = 'Clique para entrar na sala de aula';
-            } else {
-                enterRoomBtn.classList.add('disabled');
-                enterRoomBtn.removeAttribute('href');
-                enterRoomBtn.title = 'A sala fica disponível 10 minutos antes do início da aula.';
+        function updateEnterRoomButton() {
+          const now = new Date();
+          if (now >= startTime && now <= endTime) {
+            enterRoomBtn.classList.remove('disabled');
+            enterRoomBtn.href = roomHref;
+            enterRoomBtn.title = 'Clique para entrar na sala de aula';
+          } else {
+            enterRoomBtn.classList.add('disabled');
+            enterRoomBtn.removeAttribute('href');
+            enterRoomBtn.title = 'A sala fica disponível 10 minutos antes do início da aula.';
+          }
             }
+
+        updateEnterRoomButton();
+        setInterval(updateEnterRoomButton, 30000);
         <% } else { %>
             enterRoomBtn.classList.add('disabled');
             enterRoomBtn.removeAttribute('href');

@@ -2841,6 +2841,25 @@ router.get('/dashboard_aluno', async (req, res) => {
     try {
         const user = await getUserById(sessionUser.id, true);
 
+        const toDateTime = (data, hora) => {
+            const dataStr = data instanceof Date
+                ? `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}-${String(data.getDate()).padStart(2, '0')}`
+                : String(data || '').slice(0, 10);
+            const horaStr = String(hora || '').slice(0, 5);
+            return { data: dataStr, hora: horaStr, local: `${dataStr} ${horaStr}:00` };
+        };
+        const agenda = (user.agenda || []).map(aula => {
+            const inicio = toDateTime(aula.data, aula.hora);
+            return { ...aula, data: inicio.data, hora: inicio.hora, inicioLocal: inicio.local };
+        }).filter(aula => /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:00$/.test(aula.inicioLocal))
+          .sort((a, b) => a.inicioLocal.localeCompare(b.inicioLocal));
+
+        const agoraDate = new Date();
+        const agora = getSaoPauloDateTime(agoraDate);
+        const limite24h = getSaoPauloDateTime(new Date(agoraDate.getTime() + 24 * 60 * 60 * 1000));
+        const aulasProximas24h = agenda.filter(aula => aula.inicioLocal >= agora && aula.inicioLocal < limite24h);
+        const proximaAula = agenda.find(aula => aula.inicioLocal >= agora) || null;
+
         const [comentarios] = await pool.query(
             'SELECT id FROM comentarios WHERE aluno_id = ? AND nota IS NOT NULL',
             [user.id]
@@ -2874,7 +2893,9 @@ router.get('/dashboard_aluno', async (req, res) => {
             session: req.session, 
             recomendacoesProfessores,
             quantidadeAvaliacoes,
-            passeAtivo
+            passeAtivo,
+            aulasAgendadas: aulasProximas24h.length,
+            proximaAula
         });
 
     } catch (error) {
@@ -2886,7 +2907,9 @@ router.get('/dashboard_aluno', async (req, res) => {
             session: req.session,
             recomendacoesProfessores: { focos: [], recomendacoes: [] },
             quantidadeAvaliacoes: 0,
-            passeAtivo: { passeAtivo: false, atividadesRestantes: 0, tipo: null }
+            passeAtivo: { passeAtivo: false, atividadesRestantes: 0, tipo: null },
+            aulasAgendadas: 0,
+            proximaAula: null
         });
     }
 });
