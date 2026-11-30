@@ -106,7 +106,9 @@ function montarFocosPrioritarios(focos) {
 async function buscarProfessores() {
     const hojeEmSaoPaulo = getSaoPauloDateTime().slice(0, 10);
     const [professores] = await pool.query(
-        `SELECT p.id, p.nome, p.foto, p.descricao, p.status,
+        `SELECT p.id, p.nome,
+                COALESCE(p.foto_perfil, p.foto) AS foto_perfil,
+                p.descricao, p.status,
                 COALESCE(AVG(c.nota), 0) AS avaliacao_media,
                 COUNT(DISTINCT c.id) AS num_avaliacoes,
                 COUNT(DISTINCT hd.id) AS horarios_disponiveis,
@@ -120,13 +122,14 @@ async function buscarProfessores() {
               AND hd.data >= ?
          WHERE p.status = 'disponivel'
            AND p.aprovacao_status = 'approved'
-         GROUP BY p.id, p.nome, p.foto, p.descricao, p.status
+         GROUP BY p.id, p.nome, p.foto_perfil, p.foto, p.descricao, p.status
          ORDER BY p.nome ASC`,
         [hojeEmSaoPaulo, hojeEmSaoPaulo, hojeEmSaoPaulo]
     );
 
     return professores.map(professor => ({
         ...professor,
+        foto_perfil: professor.foto_perfil || professor.foto || null,
         avaliacao_media: Number(professor.avaliacao_media || 0),
         num_avaliacoes: Number(professor.num_avaliacoes || 0),
         horarios_disponiveis: Number(professor.horarios_disponiveis || 0),
@@ -183,7 +186,7 @@ function pontuarProfessor(professor, focosPrioritarios) {
     const pontuacaoConteudo = focosPrioritarios.length > 0 ? (pontuacaoFocos || 12) : 12;
 
     let bonusPerfil = 0;
-    if (professor.foto) bonusPerfil += 2;
+    if (professor.foto_perfil || professor.foto) bonusPerfil += 2;
     if (professor.descricao && professor.descricao.trim().length > 20) bonusPerfil += 3;
     if ((professor.disciplinas || []).length > 0) bonusPerfil += 3;
 

@@ -37,6 +37,7 @@ describe('RecomendacaoProfessorService - filtro de aprovação', () => {
         id: 'prof-aprovado',
         nome: 'Prof. Aprovado',
         foto: null,
+        foto_perfil: 'data:image/png;base64,professor',
         descricao: 'Matemática',
         status: 'disponivel',
         aprovacao_status: 'approved',
@@ -77,10 +78,13 @@ describe('RecomendacaoProfessorService - filtro de aprovação', () => {
     expect(idsRecomendados).not.toContain('prof-pendente');
     expect(idsRecomendados).not.toContain('prof-rejeitado');
     expect(idsRecomendados).not.toContain('prof-suspenso');
+    expect(resultado.recomendacoes.find((r) => r.id === 'prof-aprovado').foto_perfil)
+      .toBe('data:image/png;base64,professor');
 
     // Verifica que o SQL enviado ao pool contém o filtro de aprovacao_status
     const sqlChamado = pool.query.mock.calls.map((c) => c[0]).join(' ');
     expect(sqlChamado).toContain("aprovacao_status = 'approved'");
+    expect(sqlChamado).toContain('COALESCE(p.foto_perfil, p.foto) AS foto_perfil');
     const horariosQuery = pool.query.mock.calls.find(([sql]) =>
       typeof sql === 'string' && sql.includes('horarios_proximos')
     );
