@@ -364,7 +364,7 @@
             const getEmbedUrl = (url) => {
                 try {
                     const u = new URL(url, window.location.origin);
-                    const host = u.hostname.replace(/^www./, '').toLowerCase();
+                    const host = u.hostname.replace(/^www\./, '').toLowerCase();
                     if (host === 'youtu.be') {
                         const id = u.pathname.split('/').filter(Boolean)[0];
                         return id ? 'https://www.youtube.com/embed/' + id : null;
@@ -375,14 +375,14 @@
                         if (['embed','shorts','live'].includes(parts[0]) && parts[1]) return 'https://www.youtube.com/embed/' + parts[1];
                     }
                     if (host === 'vimeo.com' || host === 'player.vimeo.com') {
-                        const id = u.pathname.split('/').filter(Boolean).find(p => /^d+$/.test(p));
+                        const id = u.pathname.split('/').filter(Boolean).find(p => /^\d+$/.test(p));
                         return id ? 'https://player.vimeo.com/video/' + id : null;
                     }
                     if (host === 'drive.google.com') {
-                        const m = u.pathname.match(//file/d/([^/]+)/);
+                        const m = u.pathname.match(/\/file\/d\/([^/]+)/);
                         if (m) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
                     }
-                    if (/.(mp4|webm|ogg|mov|m4v)(?|#|$)/i.test(u.pathname)) return u.href;
+                    if (/\.(mp4|webm|ogg|mov|m4v)$/i.test(u.pathname)) return u.href;
                     return null;
                 } catch (_) { return null; }
             };
@@ -404,7 +404,7 @@
                     previaVideo.style.display = 'block';
                 } else if (link) {
                     const embed = getEmbedUrl(link);
-                    if (embed && /.(mp4|webm|ogg|mov|m4v)(?|#|$)/i.test(embed) && previaVideo) {
+                    if (embed && /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(embed) && previaVideo) {
                         previaVideo.src = embed;
                         previaVideo.style.display = 'block';
                     } else if (embed && previaFrame) {

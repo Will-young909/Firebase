@@ -158,6 +158,12 @@ const uploadProfileEdit = multer({
     storage: storage,
     fileFilter: (req, file, cb) => {
         if (file.fieldname === 'foto') return fileFilter(req, file, cb);
+        if (file.fieldname === 'comprovante') {
+            const isImage = /jpeg|jpg|png/.test(file.mimetype) && /jpeg|jpg|png/.test(path.extname(file.originalname).toLowerCase());
+            const isPdf = file.mimetype === 'application/pdf' || path.extname(file.originalname).toLowerCase() === '.pdf';
+            if (isImage || isPdf) return cb(null, true);
+            return cb(new Error('Apenas imagens (JPEG, PNG) ou PDF são permitidos.'));
+        }
         if (file.fieldname === 'previa_arquivo') {
             const allowed = ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-matroska'];
             if (allowed.includes(file.mimetype)) return cb(null, true);
@@ -166,7 +172,7 @@ const uploadProfileEdit = multer({
         cb(new Error('Campo de upload inválido.'));
     },
     limits: { fileSize: 100 * 1024 * 1024 }
-}).fields([{ name: 'foto', maxCount: 1 }, { name: 'previa_arquivo', maxCount: 1 }]);
+}).fields([{ name: 'foto', maxCount: 1 }, { name: 'comprovante', maxCount: 1 }, { name: 'previa_arquivo', maxCount: 1 }]);
 
 // Upload de múltiplos campos usado apenas no formulário de perfil profissional pendente
 const uploadPerfil = multer({
@@ -985,12 +991,19 @@ router.post('/professor/perfil-profissional', uploadPerfil, async (req, res) => 
     await body('formacao').isIn(['estudante_universitario', 'graduado', 'pos_graduado', 'mestre']).withMessage('Selecione sua formação.').run(req);
 
     const erros = validationResult(req);
-    if (!erros.isEmpty()) {
+    let disciplinasValidas = req.body.disciplinas || req.body['disciplinas[]'] || [];
+    if (!Array.isArray(disciplinasValidas)) disciplinasValidas = [disciplinasValidas];
+    disciplinasValidas = disciplinasValidas.filter(d => d && d.trim() !== '');
+    if (!erros.isEmpty() || disciplinasValidas.length === 0) {
         const professor = await getUserById(req.session.user_prof.id, false);
+        const errosPagina = erros.mapped();
+        if (disciplinasValidas.length === 0) {
+            errosPagina['disciplinas[]'] = { msg: 'Adicione pelo menos uma matéria.' };
+        }
         return res.render('pages/editar_perfil_prof', {
             user: professor || req.session.user_prof,
             dados: req.body,
-            erros: erros.mapped(),
+            erros: errosPagina,
             perfil_pendente: true,
             session: req.session,
         });
@@ -998,7 +1011,7 @@ router.post('/professor/perfil-profissional', uploadPerfil, async (req, res) => 
 
     try {
         const professorId = req.session.user_prof.id;
-        let disciplinas = req.body.disciplinas || [];
+        let disciplinas = req.body.disciplinas || req.body['disciplinas[]'] || [];
         if (disciplinas && !Array.isArray(disciplinas)) {
             disciplinas = [disciplinas];
         }
@@ -1041,6 +1054,22 @@ router.post('/professor/perfil-profissional', uploadPerfil, async (req, res) => 
             previa_arquivo = null;
         }
 
+        let linkPrevia = req.session.user_prof.link_previa || null;
+        const previaTipo = req.body.previa_tipo;
+        if (previaFile || previaTipo === 'arquivo' || previaTipo === 'nenhum' || req.body.remover_link_previa === '1') {
+            linkPrevia = null;
+        } else if (previaTipo === 'link' && typeof req.body.link_previa === 'string' && req.body.link_previa.trim()) {
+            linkPrevia = req.body.link_previa.trim();
+        }
+        if (linkPrevia) {
+            if (previa_arquivo) {
+                const oldBase = path.basename(String(previa_arquivo).replace(/\\/g, '/'));
+                const oldPath = path.join(__dirname, '..', 'private', 'aulas_previas', oldBase);
+                if (fs.existsSync(oldPath)) { try { fs.unlinkSync(oldPath); } catch (_) {} }
+            }
+            previa_arquivo = null;
+        }
+
         await pool.query(
             `UPDATE professores
              SET nome = ?, email = ?, descricao = ?, formacao = ?, comprovante_formacao = ?, link_previa = ?, previa_arquivo = ?,
@@ -1052,7 +1081,7 @@ router.post('/professor/perfil-profissional', uploadPerfil, async (req, res) => 
                 req.body.descricao,
                 req.body.formacao,
                 comprovante_formacao,
-                req.body.link_previa || null,
+                linkPrevia,
                 previa_arquivo,
                 foto_perfil,
                 professorId,
@@ -1076,6 +1105,8 @@ router.post('/professor/perfil-profissional', uploadPerfil, async (req, res) => 
             comprovante_formacao: comprovante_formacao,
             foto_perfil: foto_perfil || req.session.user_prof.foto_perfil,
             disciplinas: disciplinasAtualizadas[0]?.map(d => d.nome) || [],
+            link_previa: linkPrevia,
+            previa_arquivo: previa_arquivo,
             perfil_enviado_em: new Date(),
         };
 
@@ -3398,10 +3429,17 @@ router.get('/editar_perfil_aluno', (req, res) => {
     res.render('pages/editar_perfil_aluno', { user, erros: {}, dados: {} });
 });
 
-router.get('/editar_perfil_prof', (req, res) => {
+router.get('/editar_perfil_prof', async (req, res) => {
     const user = req.session.user_prof;
     if (!user) return res.redirect('/login');
-    res.render('pages/editar_perfil_prof', { user, erros: {}, dados: {}, session: req.session });
+    try {
+        const professor = await getUserById(user.id, true);
+        if (!professor || professor.tipo !== 'professor') return res.redirect('/logout');
+        res.render('pages/editar_perfil_prof', { user: professor, erros: {}, dados: {}, session: req.session });
+    } catch (error) {
+        console.error('Erro ao carregar edição do perfil do professor:', error);
+        res.redirect('/perfil_prof');
+    }
 });
 
 router.post('/perfil/editar', (req, res) => {
@@ -3441,11 +3479,20 @@ router.post('/perfil/editar', (req, res) => {
 
         try {
             const table = isProf ? 'professores' : 'alunos';
-            let disciplinas = req.body.disciplinas || [];
+            let disciplinas = req.body.disciplinas || req.body['disciplinas[]'] || [];
             if (disciplinas && !Array.isArray(disciplinas)) {
                 disciplinas = [disciplinas];
             }
             disciplinas = disciplinas.filter(d => d && d.trim() !== '');
+
+            if (isProf && disciplinas.length === 0) {
+                return res.render(renderPage, {
+                    user,
+                    erros: { 'disciplinas[]': { msg: 'Adicione pelo menos uma matéria.' } },
+                    dados: req.body,
+                    session: req.session,
+                });
+            }
 
             const updatedData = {
                 nome: req.body.nome,
@@ -3461,6 +3508,15 @@ router.post('/perfil/editar', (req, res) => {
             if (isProf) {
                 updatedData.descricao = req.body.descricao || user.descricao;
                 updatedData.status = req.body.status || user.status;
+                updatedData.formacao = req.body.formacao || user.formacao || null;
+
+                const comprovanteFile = Array.isArray(files.comprovante) ? files.comprovante[0] : null;
+                if (comprovanteFile) {
+                    updatedData.comprovante_formacao =
+                        `data:${comprovanteFile.mimetype};base64,${comprovanteFile.buffer.toString('base64')}`;
+                } else {
+                    updatedData.comprovante_formacao = user.comprovante_formacao || null;
+                }
 
                 const removerLinkPrevia = req.body.remover_link_previa === '1';
                 const removerArquivoPrevia = req.body.remover_previa_arquivo === '1';
@@ -3514,8 +3570,20 @@ router.post('/perfil/editar', (req, res) => {
                 updatedData.link_previa = linkPrevia;
                 updatedData.previa_arquivo = previaArquivo;
 
-                await pool.query('UPDATE professores SET nome=?, email=?, descricao=?, link_previa=?, previa_arquivo=?, status=?, foto_perfil=? WHERE id=?',
-                    [updatedData.nome, updatedData.email, updatedData.descricao, updatedData.link_previa, updatedData.previa_arquivo, updatedData.status, updatedData.foto_perfil || user.foto_perfil, user.id]
+                await pool.query(
+                    'UPDATE professores SET nome=?, email=?, descricao=?, formacao=?, comprovante_formacao=?, link_previa=?, previa_arquivo=?, status=?, foto_perfil=? WHERE id=?',
+                    [
+                        updatedData.nome,
+                        updatedData.email,
+                        updatedData.descricao,
+                        updatedData.formacao,
+                        updatedData.comprovante_formacao,
+                        updatedData.link_previa,
+                        updatedData.previa_arquivo,
+                        updatedData.status,
+                        updatedData.foto_perfil || user.foto_perfil,
+                        user.id,
+                    ]
                 );
 
                 await pool.query('DELETE FROM disciplinas WHERE professor_id = ?', [user.id]);
