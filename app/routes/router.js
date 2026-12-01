@@ -207,17 +207,19 @@ const uploadDenunciaEvidencia = multer({
 }).single('evidencia_arquivo');
 
 const AULAS_PREVIAS_DIR = path.join(__dirname, '..', 'private', 'aulas_previas');
+const RECORDINGS_DIR = process.env.RECORDINGS_DIR
+    ? path.resolve(process.env.RECORDINGS_DIR)
+    : path.join(__dirname, '..', 'private', 'recordings');
 
 const videoStorage = multer.diskStorage({
     destination: function (req, file, cb) {
         // As gravações ficam em área privada (fora de app/public), nunca servidas
         // diretamente pelo express.static. O acesso sempre passa por /gravacao/stream/:id
         // que valida autenticação e vínculo com a aula.
-        const dir = path.join(__dirname, '..', 'private', 'recordings');
-        if (!fs.existsSync(dir)){
-            fs.mkdirSync(dir, { recursive: true });
+        if (!fs.existsSync(RECORDINGS_DIR)) {
+            fs.mkdirSync(RECORDINGS_DIR, { recursive: true });
         }
-        cb(null, dir);
+        cb(null, RECORDINGS_DIR);
     },
     filename: function (req, file, cb) {
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
@@ -230,8 +232,6 @@ const uploadVideo = multer({ storage: videoStorage }).single('video');
 // ---------------------------------------------------------------------------
 // Gravações: diretórios, resolução de arquivo e controle de acesso.
 // ---------------------------------------------------------------------------
-
-const RECORDINGS_DIR = path.join(__dirname, '..', 'private', 'recordings');
 
 // Diretório legado (usado antes da área privada). Apenas leitura para
 // compatibilidade: gravações antigas ainda podem ser acessadas com autenticação.
