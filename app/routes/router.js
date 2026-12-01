@@ -3644,7 +3644,7 @@ router.get('/pesquisar_profs', async (req, res) => {
             SELECT p.id, p.nome, p.foto_perfil, p.descricao, p.status,
                    GROUP_CONCAT(d.nome SEPARATOR ', ') as disciplinas,
                    COALESCE(AVG(c.nota), 0) as avaliacao_media,
-                   COUNT(c.id) as num_avaliacoes
+                   COUNT(DISTINCT c.id) as num_avaliacoes
             FROM professores p
             LEFT JOIN disciplinas d ON p.id = d.professor_id
             LEFT JOIN comentarios c ON c.professor_id = p.id AND c.nota IS NOT NULL
